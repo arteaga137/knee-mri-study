@@ -1,0 +1,8 @@
+// tras salir del modo: el menisco visible vuelve a su sitio y a su material, y la operación se dibuja normal (una sola vista)
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']}); const p=await b.newPage({viewport:{width:1100,height:760}}); const errs=[]; p.on('pageerror',x=>errs.push(x.message)); await p.route(/fonts\.(googleapis|gstatic)\.com/, r=>r.abort());
+await p.goto('http://localhost:8793/index.html#operacion',{waitUntil:'load'}); await p.waitForFunction(()=>document.getElementById('stage').classList.contains('real-ready'),null,{timeout:120000}); await p.waitForTimeout(3000);
+await p.evaluate(()=>document.getElementById('bMoveTop').click()); await p.waitForTimeout(32000); await p.evaluate(()=>window.__knee.opseek(7,0.95)); await p.waitForTimeout(1500); await p.evaluate(()=>window.__knee.op.stop()); await p.waitForTimeout(1200);
+await p.evaluate(()=>document.getElementById('bOpRealTop').click()); await p.waitForTimeout(9000); await p.evaluate(()=>window.__knee.opseek(21,0.9)); await p.waitForTimeout(2500);
+const r=await p.evaluate(()=>{const k=window.__knee.dbg(); let men=null; k.scene.traverse(m=>{ if(m.isMesh&&m.geometry.attributes.position.count===2874&&m.visible) men=m; }); return {menZ:men&&men.position.z, menScale:men&&men.scale.z, color:men&&men.material.color.getHexString(), lbl:document.getElementById('moveLbl')&&document.getElementById('moveLbl').hidden, moving:document.getElementById('view3d').classList.contains('moving')};});
+await p.screenshot({path:'mob/after.jpg',type:'jpeg',quality:75}); console.log(JSON.stringify(r),'errs',errs.length); await b.close();})();

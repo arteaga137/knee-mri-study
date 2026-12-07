@@ -1,0 +1,6 @@
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']}); const ctx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true}); const p=await ctx.newPage(); await p.route(/fonts\.(googleapis|gstatic)\.com/, r=>r.abort());
+await p.goto('http://localhost:8793/index.html',{waitUntil:'load'}); await p.waitForFunction(()=>document.getElementById('stage').classList.contains('real-ready'),null,{timeout:120000}); await p.waitForTimeout(3000);
+for (const [t,sel] of [['case','#caseSec'],['ana','#anaSec'],['op','#opSec'],['cmp','#viewCmp .cp'],['men','#viewCmp .cp'],['heal','#hCards'],['heal','.hl-men'],['case','#mrSec']]){ await p.evaluate(t=>document.getElementById('tab-'+t).click(),t); await p.waitForTimeout(t==='heal'?5000:2500);
+ console.log('=== '+t+' '+sel+'\n'+await p.evaluate(sel=>{ const r=document.querySelector(sel); const vis=e=>e.offsetParent!==null&&e.getBoundingClientRect().height>0; return [...r.children].filter(vis).map(c=>`<${c.tagName.toLowerCase()}${c.id?'#'+c.id:''}.${(c.className||'').toString().split(' ')[0]}> ${Math.round(c.getBoundingClientRect().height)} ${/^H\d$/.test(c.tagName)?'«'+c.textContent.trim().slice(0,40)+'»':''}`).join(' | '); },sel)); }
+await b.close();})();

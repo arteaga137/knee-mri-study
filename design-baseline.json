@@ -1,0 +1,122 @@
+{
+ "tool": "mobile-redesign-app",
+ "version": 2,
+ "date": "2026-12-06",
+ "scope": "App web de un solo archivo (HTML + three.js), no React Native: las comprobaciones de RN se adaptaron; teclado, Dynamic Type y back de Android no aplican.",
+ "pass": "estático + en vivo (Chromium 390×844, sin GPU)",
+ "designScore": "A",
+ "slopScore": "A",
+ "categories": {
+  "navigation": "A-",
+  "anatomy": "B+",
+  "typography": "A-",
+  "color": "A",
+  "surfaces": "A",
+  "states": "A",
+  "interaction": "A",
+  "forms": "A",
+  "performance": "A-",
+  "copy": "A"
+ },
+ "findings": [
+  {
+   "id": "F01",
+   "impact": "high",
+   "category": "navigation",
+   "summary": "6 pestañas en la barra inferior (máximo 5); etiquetas de 10 px apretadas",
+   "status": "fixed"
+  },
+  {
+   "id": "F02",
+   "impact": "medium",
+   "category": "navigation",
+   "summary": "Hasta 4 filas de controles apiladas antes del contenido en Resonancia (el contenido empieza al 38 % de la pantalla)",
+   "status": "open"
+  },
+  {
+   "id": "F03",
+   "impact": "medium",
+   "category": "navigation",
+   "summary": "Las sub-pestañas están arriba y no se quedan fijas: tras 5–9 pantallas de scroll no se puede cambiar de vista",
+   "status": "fixed"
+  },
+  {
+   "id": "F04",
+   "impact": "medium",
+   "category": "navigation",
+   "summary": "Operación y Diagnóstico abren con un 3D sin título y con la acción principal fuera de pantalla",
+   "status": "fixed"
+  },
+  {
+   "id": "F05",
+   "impact": "high",
+   "category": "anatomy",
+   "summary": "Páginas de 5 a 9 pantallas de largo (Informe 9,0; Antes de operar 9,2; Operación 7,4) sin índice",
+   "status": "fixed"
+  },
+  {
+   "id": "F06",
+   "impact": "medium",
+   "category": "anatomy",
+   "summary": "El 3D ocupa 641 px fijos (76 % de la pantalla) en 4 vistas",
+   "status": "fixed"
+  },
+  {
+   "id": "F07",
+   "impact": "medium",
+   "category": "anatomy",
+   "summary": "Controles flotantes que se pisan (Simular cirugía sobre Vista/Capas; la explicación tapa el modelo en Aprende)",
+   "status": "open"
+  },
+  {
+   "id": "F11",
+   "impact": "medium",
+   "category": "anatomy",
+   "summary": "CSS pensado para escritorio y parcheado para móvil con reglas max-width:860px",
+   "status": "open"
+  },
+  {
+   "id": "F08",
+   "impact": "medium",
+   "category": "typography",
+   "summary": "Texto por debajo de 12 px: de 10 a 144 elementos por vista",
+   "status": "open"
+  },
+  {
+   "id": "F09",
+   "impact": "high",
+   "category": "interaction",
+   "tell": 19,
+   "summary": "Zonas táctiles por debajo de 44 px: botones de 21 px en 2024 vs 2026, enlaces de 36, cambiar fecha 28, Leer más 16",
+   "status": "fixed"
+  },
+  {
+   "id": "F12",
+   "impact": "medium",
+   "category": "performance",
+   "summary": "3,7 s hasta ver el modelo con 4G lenta (objetivo 2,5 s)",
+   "status": "open"
+  }
+ ],
+ "unverified": [
+  "iPhone real con barra de gestos (safe-area)",
+  "Tamaño de letra del sistema ampliado",
+  "Rendimiento del 3D en un móvil real (aquí no hay GPU)"
+ ],
+ "previous": {
+  "designScore": "B",
+  "categories": {
+   "navigation": "D",
+   "anatomy": "D",
+   "typography": "A-",
+   "color": "A",
+   "surfaces": "A",
+   "states": "A",
+   "interaction": "B",
+   "forms": "A",
+   "performance": "A-",
+   "copy": "A"
+  }
+ },
+ "notes": "F07 a medias (queda la explicación sobre el modelo en Aprende). F08 reducido (de 10–144 a 0–28 elementos por vista). F02, F11 y F12 sin tocar."
+}
