@@ -1,0 +1,7 @@
+// escritorio: las 9 vistas se abren, las 5 secciones marcan bien, sin plegables ni errores
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']}); const p=await b.newPage({viewport:{width:1280,height:800}}); const errs=[]; p.on('pageerror',x=>errs.push(x.message)); await p.route(/fonts\.(googleapis|gstatic)\.com/, r=>r.abort());
+await p.goto('http://localhost:8793/index.html#caso',{waitUntil:'load'}); await p.waitForFunction(()=>document.getElementById('stage').classList.contains('real-ready'),null,{timeout:120000}); await p.waitForTimeout(3000);
+const r=[]; for (const t of ['rm','cmp','men','case','ana','op','heal','sim','hoy']){ await p.evaluate(t=>document.getElementById('tab-'+t).click(),t); await p.waitForTimeout(2500); r.push(await p.evaluate(()=>[document.body.dataset.tab, document.querySelector('.sec.on').dataset.sec, [...document.querySelectorAll('.tab')].filter(b=>!b.hidden).length, location.hash, document.querySelectorAll('.fold-h').length])); }
+console.log(JSON.stringify(r), 'secs', await p.evaluate(()=>[...document.querySelectorAll('.sec')].map(s=>s.textContent.trim()).join('|')), 'errs', errs.length);
+await p.evaluate(()=>document.getElementById('tab-case').click()); await p.waitForTimeout(2500); await p.screenshot({path:'mob/desk.jpg',type:'jpeg',quality:70}); await b.close();})();
