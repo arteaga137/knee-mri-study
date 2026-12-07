@@ -1,0 +1,6 @@
+{
+  "name": "rodilla-build",
+  "private": true,
+  "description": "Dependencias para compilar la app (minificar el JavaScript)",
+  "dependencies": { "terser": "5.36.0" }
+}

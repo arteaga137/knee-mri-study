@@ -27,12 +27,13 @@ está en el código: la escribe el usuario y se guarda solo en su navegador.
 ## Compilar y probar
 
 ```bash
+(cd perf && npm install)       # una vez: instala terser, el minificador
 bash perf/build.sh              # fuente → dist/ (minificado) y site/index.html (copia local)
 node perf/serve.js site 8793    # servidor local con gzip
 node hv/regr.js                 # regresión general (necesita Playwright y Chromium)
 ```
 
-`build.sh` necesita `terser` (ver `perf/dist.js`) y, para la copia local, three.js r128 y
+Para la copia local de pruebas hacen falta además three.js r128 y
 OrbitControls en `site/vendor/` (no incluidos: se descargan de jsDelivr, versión 0.128.0).
 Las imágenes de resonancia que usa la app no están en el repositorio, así que en local esas
 vistas salen vacías.
