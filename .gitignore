@@ -1,0 +1,31 @@
+# Datos médicos y personales: NUNCA van al repositorio
+*.dcm
+*.DCM
+DICOMDIR
+dcm/
+*.npy
+*.npz
+*.glb
+*.gltf
+*.usdz
+*.obj
+*.ply
+*.zip
+*.mp4
+*.mov
+*.pdf
+scan*/
+vid*/
+pop/
+site/rm/
+site/rm24/
+informes/
+# Capturas y salidas de pruebas
+*.jpg
+*.jpeg
+*.png
+# Generado al compilar
+dist/
+site/index.html
+node_modules/
+backup-*.html
