@@ -29,3 +29,4 @@ dist/
 site/index.html
 node_modules/
 backup-*.html
+site/vendor/
