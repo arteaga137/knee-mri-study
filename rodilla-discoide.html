@@ -566,6 +566,62 @@ summary{cursor:pointer;font:600 13px var(--f-body);color:var(--muted)}
 .hg-ans h3{margin:0 0 4px;font:600 14.5px/1.3 var(--f-body);color:var(--amber)}
 .hg-ans p{margin:0;font-size:14.5px;line-height:1.5}
 .hg-ans span{color:var(--muted)}
+/* --- Cómo trabaja el menisco al apoyar (v68) --- */
+.hl-load{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px;display:flex;flex-direction:column;gap:12px}
+.hl-load h2{margin:0;font:600 19px/1.25 var(--f-display);color:var(--fg)}
+.ld-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.ld-stage{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:radial-gradient(120% 90% at 50% 15%,#12283a,#081c2c)}
+.ld-stage canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.ld-lbl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.ld-lbl text{font:600 13.5px var(--f-body);fill:#fff;paint-order:stroke;stroke:#061521;stroke-width:3.5px;stroke-linejoin:round;dominant-baseline:middle}
+.ld-lbl text.dim{font-weight:500;font-size:12.5px;fill:#b9d0dc}
+.ld-lbl text.am{fill:#ffbf68}
+.ld-lbl text.in{fill:#0b2130;stroke:none;font-weight:700}
+.ld-lbl text.ink{fill:#081c2c;stroke:none;font-size:11.5px;font-weight:700}
+.ld-lbl line{stroke:#fff;stroke-width:1.2}
+.ld-lbl line.am,.ld-lbl circle.am{stroke:#ffbf68}
+.ld-lbl line.dim{stroke:#b9d0dc;stroke-dasharray:3 3}
+.ld-lbl circle{fill:#061521;stroke:#fff;stroke-width:1.4}
+.ld-lbl circle.dim{stroke:#b9d0dc}
+.ld-alt{position:absolute;inset:0;width:100%;height:100%}
+.ld-alt text{font:600 12.5px var(--f-body);fill:#f3f6f7}
+.ld-alt text.mu{font-weight:500;fill:#a5c1d0;font-size:11.5px}
+.ld-alt text.te{fill:#52e2c6;font-size:15px;font-weight:700}
+.ld-alt text.am{fill:#ffbf68}
+.ld-tag{position:absolute;left:10px;bottom:7px;font:600 11.5px var(--f-body);letter-spacing:.04em;color:#a5c1d0;pointer-events:none}
+.ld-ctl{display:flex;flex-direction:column;gap:8px}
+.ld-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ld-row label{font-size:13.5px;color:var(--muted);flex:1 1 150px;display:flex;flex-direction:column;gap:2px}
+.ld-row input[type=range]{width:100%;min-height:32px;accent-color:var(--amber)}
+.ld-btn{font:600 13px var(--f-body);min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.ld-btn[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#1a1405}
+.ld-steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.ld-steps button{flex:0 0 auto;font:600 13px var(--f-body);min-height:36px;min-width:36px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.ld-steps button[aria-current="step"]{background:var(--amber);border-color:var(--amber);color:#1a1405}
+.ld-card{border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ld-card .k{font:600 12px var(--f-body);letter-spacing:.05em;color:var(--muted);margin:0}
+.ld-card h3{margin:0;font:600 18px/1.25 var(--f-display);color:var(--fg)}
+.ld-card .big{margin:0;font:700 24px/1.15 var(--f-body);color:#52e2c6;font-variant-numeric:tabular-nums}
+.ld-card p{margin:0;font-size:14.5px;line-height:1.5}
+.ld-card .note{color:var(--amber);font-weight:600;font-size:13.5px}
+.ld-card .foot{color:var(--muted);font-size:14px}
+.ld-nav{display:flex;gap:8px;justify-content:space-between}
+.ld-calc{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:8px;background:rgba(82,226,198,.06);border:1px solid rgba(82,226,198,.25)}
+.ld-calc label{font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.ld-calc input[type=number]{font:600 16px var(--f-body);width:8.5em;min-height:40px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.ld-calc input[type=range]{width:100%;min-height:32px;accent-color:#52e2c6}
+.ld-calc output,.ld-calc .eq{font:500 14px/1.5 var(--f-body);font-variant-numeric:tabular-nums;color:var(--fg);display:block}
+.ld-calc .eq b{color:#52e2c6}
+.ld-feet{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ld-feet div{border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center}
+.ld-feet span{display:block;font-size:12.5px;color:var(--muted)}
+.ld-feet b{display:block;font:700 18px var(--f-body);color:#52e2c6;font-variant-numeric:tabular-nums}
+.ld-feet i{display:block;height:6px;border-radius:3px;background:#52e2c6;margin:6px auto 0;min-width:2px}
+.ld-svg{display:block;width:100%;height:auto}
+.ld-svg text{font:500 12px var(--f-body);fill:var(--muted)}
+.ld-src{font-size:13px;color:var(--muted);margin:0}
+.ld-src a{color:var(--muted)}
+@media (max-width:860px){ .ld-grid{grid-template-columns:1fr} .ld-btn{min-height:44px} .ld-steps{gap:4px} .ld-steps button{min-height:44px;min-width:40px;padding:6px 4px;flex:1 1 0} .ld-calc input[type=number]{font-size:16px!important} }
 /* --- Músculos que sostienen la rodilla (v67) --- */
 .hl-mus{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px;display:flex;flex-direction:column;gap:12px}
 .hl-mus h2{margin:0;font:600 19px/1.25 var(--f-display);color:var(--fg)}
@@ -1015,6 +1071,7 @@ body[data-tab="hoy"] .panel > header, body[data-tab="hoy"] #opBar, body[data-tab
         <button class="btn primary big" type="button" id="bOpRealTop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span><b>Ver tu operación</b><small>25 pasos en 3D · unos 4 min</small></span></button>
         <button class="btn big" type="button" id="bHealTop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span><b>Ver la curación en 3D</b><small>Toda la rodilla, día a día · 10 capítulos</small></span></button>
         <button class="btn big" type="button" id="bMoveTop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span><b>Ver cómo se mueve tu menisco</b><small>Al doblar la rodilla · de 0° a 130°</small></span></button>
+        <button class="btn big" type="button" id="bLoadTop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span><b>Ver cómo trabaja al apoyar el pie</b><small>Con el peso encima · 5 pasos en tu rodilla</small></span></button>
       </div>
       <h2>Lo que se encontró en el quirófano</h2>
       <p class="note">Seis frases resumen el informe. Pulsa una para verla en tu rodilla; abre «Qué significa» para el término exacto y la comparación con la RM.</p>
@@ -1494,6 +1551,40 @@ body[data-tab="hoy"] .panel > header, body[data-tab="hoy"] #opBar, body[data-tab
       <figcaption id="musCap">Calendario orientativo de cada grupo. Los plazos salen de protocolos de rehabilitación publicados para injerto de isquiotibiales con sutura de menisco y de la guía de Aspetar; cambian según el cirujano y según cómo responda tu pierna. Toca para ir a ese día.</figcaption>
     </figure>
     <p class="hl-note">El modelo es esquemático: los músculos están colocados en sus orígenes e inserciones reales, pero con formas simplificadas. Qué ejercicios hacer y con cuánta carga lo decide tu fisio; aquí solo se explica el porqué y el orden.</p>
+  </section>
+  <section class="hl-load" aria-labelledby="ldTitle">
+    <h2 id="ldTitle">Cómo trabaja tu menisco al apoyar el pie</h2>
+    <p class="hg-lede">Ahora que vuelves a cargar peso: qué le pasa al menisco externo cuando el fémur lo aprieta contra la tibia, qué lo sujeta y qué se puede calcular y qué no. Míralo primero en tu propia rodilla.</p>
+    <button type="button" class="btn primary big" id="ldGo3d" style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span><b>Verlo en tu rodilla en 3D</b><small>El mismo modelo de tu operación, cargando peso · 5 pasos</small></span></button>
+    <p class="hg-lede" style="margin:0">Debajo, el mismo mecanismo en esquema, con las cuentas: útil para los números, que en el modelo real no caben.</p>
+    <div class="ld-grid">
+      <div>
+        <div class="ld-stage" id="ldStage">
+          <canvas id="ldCv" aria-label="Modelo 3D del compartimento externo de la rodilla derecha: fémur, menisco y tibia. Arrastra para girarlo."></canvas>
+          <svg class="ld-lbl" id="ldLbl" aria-hidden="true"></svg>
+          <svg class="ld-alt" id="ldAlt" viewBox="0 0 360 300" role="img" hidden></svg>
+          <span class="ld-tag" id="ldTag"></span>
+        </div>
+        <div class="ld-ctl" id="ldCtl">
+          <div class="ld-row">
+            <label><span>Carga: <b id="ldQv" style="color:var(--fg)"></b></span><input id="ldQ" type="range" min="0" max="100" value="60" aria-label="Carga sobre la rodilla"></label>
+            <button type="button" class="ld-btn" id="ldPlay" aria-pressed="false">Animar</button>
+          </div>
+          <div class="ld-row" role="group" aria-label="Opciones de vista">
+            <button type="button" class="ld-btn" id="ldCut" aria-pressed="true">Corte</button>
+            <button type="button" class="ld-btn" id="ldFem" aria-pressed="true">Fémur</button>
+            <button type="button" class="ld-btn" id="ldAmp" aria-pressed="true">Ampliado ×4</button>
+          </div>
+        </div>
+      </div>
+      <div class="ld-side" style="display:flex;flex-direction:column;gap:10px;min-width:0">
+        <div class="ld-steps" id="ldSteps" role="group" aria-label="Pasos"></div>
+        <div class="ld-card" id="ldCard" aria-live="polite"></div>
+        <div class="ld-nav"><button type="button" class="ld-btn" id="ldPrev">← Anterior</button><button type="button" class="ld-btn" id="ldNext">Siguiente →</button></div>
+      </div>
+    </div>
+    <p class="ld-src">Fuentes: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3435920/" target="_blank" rel="noopener">Fox y cols., ciencia básica del menisco</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8586250/" target="_blank" rel="noopener">resonancia con carga en rodillas sanas</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6225620/" target="_blank" rel="noopener">fuerzas de contacto y músculos</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12310086/" target="_blank" rel="noopener">consenso de rehabilitación meniscal</a>.</p>
+    <p class="hl-note">Modelo educativo. No hay simulación física detrás: el aplastamiento es ilustrativo y el desplazamiento hacia fuera usa la media publicada en rodillas sanas. No mide tu cicatrización ni la tensión de tus puntos.</p>
   </section>
   <section class="hl-men" aria-labelledby="hmTitle">
     <div class="hm-top">
@@ -3543,7 +3634,7 @@ function setFemurOpacity(v){
 function applyPose(){
   const f = +$('#flex').value, d = +$('#dist').value;
   femurPivot.rotation.x = -f * Math.PI/180; femurPivot.rotation.z = valgus;   // valgo leve = pinzamiento externo
-  femurPivot.position.y = FEM_Y + d;
+  femurPivot.position.y = FEM_Y + d - (LOADOP ? LD3.drop : 0);   // al cargar, el fémur baja un poco sobre el menisco
   femurPivot.position.z = FEM_Z - (MOVEOP ? MOVE.roll*moveU(f) : 0);   // al doblar, el fémur rueda y se desliza hacia atrás sobre la tibia
   $('#flexOut').textContent = f + '°'; $('#distOut').textContent = d + ' mm';
   updateLigaments();
@@ -3843,7 +3934,7 @@ function tick(){
   if (frame % 20 === 1) scene.traverse(o => { if (!o.isMesh) return; const m = o.material, opaque = m && !Array.isArray(m) && (!m.transparent || m.opacity > 0.9);
     o.castShadow = opaque && o.visible; o.receiveShadow = opaque && SHADOW_RECV.has(m); });
   // simulador con el fémur oculto: sin fémur tampoco se dibujan los ligamentos que van a él (no quedan cabos cortados)
-  ligGroup.visible = !MOVEOP && !(curTab === 'sim' && !caseMode && femurMat.opacity < 0.05 && !OP.on);   // en «tu menisco al doblar» solo se ven huesos y meniscos
+  ligGroup.visible = !MOVEOP && !LOADOP && !(curTab === 'sim' && !caseMode && femurMat.opacity < 0.05 && !OP.on);   // en «tu menisco al doblar» solo se ven huesos y meniscos
   updateLabels();
   { const front = curTab === 'sim' && !OP.on && camera.position.clone().sub(controls.target).normalize().z > 0.7;
     [LIGS[4] && LIGS[4].mesh, extra.quad].forEach(m => { if (m && m.userData.want !== undefined) m.visible = m.userData.want && !front; });
@@ -3852,7 +3943,7 @@ function tick(){
   renderer.setScissorTest(false);
   renderer.setViewport(0, 0, W, H);
   capsTick();
-  if (MOVEOP && OP.on && mvMen()) moveRender(); else renderer.render(scene, camera);
+  if (MOVEOP && OP.on && mvMen()) moveRender(); else if (LOADOP && OP.on) loadRender(); else renderer.render(scene, camera);
   if (OP.on){ renderScope(); if (frame % 6 === 0) renderReport(); return; }
   if (miniRect.s <= 0){ if (frame % 6 === 0) renderReport(); return; }   // minimapa oculto: no se dibuja (un tamaño negativo rompería el lienzo)
   // Minimapa axial (sin fémur ni rótulos)
@@ -4916,7 +5007,7 @@ function healApply(st){
 }
 function healHud(){
   let h = $('#healHud'); if (!h){ h = document.createElement('div'); h.id = 'healHud'; h.className = 'healhud'; $('#opCap').parentElement.appendChild(h); }
-  const on = HEALOP && OP.on && !MOVEOP; h.hidden = !on; if (!on) return;
+  const on = HEALOP && OP.on && !MOVEOP && !LOADOP; h.hidden = !on; if (!on) return;
   const D = Math.round(HS.d), key = D + '|' + (RO.cap || ''); if (h.dataset.k === key) return; h.dataset.k = key;
   const ALL = {2:'Injerto', 4:'Menisco', 3:'Túneles', 5:'Tendones', 6:'Hueso', 0:'Rodilla', 1:'Piel'}, foc = (opSteps()[OP.i] || {}).focus || [0, 6, 1, 4, 2];
   const chips = foc.map(i => [i, ALL[i]]).map(([i, l]) => { const ph = HEAL_T[i].ph; let k = 0; ph.forEach((p, q) => { if (p[0] <= D) k = q; });
@@ -5267,9 +5358,75 @@ const OPSTEPS_MOVE = MOVE_ANG.map((a, i) => ({title:`${a}° · ${MOVE_TTL[i]}`, 
   run(t){ restPose(1); hideTools(); setAcl({rupt:0, tun:0, pinF:0, lead:0, graft:false, gk:0, fbtn:0, scr:0, stp:0}); ligGroup.visible = false;   // solo huesos y meniscos: el injerto y los ligamentos se ocultan para ver el movimiento
     const td = hlToday(); this.d = td == null ? 28 : clamp(td, 0, HEAL_MAX);
     RO.flex = Math.round((this.from + (a - this.from)*smooth(clamp(t/0.72, 0, 1)))*2)/2; RO.cap = ''; moveApply(RO.flex); }}));
+/* ── Tu menisco al apoyar el pie, en el modelo real (v68) ──
+   Cuarta secuencia del reproductor. Misma idea que «al doblar»: todo sale de loadApply(q), con q de 0 (sin peso) a 1 (cargado).
+   Sobre TU modelo: el fémur baja un poco, el menisco externo se aplasta (ilustrativo) y su borde de fuera se desplaza hacia fuera
+   0,68 mm × q (media publicada en rodillas sanas con el 50 % del peso, a 0°), ampliado ×4 para que se vea salvo en el paso «a escala real».
+   El borde de dentro (el del centro de la rodilla) se queda quieto: el menisco se estira hacia fuera anclado por sus dos raíces. */
+let LOADOP = false;
+const LD3 = {g:null, src:null, objs:[], q:0, amp:4, drop:0, flat:0.12};
+const ld3Hoop = new THREE.MeshBasicMaterial({toneMapped:false, color:0xffb347, transparent:true, opacity:0, depthTest:false, depthWrite:false, side:THREE.DoubleSide});
+const ld3Root = new THREE.MeshBasicMaterial({toneMapped:false, color:0xffc64a, depthTest:false, depthWrite:false, transparent:true});
+// Cinta plana y abierta a lo largo de una lista de puntos (como mvDashes, pero continua y sin cerrar el contorno)
+function ld3Ribbon(P, w){ const pos = []; for (let i = 0; i < P.length - 1; i++){ const a = P[i], b = P[i + 1], d = b.clone().sub(a), L = d.length(); if (L < 1e-6) continue; d.divideScalar(L); const nx = d.z*w/2, nz = -d.x*w/2;
+    pos.push(a.x + nx, a.y, a.z + nz, a.x - nx, a.y, a.z - nz, b.x - nx, b.y, b.z - nz, a.x + nx, a.y, a.z + nz, b.x - nx, b.y, b.z - nz, b.x + nx, b.y, b.z + nz); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); const m = new THREE.Mesh(g, ld3Hoop); m.renderOrder = 47; m.frustumCulled = false; return m; }
+function ld3Box(){ const M = mvMen(), bb = moveBB(M).clone(), p = LD3.p0 || M.position; return {minX:bb.min.x + p.x, maxX:bb.max.x + p.x, minY:bb.min.y + p.y, maxY:bb.max.y + p.y, minZ:bb.min.z, maxZ:bb.max.z}; }
+function loadApply(q, amp, o){
+  const M = mvMen(); if (!M) return; o = o || {};
+  if (LD3.src !== M.geometry){   // primera vez con esta malla: se guarda la posición de reposo de todo lo que viaja con el menisco y se crean las marcas
+    LD3.src = M.geometry; LD3.p0 = M.position.clone(); LD3.objs = moveLat(); LD3.objs.forEach(x => { x.userData.ld0 = [x.position.x, x.position.y]; });
+    if (LD3.g) scene.remove(LD3.g); const g = LD3.g = new THREE.Group(); scene.add(g); const b = ld3Box(), cx = (b.minX + b.maxX)/2, cz = (b.minZ + b.maxZ)/2;
+    LD3.ghost = new THREE.Mesh(M.geometry, mv3Ghost); LD3.ghost.position.copy(LD3.p0); LD3.ghost.renderOrder = 3; g.add(LD3.ghost);              // dónde está sin carga (volumen)
+    LD3.dash = mvDashes(MXD.men.map(p => new V3(-p[0], b.maxY + 0.9, p[1])), 2.4, 1.7, 0.8); g.add(LD3.dash);                                        // y su contorno de trazos, para las vistas desde arriba
+    const outer = MXD.men.slice(0, 21).map(p => new V3(-p[0], b.maxY + 0.5, p[1])), C = new V3(-23, b.maxY + 0.5, -5);                               // borde de fuera del contorno real, de raíz a raíz
+    LD3.hoop = new THREE.Group(); [0.96, 0.86, 0.76].forEach(k => LD3.hoop.add(ld3Ribbon(outer.map(p => C.clone().add(p.clone().sub(C).multiplyScalar(k))), 1.0))); g.add(LD3.hoop);   // tres haces de fibras
+    LD3.roots = [outer[0], outer[20]].map(p => { const m = new THREE.Mesh(new THREE.SphereGeometry(1.5, 14, 10), ld3Root); m.position.set(p.x - 1.5, b.minY + 1.5, p.z); m.renderOrder = 58; g.add(m); return m; });
+    LD3.dn = [mvArrow(), mvArrow()]; LD3.dn.forEach((a, i) => { a.rotation.x = -Math.PI/2; a.position.set(cx - 6 + 12*i, b.maxY + 30, cz + 2); g.add(a); });   // carga: flechas hacia abajo sobre el cóndilo
+    LD3.out = mvArrow(); LD3.out.rotation.y = Math.PI/2; g.add(LD3.out);                                                                            // tendencia a salir hacia fuera
+    LD3.tag = moveTag('Raíces', '#ffc64a'); LD3.tag.position.set(outer[0].x + 9, b.maxY + 3, (outer[0].z + outer[20].z)/2); }
+  const b = ld3Box(), H = b.maxY - b.minY, wdt = b.maxX - b.minX, d = LD_DISP*amp*q, sx = 1 + d/wdt, sy = 1 - LD3.flat*q;
+  LD3.q = q; LD3.amp = amp; LD3.drop = LD3.flat*q*H*0.7;
+  LD3.objs.forEach(x => { const p0 = x.userData.ld0; x.scale.x = sx; x.scale.y = sy; x.position.x = b.maxX - sx*(b.maxX - p0[0]); x.position.y = b.minY - sy*(b.minY - p0[1]); });
+  LD3.hoop.scale.x = sx; LD3.hoop.position.x = b.maxX*(1 - sx); LD3.hoop.position.y = -LD3.flat*q*H;
+  femurPivot.position.y = FEM_Y + (+$('#dist').value) - LD3.drop;
+  const set = (g, l) => { g.visible = l > 1.2; if (!g.visible) return; const L = Math.max(0.2, l - 4.8); g.userData.sh.scale.z = L; g.userData.sh.position.z = -L/2; g.userData.hd.position.z = -L - 2.4; };
+  LD3.g.visible = true; LD3.ghost.visible = q > 0.03 && !o.top && !o.sut; LD3.dash.visible = !!o.top; LD3.dn.forEach(a => { set(a, o.load === false ? 0 : 7 + 9*q); if (q < 0.03) a.visible = false; });
+  LD3.out.position.set(b.minX - d - 1.5, b.minY + H*0.45, (b.minZ + b.maxZ)/2 - 4); set(LD3.out, q < 0.03 ? 0 : 6 + 5*q);
+  ld3Hoop.opacity = o.hoop ? 0.25 + 0.7*q : 0; LD3.roots.forEach(r => r.visible = !!o.hoop); LD3.tag.visible = !!o.hoop;
+  sutureMat.depthTest = implMat.depthTest = !o.sut;
+  medOver.forEach(m => m.visible = false); if (wrisMesh) wrisMesh.visible = false; if (extra.popT) extra.popT.visible = false;
+  $('#opTech').textContent = q < 0.03 ? 'Sin carga' : `Carga ${Math.round(q*100)} % · el borde de fuera se ha movido ${ldN(LD_DISP*q, 2)} mm` + (amp > 1 ? ` (dibujado ×${amp} para que se vea)` : ' (a escala real)');
+}
+function loadRender(){   // como en «al doblar»: fuera lo que aquí distrae (vasos de la cápsula, cicatriz, hendidura) solo durante el dibujo
+  const hid = [capLine, scarBand, rimVesG, typeof lesG !== 'undefined' ? lesG : null].filter(o => o && o.visible); hid.forEach(o => o.visible = false);
+  renderer.render(scene, camera); hid.forEach(o => o.visible = true); }
+function loadReset(){
+  LD3.objs.forEach(x => { const p0 = x.userData.ld0; if (!p0) return; x.scale.x = x.scale.y = 1; x.position.x = p0[0]; x.position.y = p0[1]; });
+  if (LD3.g) LD3.g.visible = false; if (LD3.tag) LD3.tag.visible = false; LD3.src = null; LD3.drop = 0; sutureMat.depthTest = implMat.depthTest = true;
+  applyPose(); ligGroup.visible = $('#tLig').checked; medOver.forEach(m => m.visible = REALOP); if (wrisMesh) wrisMesh.visible = true; if (extra.popT) extra.popT.visible = true; $('#opTech').textContent = ''; $('#view3d').classList.remove('loading3d'); }
+// Vistas calculadas desde la caja del menisco: de frente y algo de fuera (se ve la cuña entre los huesos) y desde arriba (se ve el aro)
+const ld3View = (dx, dy, dz) => { const b = ld3Box(), T = new V3((b.minX + b.maxX)/2, (b.minY + b.maxY)/2 + (dy < 100 ? 6 : 0), (b.minZ + b.maxZ)/2), k = innerWidth < 700 ? 1.0 : 1.5, P = T.clone().add(new V3(dx*k, dy*k, dz*k));
+  const f = T.clone().sub(P), d = f.length(), rt = new V3().crossVectors(f.normalize(), _Y).normalize(), up = new V3().crossVectors(rt, f).normalize(), sh = innerWidth < 700 ? up.multiplyScalar(-0.02*d) : rt.multiplyScalar(-0.035*d).add(up.multiplyScalar(-0.11*d));
+  return {p:P.add(sh).toArray(), t:T.add(sh).toArray()}; };
+const ld3Press = t => t < 0.45 ? (1 - Math.cos(2*Math.PI*t/0.45))/2 : smooth(clamp((t - 0.5)/0.35, 0, 1));   // aprieta, suelta, y vuelve a apretar y se queda cargado
+const LOAD_NOTE = ' <small>Modelo educativo: el aplastamiento es ilustrativo y el desplazamiento usa la media publicada en rodillas sanas (0,68 ± 2,53 mm). No mide tu cicatrización. Cuánto cargar lo marcan tu cirujano y tu fisio.</small>';
+const LOAD_STEPS = [
+  {title:'Al apoyar el pie', fem:1, v:[-75, 38, 150], o:{}, text:'Al apoyar, el fémur aprieta tu menisco externo contra la tibia. El menisco es una cuña: más alto por fuera, casi nada por dentro. Esa forma hace que la carga se reparta sobre más superficie. Las flechas marcan la carga; en violeta, dónde está el menisco sin peso.'},
+  {title:'Qué cambia al cargar', fem:0.2, v:[-95, 30, 130], o:{}, text:'Con el fémur transparente se ve mejor: al aplastarse, el menisco tiende a ensancharse hacia fuera, como una arandela de goma. La flecha lateral señala esa tendencia y la silueta violeta, la posición sin carga.'},
+  {title:'Qué frena ese movimiento', fem:0, v:[-25, 150, 75], o:{hoop:1, load:false, top:1}, text:'Desde arriba y sin el fémur. Las fibras de colágeno recorren el menisco de raíz a raíz, siguiendo su curva (cintas de color ámbar). Cuando el menisco intenta abrirse, se tensan como el aro de un barril. Las dos raíces lo anclan a la tibia: sin ellas, el aro se abriría.'},
+  {title:'¿Cuánto se desplaza?', fem:0, v:[-25, 150, 75], o:{hoop:1, load:false, top:1}, real:1, text:'Primero a escala real y después ampliado cuatro veces. En 15 hombres sanos de 23 a 28 años, con el 50 % del peso y la rodilla recta, el borde se desplazó 0,68 mm de media, con una dispersión de ±2,53 mm: varía más entre personas que lo que se mueve. Los autores no vieron que el menisco se saliera del borde de la tibia.'},
+  {title:'Tu reparación', fem:0.12, v:[-110, 60, -95], o:{sut:1, load:false}, text:'Desde atrás y por fuera, donde están tus puntos. A tu menisco se le dio forma de C y se cosió su borde a la cápsula. Al cargar, ese borde es justo el que tiende a irse hacia fuera, y las fibras que lo frenan son las que la sutura mantiene unidas mientras cicatrizan. Ni tu peso ni este modelo dicen cuánto resiste tu reparación.'}
+];
+const OPSTEPS_LOAD = LOAD_STEPS.map(S => ({title:S.title, d0:28, d1:28, d:28, dur:7.5, fem:S.fem, men:true, noSkin:true, noCaps:true, noBruise:true, noInc:true, get view(){ return ld3View(S.v[0], S.v[1], S.v[2]); }, tag:'Tu menisco al apoyar', text:S.text + LOAD_NOTE,
+  run(t){ restPose(1); hideTools(); setAcl({rupt:0, tun:0, pinF:0, lead:0, graft:false, gk:0, fbtn:0, scr:0, stp:0}); ligGroup.visible = false;
+    const td = hlToday(); this.d = td == null ? 28 : clamp(td, 0, HEAL_MAX); RO.flex = 0; RO.cap = '';
+    if (S.real) loadApply(t < 0.5 ? (1 - Math.cos(2*Math.PI*t/0.5))/2 : (1 - Math.cos(2*Math.PI*(t - 0.5)/0.5))/2, t < 0.5 ? 1 : 4, S.o); else loadApply(ld3Press(t), 4, S.o); }}));
+function loadStart(){ if (!REALOP) setTab('op'); if (OP.on) opStop(false); HEALOP = true; LOADOP = true; opStart(); secMark(); }
+$('#bLoadTop').addEventListener('click', loadStart); { const b = document.getElementById('ldGo3d'); if (b) b.addEventListener('click', loadStart); }
 function moveStart(){ if (!REALOP) setTab('op'); if (OP.on) opStop(false); HEALOP = true; MOVEOP = true; $('#view3d').classList.add('moving'); const fl = $('#flex'); fl.max = 130; fl.step = 0.5; opStart(); secMark(); }
 $('#bMoveTop').addEventListener('click', moveStart);
-function opSteps(){ return (REALOP && HEALOP ? (MOVEOP ? OPSTEPS_MOVE : OPSTEPS_HEAL) : REALOP ? OPSTEPS_REAL : anaMode ? OPSTEPS_ANA : OPSTEPS).filter(s => (!s.variant || s.variant === OP.variant) && (!s.cond || s.cond()) && (!s.when || Object.keys(s.when).every(k => OP.var[k] === s.when[k]))); }
+function opSteps(){ return (REALOP && HEALOP ? (LOADOP ? OPSTEPS_LOAD : MOVEOP ? OPSTEPS_MOVE : OPSTEPS_HEAL) : REALOP ? OPSTEPS_REAL : anaMode ? OPSTEPS_ANA : OPSTEPS).filter(s => (!s.variant || s.variant === OP.variant) && (!s.cond || s.cond()) && (!s.when || Object.keys(s.when).every(k => OP.var[k] === s.when[k]))); }
 
 /* --- vista del artroscopio: segunda cámara en la punta de la óptica, con su propia luz --- */
 const SCOPE_BG = new THREE.Color(0x3a1714);
@@ -5383,7 +5540,7 @@ function opStop(reload = true){
   lesG.visible = false;
   INC.g.visible = INC.gF.visible = false;
   if (!OP.on) return;
-  if (HEALOP){ HEALOP = false; healReset(); if (MOVEOP){ MOVEOP = false; moveReset(); } secMark(); }
+  if (HEALOP){ HEALOP = false; healReset(); if (MOVEOP){ MOVEOP = false; moveReset(); } if (LOADOP){ LOADOP = false; loadReset(); } secMark(); }
   OP.on = false; opG.visible = false; hideTools(); clearBits(); OP.lux = OP.lux0 = null;
   [opMen, opHandle, opTearL].forEach(o => { if (o){ opG.remove(o); o.geometry.dispose(); } }); opMen = opHandle = opTearL = null; showSutures(0);
   fluidParts.concat(synParts, cleaveParts).forEach(f => f.m.scale.copy(f.s));
@@ -6276,6 +6433,182 @@ function musRender(){
     $('#musGantt').innerHTML = h; }
   musDraw();
 }
+/* ============ Cómo trabaja el menisco al apoyar (v68) ============
+   Compartimento EXTERNO de la rodilla DERECHA, en milímetros. Ejes: −x = exterior de la rodilla, +x = centro; +y = arriba; +z = delante.
+   El cóndilo del fémur es una esfera de radio LD_R que baja al cargar. El menisco es la CUÑA que rellena el hueco entre esa esfera
+   y la tibia, desde el radio LD_RI hasta LD_RO: por eso su cara de arriba es cóncava y su borde exterior es el más alto.
+   Lo que se mueve con la carga q (0–1):
+     · el fémur baja LD_DROP·q (ilustrativo: no hay dato medido del aplastamiento);
+     · el menisco se desplaza hacia fuera LD_DISP·q·amp, máximo en el cuerpo y nulo en las raíces (factor sen²).
+       LD_DISP = 0,68 mm es la media publicada con el 50 % del peso a 0° de flexión en 15 hombres sanos (±2,53 mm).
+   Las cifras de las fichas coinciden con el documento de cálculo: g = 9,80665 m/s², W = m·g, R = f·W, P = F/A. */
+const LD_R = 26, LD_RI = 7, LD_RO = 17, LD_GAP = 0.95, LD_DROP = 0.75, LD_DISP = 0.68, LD_SD = 2.53, LD_G = 9.80665, LD_A0 = 36, LD_A1 = 324;
+const LD_STEPS = [
+ {t:'Al apoyar el pie', h:'Menisco externo', b:'El menisco es una cuña de fibrocartílago entre el fémur, que es curvo, y la tibia, que es casi plana. Al apoyar, el fémur lo aprieta contra la tibia; su forma hace que la carga se reparta sobre una superficie mayor.', n:'Rodilla derecha · corte frontal', f:'Esquema anatómico genérico. Sube y baja la carga para verlo.', v:{az:0, el:.03, cut:1, fem:1}},
+ {t:'¿Cuánto peso recibe el pie?', h:'', b:'Quieto, sin muletas, el suelo empuja cada pie hacia arriba con una parte de tu peso. Es lo único que se puede calcular con una báscula.', n:'', f:'Es la fuerza del suelo sobre el pie. La carga dentro de la rodilla depende además de los músculos, la postura y la flexión: no se puede asignar esta cifra al menisco.', v:{az:0, el:.03, cut:1, fem:1}, x:'calc', alt:1},
+ {t:'Qué cambia al cargar', h:'Compresión', b:'Al aplastarse, el tejido tiende a ensancharse hacia fuera, como una arandela de goma. El líquido de su interior también ayuda a resistir la compresión.', n:'Fíjate en el borde exterior al subir la carga', f:'La flecha horizontal indica hacia dónde tiende a desplazarse.', v:{az:0, el:.03, cut:1, fem:1, q:1}},
+ {t:'Qué frena ese movimiento', h:'Fibras de colágeno y raíces', b:'Las fibras recorren el menisco de punta a punta, siguiendo su curva. Cuando el menisco intenta abrirse hacia fuera, se tensan como el aro de un barril. Las dos raíces lo anclan a la tibia: sin ellas, el aro se abriría.', n:'En ámbar, la tensión y los anclajes', f:'Las líneas representan haces de fibras. Su color sube con la carga.', v:{az:.5, el:.95, cut:0, fem:0}},
+ {t:'¿Cuánto se desplaza?', h:'0,68 ± 2,53 mm', b:'En 15 hombres sanos de 23 a 28 años, con el 50 % del peso del cuerpo y la rodilla recta, el menisco externo se desplazó hacia fuera 0,68 mm de media. La dispersión es grande, y los autores no detectaron que se saliera del borde de la tibia.', n:'Resonancia con carga, a 0° de flexión', f:'Datos de rodillas sanas: no predicen cuánto se mueve la tuya.', v:{az:0, el:.03, cut:1, fem:1}, x:'disp'},
+ {t:'Fuerza y presión', h:'Presión media', b:'La misma fuerza repartida sobre el doble de superficie produce la mitad de presión media. Eso es lo que aporta el menisco: superficie. La presión se mide en megapascales (MPa): 1 MPa equivale a unos 10 kilos apoyados en cada centímetro cuadrado.', n:'Ejemplo con valores inventados para comparar', f:'Presión media = fuerza ÷ superficie de contacto. La presión máxima en un punto puede ser mayor que la media.', v:{az:.35, el:.7, cut:0, fem:0}, x:'pres', alt:1},
+ {t:'Tu reparación', h:'Menisco discoide, recortado y cosido', b:'A tu menisco se le dio forma de C y se cosió su borde a la cápsula, en la parte de atrás y de fuera (puntos azules). Al cargar, ese borde es justo el que tiende a irse hacia fuera (flecha ámbar), y las fibras que lo frenan son las que la sutura debe mantener unidas mientras cicatrizan.', n:'Sigue la pauta de tu cirujano', f:'Vista girada: ahora se mira desde atrás y desde fuera. El modelo explica la mecánica general. Ni tu peso ni este dibujo dicen cuánto se mueve tu reparación ni cuánto resiste.', v:{az:-2.45, el:.62, cut:0, fem:0}}
+];
+let ld = {init:false, q:.6, step:0, cut:true, fem:true, amp:4, az:0, el:.03, play:false, f:.5, cr:0, area:400};
+const ldN = (x, d) => x.toLocaleString('es-ES', {minimumFractionDigits:d == null ? 1 : d, maximumFractionDigits:d == null ? 1 : d});
+function ldKg(){ try { const v = parseFloat(localStorage.getItem('rdk-kg')); return v >= 30 && v <= 250 ? v : null; } catch (e) { return null; } }
+// Altura del hueco entre la esfera del fémur (ya bajada) y la tibia, a una distancia r del centro
+function ldTop(r, q){ return Math.max(.12, LD_R + LD_GAP - LD_DROP*q - Math.sqrt(LD_R*LD_R - r*r)); }
+function ldShift(deg, q){ const f = Math.sin(Math.PI*(deg - LD_A0)/(LD_A1 - LD_A0)); return LD_DISP*ld.amp*q*f*f; }
+// Punto de la cara superior del menisco: ángulo en grados, u de 0 (borde interno) a 1 (borde externo)
+function ldP(deg, u, q, top){ const a = deg*Math.PI/180, r = LD_RI + (LD_RO - LD_RI)*u + ldShift(deg, q); return [r*Math.cos(a), top === false ? .02 : ldTop(r, q), r*Math.sin(a)]; }
+function ldBuild(){   // malla del menisco: un «lazo» de puntos (cara de arriba y cara de abajo) repetido a lo largo del arco
+  const M = 10, a0 = ld.cut ? 180 : LD_A0, a1 = ld.cut ? 186 : LD_A1, N = ld.cut ? 4 : 96, K = 2*(M + 1), idx = [];
+  ld.grid = {M, N, a0, a1, K};
+  for (let i = 0; i < N; i++) for (let k = 0; k < K; k++){ const a = i*K + k, b = i*K + (k + 1) % K, c = a + K, d = b + K; idx.push(a, b, c, b, d, c); }
+  const cap = (base, flip) => { for (let j = 0; j < M; j++){ const t0 = base + j, t1 = base + j + 1, b0 = base + K - 1 - j, b1 = base + K - 2 - j; flip ? idx.push(t0, b0, t1, t1, b0, b1) : idx.push(t0, t1, b0, t1, b1, b0); } };
+  const C0 = (N + 1)*K;   // (las tapas usan vértices propios para que su borde quede nítido)
+  cap(C0, false); cap(C0 + K, true);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(((N + 1)*K + 2*K)*3), 3)); g.setIndex(idx);
+  if (ld.men){ ld.men.geometry.dispose(); ld.men.geometry = g; }
+  return g;
+}
+function ldUpdate(){   // recoloca los vértices según la carga y redibuja
+  if (!ld.init) return; const {M, N, a0, a1, K} = ld.grid, q = ld.q, pos = ld.men.geometry.attributes.position, A = pos.array; let o = 0;
+  const loop = deg => { for (let j = 0; j <= M; j++){ const p = ldP(deg, j/M, q); A[o++] = p[0]; A[o++] = p[1]; A[o++] = p[2]; } for (let j = M; j >= 0; j--){ const p = ldP(deg, j/M, q, false); A[o++] = p[0]; A[o++] = p[1]; A[o++] = p[2]; } };
+  for (let i = 0; i <= N; i++) loop(a0 + (a1 - a0)*i/N); loop(a0); loop(a1);
+  pos.needsUpdate = true; ld.men.geometry.computeVertexNormals(); ld.men.geometry.computeBoundingSphere();
+  // fibras: líneas sobre la cara superior; su color pasa de turquesa a ámbar con la carga
+  ld.fib.forEach((L, k) => { const u = .12 + k*.145, P = L.geometry.attributes.position, n = P.count/2; for (let i = 0; i < n; i++){ const dg = a0 + (a1 - a0)*i/(n - 1), a = ldP(dg, u - .028, q), b = ldP(dg, u + .028, q); P.setXYZ(2*i, a[0], a[1] + .14, a[2]); P.setXYZ(2*i + 1, b[0], b[1] + .14, b[2]); } P.needsUpdate = true; L.geometry.computeBoundingSphere();
+    L.material.color.set('#0c5f5b').lerp(new THREE.Color('#ffbf68'), .25 + .75*q); });
+  { const P = ld.dots.geometry.attributes.position; let i = 0; for (let k = 0; k < 6; k++) for (let v = 1; v <= 4; v++){ const p = ldP(180, .12 + k*.145, q), y = v*1.05; P.setXYZ(i++, p[0], y < p[1] - .45 ? y : -99, .08); } P.needsUpdate = true; ld.dots.material.color.set('#7df0d8').lerp(new THREE.Color('#ffbf68'), q*.8); ld.dots.visible = ld.cut; }
+  ld.sut.children.forEach((m, i) => { const p = ldP(190 + 80*i/8, 1, q); m.position.set(p[0]*1.03, p[1]*.55, p[2]*1.03); });
+  ld.femG.position.y = -LD_DROP*q;
+  ld.arrows.forEach((ar, i) => { const L = ld.cut ? 1.2 + 2.6*q : 5 + 9*q; ar.setLength(L, ld.cut ? 1.1 : 2.6, ld.cut ? .8 : 1.7); ar.position.set(ld.cut ? -14 + i*4 : -9 + i*9, (ld.cut ? 9.2 : LD_R*.62 + 5 + 9*q) - LD_DROP*q + (ld.cut ? L : 0), .6); ar.visible = ld.fem && q > .02; });
+  ld.out.setLength(1.2 + 3*q, 1.1, .8); ld.out.position.set(-(LD_RO + ldShift(180, q)) - .8, ldTop(LD_RO, q)*.5, ld.cut ? .4 : 0); ld.out.visible = q > .02 && ld.step !== 3 && ld.step !== 5;
+  $('#ldQv').textContent = q < .02 ? 'sin carga' : Math.round(q*100) + ' %';
+  ldLabels(); ldDraw();
+}
+function ldInit(){
+  if (ld.init || typeof THREE === 'undefined') return; const cv = $('#ldCv'), st = $('#ldStage'); if (!cv || !st.clientWidth) return; ld.init = true;
+  const R = ld.ren = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true}); R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  const sc = ld.scene = new THREE.Scene(); ld.cam = new THREE.PerspectiveCamera(28, 1, 5, 600);
+  sc.add(new THREE.HemisphereLight(0xffffff, 0x2a3642, .9)); ld.light = new THREE.DirectionalLight(0xffffff, .7); sc.add(ld.light);
+  const bone = c => new THREE.MeshStandardMaterial({color:c, roughness:.8, side:THREE.DoubleSide});
+  ld.tibG = new THREE.Group(); ld.femG = new THREE.Group(); sc.add(ld.tibG, ld.femG);
+  ld.men = new THREE.Mesh(ldBuild(), new THREE.MeshStandardMaterial({color:0x158f88, roughness:.55, side:THREE.DoubleSide})); sc.add(ld.men);
+  ld.fib = []; for (let k = 0; k < 6; k++){ const n = 72, g = new THREE.BufferGeometry(), ix = []; g.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(n*2*3), 3)); for (let i = 0; i < n - 1; i++) ix.push(2*i, 2*i + 1, 2*i + 2, 2*i + 1, 2*i + 3, 2*i + 2); g.setIndex(ix);
+    const L = new THREE.Mesh(g, new THREE.MeshBasicMaterial({color:0x52e2c6, side:THREE.DoubleSide})); sc.add(L); ld.fib.push(L); }
+  { ld.sut = new THREE.Group(); const m = new THREE.MeshBasicMaterial({color:0xbfe6ff}); for (let i = 0; i < 9; i++) ld.sut.add(new THREE.Mesh(new THREE.SphereGeometry(.75, 10, 8), m)); sc.add(ld.sut); }
+  { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(23*3), 3)); ld.ghost = new THREE.Line(g, new THREE.LineBasicMaterial({color:0xffffff, depthTest:false, transparent:true, opacity:.9})); ld.ghost.renderOrder = 5; sc.add(ld.ghost);
+    const P = g.attributes.position; let o = 0; for (let j = 0; j <= 10; j++){ const p = ldP(180, j/10, 0); P.setXYZ(o++, p[0], p[1], .12); } for (let j = 10; j >= 0; j--){ const p = ldP(180, j/10, 0, false); P.setXYZ(o++, p[0], p[1], .12); } const p0 = ldP(180, 0, 0); P.setXYZ(o, p0[0], p0[1], .12);
+    const sh = new THREE.Shape(); for (let j = 0; j <= 10; j++){ const q0 = ldP(180, j/10, 0); j ? sh.lineTo(q0[0], q0[1]) : sh.moveTo(q0[0], q0[1]); } sh.lineTo(ldP(180, 1, 0)[0], 0); sh.lineTo(ldP(180, 0, 0)[0], 0); sh.closePath();
+    const fill = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.3, depthTest:false})); fill.position.z = .1; fill.renderOrder = 4; ld.ghost.add(fill); }
+  { const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-17, -2.6, .15), new THREE.Vector3(-17, -1.8, .15), new THREE.Vector3(-17, -2.2, .15), new THREE.Vector3(-12, -2.2, .15), new THREE.Vector3(-12, -1.8, .15), new THREE.Vector3(-12, -2.6, .15)]); ld.rule = new THREE.Line(g, new THREE.LineBasicMaterial({color:0x081c2c, depthTest:false})); ld.rule.renderOrder = 5; sc.add(ld.rule); }
+  { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(24*3), 3)); ld.dots = new THREE.Points(g, new THREE.PointsMaterial({size:3.5, sizeAttenuation:false, color:0x7df0d8, depthTest:false})); ld.dots.renderOrder = 3; sc.add(ld.dots); }
+  // raíces: dos anclajes en las puntas de la C, clavados en la tibia
+  ld.roots = new THREE.Group(); [LD_A0, LD_A1].forEach(deg => { const p = ldP(deg, .5, 0), m = new THREE.MeshBasicMaterial({color:0xffbf68});
+    const b = new THREE.Mesh(new THREE.SphereGeometry(1.0, 14, 10), m); b.position.set(p[0], p[1] + .3, p[2]); const c = new THREE.Mesh(new THREE.CylinderGeometry(.35, .35, 5, 8), m); c.position.set(p[0], -1.6, p[2]); ld.roots.add(b, c); }); sc.add(ld.roots);
+  const am = 0xffbf68; ld.arrows = [-9, 0, 9].map(x => { const a = new THREE.ArrowHelper(new THREE.Vector3(0, -1, 0), new THREE.Vector3(x, 30, .5), 10, am, 2.6, 1.7); sc.add(a); return a; });
+  ld.out = new THREE.ArrowHelper(new THREE.Vector3(-1, 0, 0), new THREE.Vector3(-LD_RO, 2, 0), 6, am, 2.2, 1.5); sc.add(ld.out);
+  ldBones();
+  let x0 = 0, y0 = 0, drag = false;
+  cv.addEventListener('pointerdown', e => { drag = true; x0 = e.clientX; y0 = e.clientY; try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
+  cv.addEventListener('pointermove', e => { if (!drag) return; ld.az -= (e.clientX - x0)*.011; if (e.pointerType === 'mouse') ld.el = clamp(ld.el + (e.clientY - y0)*.008, .05, 1.35); x0 = e.clientX; y0 = e.clientY; ldView(); });
+  ['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, () => { drag = false; }));
+  $('#ldQ').addEventListener('input', e => { ld.q = e.target.value/100; ldStop(); ldUpdate(); });
+  $('#ldPlay').addEventListener('click', () => ld.play ? ldStop() : ldPlay());
+  $('#ldCut').addEventListener('click', () => { ld.cut = !ld.cut; ldBones(); ldBuild(); ldSync(); });
+  $('#ldFem').addEventListener('click', () => { ld.fem = !ld.fem; ldSync(); });
+  $('#ldAmp').addEventListener('click', () => { ld.amp = ld.amp === 4 ? 1 : 4; ldSync(); });
+  $('#ldSteps').innerHTML = LD_STEPS.map((s, i) => `<button type="button" data-i="${i}" aria-label="Paso ${i + 1}: ${esc(s.t)}">${i + 1}</button>`).join('');
+  $('#ldSteps').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ldStep(+b.dataset.i); });
+  $('#ldPrev').addEventListener('click', () => ldStep(ld.step - 1)); $('#ldNext').addEventListener('click', () => ldStep(ld.step + 1));
+  $('#ldCard').addEventListener('input', ldCardInput); $('#ldCard').addEventListener('click', e => { const b = e.target.closest('[data-f]'), a = e.target.closest('[data-amp]'); if (b){ ld.f = +b.dataset.f; ldCard(); } if (a){ ld.amp = +a.dataset.amp; ldCard(); ldSync(); } });
+  new ResizeObserver(ldSize).observe(st); ldSize(); ldStep(0);
+}
+// Huesos: enteros o cortados por el plano frontal (z = 0). Cortar = dibujar solo la mitad de atrás y añadir una tapa plana.
+function ldBones(){
+  [ld.tibG, ld.femG].forEach(g => { while (g.children.length){ const m = g.children.pop(); m.geometry.dispose(); } });
+  const th0 = ld.cut ? Math.PI/2 : 0, thL = ld.cut ? Math.PI : Math.PI*2, tibM = new THREE.MeshStandardMaterial({color:0x8198a8, roughness:.85, side:THREE.DoubleSide}), car = new THREE.MeshStandardMaterial({color:0xb7c9d2, roughness:.6, side:THREE.DoubleSide});
+  const tb = new THREE.Mesh(new THREE.CylinderGeometry(22, 20.5, 10, 56, 1, false, th0, thL), tibM); tb.position.y = -5.6; const tc = new THREE.Mesh(new THREE.CylinderGeometry(22, 22, .6, 56, 1, false, th0, thL), car); tc.position.y = -.3; ld.tibG.add(tb, tc);
+  // fémur: casquete inferior de una esfera (el cóndilo) con una capa fina de cartílago
+  const ph0 = ld.cut ? Math.PI : 0, phL = ld.cut ? Math.PI : Math.PI*2, t0 = Math.PI*.60, femM = new THREE.MeshStandardMaterial({color:0x8198a8, roughness:.85, side:THREE.DoubleSide, transparent:true}), cy = LD_R + LD_GAP;
+  ld.femMat = femM; const fb = new THREE.Mesh(new THREE.SphereGeometry(LD_R, 56, 28, ph0, phL, t0, Math.PI - t0), car.clone()); fb.position.y = cy; fb.material.transparent = true; ld.femCar = fb.material;
+  const rt = LD_R*Math.sin(t0), yt = cy + LD_R*Math.cos(t0), lid = new THREE.Mesh(new THREE.CylinderGeometry(rt, rt*1.02, 5, 56, 1, false, th0, thL), femM); lid.position.y = yt + 2.5; ld.femG.add(fb, lid);
+  if (ld.cut){
+    const tp = new THREE.Mesh(new THREE.PlaneGeometry(44, 10), tibM); tp.position.set(0, -5.6, 0); const tp2 = new THREE.Mesh(new THREE.PlaneGeometry(44, .6), car); tp2.position.set(0, -.3, .01); ld.tibG.add(tp, tp2);
+    const sh = new THREE.Shape(), al = Math.acos(-Math.cos(t0)); sh.absarc(0, cy, LD_R, -Math.PI/2 - (Math.PI - t0), -Math.PI/2 + (Math.PI - t0), false); sh.lineTo(rt, yt + 5); sh.lineTo(-rt, yt + 5); sh.closePath();
+    const fs = new THREE.Mesh(new THREE.ShapeGeometry(sh, 40), femM); ld.femG.add(fs);
+    const sh2 = new THREE.Shape(); sh2.absarc(0, cy, LD_R, -Math.PI/2 - (Math.PI - t0), -Math.PI/2 + (Math.PI - t0), false); sh2.absarc(0, cy, LD_R - .9, -Math.PI/2 + (Math.PI - t0), -Math.PI/2 - (Math.PI - t0), true); sh2.closePath();
+    const fc = new THREE.Mesh(new THREE.ShapeGeometry(sh2, 40), car); fc.position.z = .02; ld.femG.add(fc);
+  }
+}
+function ldSync(){ if (!ld.init) return;
+  $('#ldCut').setAttribute('aria-pressed', ld.cut); $('#ldFem').setAttribute('aria-pressed', ld.fem); $('#ldAmp').setAttribute('aria-pressed', ld.amp === 4); $('#ldAmp').textContent = ld.amp === 4 ? 'Ampliado ×4' : 'Escala real';
+  ld.femG.visible = ld.fem; const ghost = !ld.cut; ld.femMat.opacity = ghost ? .32 : 1; ld.femCar.opacity = ghost ? .32 : 1; ld.femMat.depthWrite = ld.femCar.depthWrite = !ghost;
+  ld.sut.visible = ld.step === 6 && !ld.cut; ld.roots.visible = !ld.cut; ld.fib.forEach(L => L.visible = !ld.cut); ld.ghost.visible = ld.cut; ld.rule.visible = ld.cut;
+  $('#ldTag').textContent = (ld.cut ? 'CORTE FRONTAL' : 'VISTA COMPLETA') + ' · ' + (ld.amp === 4 ? 'DESPLAZAMIENTO ×4' : 'DESPLAZAMIENTO A ESCALA');
+  ldUpdate(); }
+function ldSize(){ if (!ld.init) return; const st = $('#ldStage'), w = st.clientWidth; if (!w) return; const h = Math.round(clamp(w*.86, 290, 480)); st.style.height = h + 'px'; ld.ren.setSize(w, h, false); ld.cam.aspect = w/h; ld.cam.updateProjectionMatrix(); ldView(); }
+function ldView(){ if (!ld.init) return; const c = ld.cam, T = ld.cut ? new THREE.Vector3(-8, ld.fem ? 5 : 1.5, 0) : new THREE.Vector3(0, ld.fem ? 7 : 1.5, 0), D = (ld.cut ? 35 : ld.fem ? 66 : 50)/Math.tan(c.fov*Math.PI/360)/2/Math.min(1, c.aspect*.72);
+  c.position.set(T.x + Math.sin(ld.az)*Math.cos(ld.el)*D, T.y + Math.sin(ld.el)*D, T.z + Math.cos(ld.az)*Math.cos(ld.el)*D); c.lookAt(T); ld.light.position.copy(c.position).add(new THREE.Vector3(-20, 40, 10)); ldLabels(); ldDraw(); }
+// Rótulos: cada uno tiene uno o varios puntos 3D de anclaje y un desplazamiento en píxeles; se dibuja una línea guía de cada ancla al texto.
+function ldLabels(){ if (!ld.init) return; const w = $('#ldStage').clientWidth, h = $('#ldStage').clientHeight, c = ld.cam, v = new THREE.Vector3(), q = ld.q; c.updateMatrixWorld();
+  const px = p => { v.set(p[0], p[1], p[2]).project(c); return [(v.x + 1)/2*w, (1 - v.y)/2*h]; }, rim = -(LD_RO + ldShift(180, q)), ht = ldTop(LD_RO, q);
+  let L;   // [texto, anclas 3D, dx, dy, clase]
+  if (ld.cut){ L = [['Menisco', [[rim + 4.2, ht*.3, .2]], 36, -78, ''], ['Tibia', [[-9, -3.6, .2]], 0, 0, 'in'], ['Exterior', [[-20.5, -5.6, 0]], 0, 0, 'dim'], ['Centro de la rodilla', [[-.5, -5.6, 0]], 0, 0, 'dim'], ['5 mm', [[-14.5, -3.2, .2]], 0, 0, 'ink']];
+    if (ld.fem) L.push(['Fémur', [[-7.5, 7.6 - LD_DROP*q, .2]], 0, 0, 'in']);
+    if (q > .05) L.push(['Sin carga', [[-LD_RO + .5, ldTop(LD_RO, 0) - .3, .2]], -52, -30, 'dim']); }
+  else { const r0 = ldP(LD_A0, .5, 0), r1 = ldP(LD_A1, .5, 0);
+    L = [['Menisco', [ldP(150, .55, q)], -52, -44, ''], ['Raíces', [[r0[0], r0[1] + .8, r0[2]], [r1[0], r1[1] + .8, r1[2]]], 54, 0, 'am'], ['Tibia', [[9, -6.5, 20]], 0, 0, 'in'], ['Fuera', [[-30, -3, 0]], 0, 0, 'dim'], ['Delante', [[0, -3, 30]], 0, 0, 'dim'], ['Detrás', [[0, -3, -30]], 0, 0, 'dim']];
+    if (ld.fem) L.push(['Fémur', [[4, 17 - LD_DROP*q, 12]], 0, 0, 'in']);
+    if (ld.step === 6){ L = L.filter(l => l[0] !== 'Tibia' && l[0] !== 'Raíces' && l[0] !== 'Menisco'); L.push(['Borde cosido', [ldP(215, 1.06, q)], 40, 46, 'am']); } }
+  let o = ''; L.forEach(l => { const A = l[1].map(px), cx = A.reduce((t, a) => t + a[0], 0)/A.length + l[2], cy = A.reduce((t, a) => t + a[1], 0)/A.length + l[3];
+    if (cx < 26 || cx > w - 26 || cy < 12 || cy > h - 24) return;
+    if (l[2] || l[3]) A.forEach(a => { o += `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${cx.toFixed(1)}" y2="${(cy + (l[3] < 0 ? 5 : l[3] > 0 ? -12 : 0)).toFixed(1)}" class="${l[4]}"/><circle cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="2.6" class="${l[4]}"/>`; });
+    o += `<text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="${l[2] > 20 ? 'start' : l[2] < -20 ? 'end' : 'middle'}" class="${l[4]}">${l[0]}</text>`; });
+  $('#ldLbl').innerHTML = o; }
+function ldDraw(){ if (!ld.init || ld.raf) return; ld.raf = requestAnimationFrame(() => { ld.raf = 0; ld.ren.render(ld.scene, ld.cam); }); }
+function ldPlay(){ ld.play = true; $('#ldPlay').setAttribute('aria-pressed', true); $('#ldPlay').textContent = 'Parar'; const t0 = performance.now();
+  const tick = t => { if (!ld.play) return; if (!$('#ldCv').offsetParent){ ldStop(); return; } ld.q = (1 - Math.cos(2*Math.PI*(t - t0)/4500))/2; $('#ldQ').value = Math.round(ld.q*100); ldUpdate(); ld.tm = requestAnimationFrame(tick); }; ld.tm = requestAnimationFrame(tick); }
+function ldStop(){ if (!ld.play) return; ld.play = false; cancelAnimationFrame(ld.tm); $('#ldPlay').setAttribute('aria-pressed', false); $('#ldPlay').textContent = 'Animar'; }
+function ldStep(i){ ld.step = clamp(i, 0, LD_STEPS.length - 1); const s = LD_STEPS[ld.step], v = s.v, cut = !!v.cut;
+  ld.az = v.az; ld.el = v.el; ld.fem = !!v.fem; if (cut !== ld.cut){ ld.cut = cut; ldBones(); ldBuild(); }
+  if (v.q != null){ ldStop(); ld.q = v.q; $('#ldQ').value = Math.round(v.q*100); }
+  $('#ldCv').style.visibility = $('#ldLbl').style.visibility = $('#ldTag').style.visibility = s.alt ? 'hidden' : ''; $('#ldAlt').toggleAttribute('hidden', !s.alt); $('#ldCtl').style.display = s.alt ? 'none' : '';   // (un <svg> no tiene la propiedad .hidden de los elementos HTML)
+  document.querySelectorAll('#ldSteps button').forEach((b, k) => k === ld.step ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
+  $('#ldPrev').disabled = ld.step === 0; $('#ldNext').disabled = ld.step === LD_STEPS.length - 1;
+  ldCard(); ldSync(); ldView(); }
+function ldCard(){ const s = LD_STEPS[ld.step]; let x = '', head = s.h;
+  if (s.x === 'calc'){ const kg = ldKg(), m = kg || 70, W = m*LD_G, f = ld.f, C = ld.cr*W, Rr = f*(W - C), Rl = (1 - f)*(W - C), K = v => ldN(v/LD_G) + ' kg'; head = ldN(Rr) + ' N en el pie derecho';
+    x = `<div class="ld-calc"><label>Tu peso, en kilos (se guarda solo en este dispositivo)<input id="ldKg" type="number" inputmode="decimal" min="30" max="250" step="0.1" value="${kg || ''}" placeholder="70"></label>`
+      + `<span class="eq">Peso como fuerza: ${ldN(m, m % 1 ? 1 : 0)} kg × 9,80665 m/s² = <b>${ldN(W)} N</b>${kg ? '' : ' <span style="color:var(--muted)">(ejemplo con 70 kg, hasta que escribas el tuyo)</span>'}</span>`
+      + `<label><span>Lo que cargan las muletas: <b style="color:var(--fg)">${Math.round(ld.cr*100)} %</b> del peso</span><input id="ldC" type="range" min="0" max="80" step="5" value="${Math.round(ld.cr*100)}"></label>`
+      + `<label><span>Del resto, parte sobre la pierna derecha: <b style="color:var(--fg)">${Math.round(f*100)} %</b></span><input id="ldF" type="range" min="0" max="100" step="5" value="${Math.round(f*100)}"></label>`
+      + `<div class="ld-row"><button type="button" class="ld-btn" data-f=".5" aria-pressed="${f === .5}">Dos pies por igual</button><button type="button" class="ld-btn" data-f="1" aria-pressed="${f === 1}">Solo la derecha</button></div>`
+      + `<span class="eq">${ldN(f, 2)} × (${ldN(W)} − ${ldN(C)}) = <b>${ldN(Rr)} N</b>, lo que pesan ${K(Rr)}.</span></div>`;
+    const g = 232, sc = 120/W, up = (xx, F, lab, cls) => F < 1 ? '' : `<path d="M${xx} ${g - 6}V${(g - 10 - F*sc).toFixed(1)}m-7 9 7-11 7 11" fill="none" stroke="${cls === 'am' ? '#ffbf68' : '#52e2c6'}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const foot = (xx, F, lab) => `<rect x="${xx - 13}" y="96" width="26" height="${g - 96 - 16}" rx="6" fill="#598299"/><rect x="${xx - 16}" y="${g - 18}" width="${xx < 180 ? 46 : 46}" height="16" rx="6" fill="#cee2ea" transform="translate(${xx < 180 ? -14 : 0} 0)"/>${up(xx, F)}<text x="${xx}" y="${g + 26}" text-anchor="middle">${lab}</text><text x="${xx}" y="${g + 46}" text-anchor="middle" class="te">${ldN(F)} N</text><text x="${xx}" y="${g + 62}" text-anchor="middle" class="mu">≈ ${K(F)}</text>`;
+    const cr = xx => ld.cr ? `<line x1="${xx}" y1="70" x2="${xx}" y2="${g}" stroke="#a5c1d0" stroke-width="3" stroke-linecap="round"/><text x="${xx}" y="${g + 26}" text-anchor="middle" class="am">Muleta</text><text x="${xx}" y="${g + 46}" text-anchor="middle" class="am">${ldN(C/2)} N</text>` : '';
+    $('#ldAlt').setAttribute('aria-label', 'Reparto del peso entre los dos pies' + (ld.cr ? ' y las muletas' : ''));
+    $('#ldAlt').innerHTML = `<text x="180" y="24" text-anchor="middle">Tu peso empuja hacia abajo: ${ldN(W)} N</text><path d="M180 32V78m-8-10 8 12 8-12" fill="none" stroke="#f3f6f7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="180" y="94" text-anchor="middle" class="mu">El suelo devuelve lo mismo, repartido</text>`
+      + `<line x1="24" y1="${g}" x2="336" y2="${g}" stroke="#a5c1d0" stroke-width="2"/>` + foot(128, Rr, 'Pie derecho') + foot(232, Rl, 'Pie izquierdo') + cr(48) + cr(312); }
+  if (s.x === 'disp'){ const X = v => 20 + (v + 3)/7*320, m = LD_DISP, a = m - LD_SD, b = m + LD_SD; let tk = ''; for (let v = -3; v <= 4; v++) tk += `<line x1="${X(v)}" y1="50" x2="${X(v)}" y2="${v === 0 ? 20 : 56}" stroke="${v === 0 ? '#a5c1d0' : 'var(--line)'}" stroke-width="1"/><text x="${X(v)}" y="68" text-anchor="middle">${v}</text>`;
+    x = `<svg class="ld-svg" viewBox="0 0 360 96" role="img" aria-label="Regla en milímetros: media 0,68, con un margen de menos 1,85 a 3,21"><rect x="${X(a)}" y="30" width="${X(b) - X(a)}" height="14" rx="3" fill="#52e2c6" opacity=".25"/><line x1="20" y1="50" x2="340" y2="50" stroke="var(--line)"/>${tk}<line x1="${X(m)}" y1="24" x2="${X(m)}" y2="50" stroke="#52e2c6" stroke-width="3"/><text x="${X(m) + 6}" y="20" style="fill:#52e2c6;font-weight:700">media 0,68 mm</text><text x="20" y="88">← hacia el centro</text><text x="340" y="88" text-anchor="end">hacia fuera, en milímetros →</text></svg>`
+      + `<p>La franja (de ${ldN(a, 2)} a ${ldN(b, 2)} mm) es la media más y menos la desviación estándar, no el rango medido. Es más ancha que la propia media: entre personas varía más que lo que se mueve.</p><div class="ld-row"><button type="button" class="ld-btn" data-amp="1" aria-pressed="${ld.amp === 1}">Ver a escala real</button><button type="button" class="ld-btn" data-amp="4" aria-pressed="${ld.amp === 4}">Ampliado ×4</button></div><p class="foot">El modelo lleva una regla de 5 mm. A escala real, el borde se mueve menos de 1 mm: apenas se nota.</p>`; }
+  if (s.x === 'pres'){ const A = ld.area, P = 100/A; head = ldN(P, 2) + ' MPa';
+    x = `<div class="ld-calc"><label><span>Superficie de contacto de la derecha: <b style="color:var(--fg)">${A} mm²</b></span><input id="ldA" type="range" min="200" max="400" step="10" value="${A}"></label>`
+      + `<span class="eq">100 N ÷ ${A} mm² = <b>${ldN(P, 2)} MPa</b>${A === 400 ? ' · la mitad que con 200 mm²' : ' · con 200 mm² son 0,50 MPa'}</span></div>`;
+    const col = (cx, a, lab) => { const wd = 36*a/200, n = 5; let o = ''; for (let i = 0; i < n; i++){ const xx = cx - wd + 2*wd*(i + .5)/n; o += `<path d="M${xx.toFixed(1)} 78V140m-6-9 6 10 6-10" fill="none" stroke="#ffbf68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`; }
+      return o + `<rect x="${(cx - wd).toFixed(1)}" y="146" width="${(2*wd).toFixed(1)}" height="16" rx="4" fill="#52e2c6"/><rect x="${cx - 80}" y="162" width="160" height="40" rx="4" fill="#598299"/><text x="${cx}" y="60" text-anchor="middle">100 N</text><text x="${cx}" y="226" text-anchor="middle" class="mu">${lab}</text><text x="${cx}" y="246" text-anchor="middle">${a} mm²</text><text x="${cx}" y="270" text-anchor="middle" class="te">${ldN(100/a, 2)} MPa</text>`; };
+    $('#ldAlt').setAttribute('aria-label', 'La misma fuerza sobre dos superficies de contacto distintas');
+    $('#ldAlt').innerHTML = `<text x="180" y="26" text-anchor="middle">La misma fuerza, dos superficies</text>` + col(92, 200, 'Superficie pequeña') + col(268, A, A === 400 ? 'El doble de superficie' : 'Superficie mayor') + `<line x1="180" y1="48" x2="180" y2="278" stroke="#2b4757"/>`; }
+  $('#ldCard').innerHTML = `<p class="k">PASO ${ld.step + 1} DE ${LD_STEPS.length}</p><h3>${esc(s.t)}</h3>${head ? `<p class="big">${esc(head)}</p>` : ''}<p>${esc(s.b)}</p>${x}${s.n ? `<p class="note">${esc(s.n)}</p>` : ''}<p class="foot">${esc(s.f)}</p>`; }
+function ldCardInput(e){ const t = e.target;
+  if (t.id === 'ldKg'){ const v = parseFloat(t.value); try { v >= 30 && v <= 250 ? localStorage.setItem('rdk-kg', String(v)) : localStorage.removeItem('rdk-kg'); } catch (_) {} if (!(v >= 30 && v <= 250) && t.value !== '') return; const pos = t.value; ldCard(); const n = $('#ldKg'); if (n){ n.focus(); n.value = pos; } }
+  if (t.id === 'ldF'){ ld.f = t.value/100; ldCard(); const n = $('#ldF'); if (n) n.focus(); }
+  if (t.id === 'ldC'){ ld.cr = t.value/100; ldCard(); const n = $('#ldC'); if (n) n.focus(); }
+  if (t.id === 'ldA'){ ld.area = +t.value; ldCard(); const n = $('#ldA'); if (n) n.focus(); } }
+function ldRender(){ if (!$('#ldCv')) return; if (!ld.init) ldInit(); }
 function hlGo(d, fromSlider){ hl.day = clamp(Math.round(d), 0, HEAL_MAX); if (!fromSlider) $('#hSlider').value = Math.round(HX(hl.day)*1000); hlRender(); }
 function hlRender(){
   const d = hl.day; hgRender(); musRender();
@@ -6528,7 +6861,7 @@ function setTab(t){
     document.querySelectorAll('.sec').forEach(b => { const on = b.dataset.sec === sec; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
     let n = 0; document.querySelectorAll('.tab').forEach(b => { b.hidden = b.dataset.of !== sec; if (!b.hidden) n++; });
     document.querySelector('.topnav .tabs').classList.toggle('solo', n < 2); }
-  $('#view3d').hidden = t === 'rm' || real === 'cmp' || t === 'heal'; $('#viewRM').hidden = t !== 'rm'; $('#viewCmp').hidden = real !== 'cmp'; $('#viewHeal').hidden = t !== 'heal'; if (t === 'heal'){ healInit(); musRender(); }
+  $('#view3d').hidden = t === 'rm' || real === 'cmp' || t === 'heal'; $('#viewRM').hidden = t !== 'rm'; $('#viewCmp').hidden = real !== 'cmp'; $('#viewHeal').hidden = t !== 'heal'; if (t === 'heal'){ healInit(); musRender(); ldRender(); }
   $('#viewCmp').classList.toggle('men', t === 'men');
   if (real === 'cmp'){ cmpInit(); if (t === 'men' && !cm.shape) cmpPick('sf'); else if (t === 'cmp' && cm.shape) cmpPick('lm'); }
   document.querySelectorAll('.panel [data-tabs]').forEach(el => { el.hidden = !el.dataset.tabs.split(' ').includes(t); });
