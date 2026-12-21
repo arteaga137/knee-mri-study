@@ -61,10 +61,12 @@ body{background:var(--ground);color:var(--fg);font-family:var(--f-body);font-siz
 .opchaplist button.on{background:color-mix(in srgb, var(--amber) 16%, transparent);color:var(--amber)}
 @media (min-width:861px){.stage:has(#opBar:not([hidden])) .vtools{top:64px}}
 #opFind summary{min-height:32px;display:flex;align-items:center;padding-block:4px}
+.subsw{display:flex;border:1px solid var(--line);border-radius:9px;padding:3px;gap:3px;background:var(--stage)}
+.subsw button{flex:1;min-height:40px;border:0;border-radius:6px;background:transparent;color:var(--muted);font:600 13.5px var(--f-body);cursor:pointer}
+.subsw button.on{background:var(--line);color:var(--fg)}
+.subsw button:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
+@media (pointer:coarse){.subsw button{min-height:44px}}
 .hero-cta{display:grid;grid-template-columns:1fr;gap:6px;margin:0 0 14px}
-#bHealTop{min-height:0;padding:7px 12px;background:transparent;border-color:transparent;color:var(--fg);justify-content:flex-start}
-#bHealTop small{display:inline;margin-left:6px}
-#bHealTop span{display:inline}
 .btn.big{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;min-height:56px}
 .btn.big svg{width:20px;height:20px;fill:currentColor;flex:none}
 .btn.big span{display:flex;flex-direction:column;gap:1px}.btn.big b{font-weight:600;font-size:14px}.btn.big small{font-size:11.5px;opacity:.8;font-weight:400}
@@ -488,7 +490,6 @@ summary{cursor:pointer;font:600 13px var(--f-body);color:var(--muted)}
   .tbtn span b,.tbtn span em{display:none}
   .topnav .tabs .tab{flex:1 1 0;min-width:0;white-space:normal;text-align:center;justify-content:center;line-height:1.2}
   .pop{top:auto;bottom:calc(100% + 6px);left:0;right:auto}
-  #popLayers{left:auto;right:-60px}
   .steps{max-width:none;right:12px}
   .views button{white-space:nowrap;flex:none}
   .capsinfo{max-width:none;left:12px;right:12px;font-size:11px}.capsinfo small{display:none}
@@ -547,6 +548,7 @@ summary{cursor:pointer;font:600 13px var(--f-body);color:var(--muted)}
 .hl-head h1{font:600 clamp(22px,3vw,30px)/1.15 var(--f-display);margin:4px 0 6px;text-wrap:balance}
 .hl-lede{margin:0;max-width:72ch;color:var(--muted);line-height:1.5}
 .healpage section{border-top:0;padding-top:0}
+.healpage section.hl-date,.healpage section.hl-graft,.healpage section.hl-load,.healpage section.hl-mus{padding-top:14px}
 .hl-date{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
 .hl-date label{font-weight:600}
 .hl-date input{font:500 14px var(--f-body);color:var(--fg);background:var(--stage);border:1px solid var(--line);border-radius:8px;padding:7px 10px;color-scheme:dark;min-height:36px}
@@ -894,8 +896,21 @@ body[data-tab="hoy"] .panel > header, body[data-tab="hoy"] #opBar, body[data-tab
   /* respuesta al toque: lo que se pulsa se atenúa un instante */
   .sec:active, .tab:active, .btn:active, .fold-h:active, .clamp-btn:active, .seg2 button:active{opacity:.65}
   .stage{height:46svh;min-height:300px}
-  #view3d .stage{position:sticky;top:0;z-index:20}
-  body:has(.topnav .tabs:not(.solo)) #view3d .stage{top:56px}
+  /* se pega con 18svh escondidos: al leer, el 3D ocupa menos y el texto gana sitio. Con un menú abierto vuelve entero. */
+  #view3d .stage{position:sticky;top:-18svh;z-index:20}
+  body:has(.topnav .tabs:not(.solo)) #view3d .stage{top:calc(56px - 18svh)}
+  #view3d.oping .stage, #view3d .stage:has(.pop:not([hidden])){top:0}
+  body:has(.topnav .tabs:not(.solo)) #view3d.oping .stage, body:has(.topnav .tabs:not(.solo)) #view3d .stage:has(.pop:not([hidden])){top:56px}
+  /* encogido, los bordes laterales del lienzo se difuminan para que no se vea el corte */
+  #c.small{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+  /* menús del visor: dentro de la pantalla y con su propio desplazamiento */
+  .vtools .tgrp{position:static}
+  .vtools .pop{left:0;right:auto;bottom:calc(100% + 6px);max-width:100%;max-height:calc(46svh - 84px);overflow:auto}
+  /* momentos de la curación: una sola fila que se desliza */
+  .hl-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+  .hl-chips::-webkit-scrollbar{display:none}
+  .hl-chips button{flex:none}
+  .topnav .tabs .tab{flex:1 0 auto}
   body[data-tab="hoy"] #view3d .stage{position:relative;top:0}
   .app.oping .stage{height:44svh;min-height:280px}
   /* zonas táctiles de 44 px como mínimo */
@@ -927,13 +942,13 @@ body[data-tab="hoy"] .panel > header, body[data-tab="hoy"] #opBar, body[data-tab
   </div>
   <div class="tabs" role="tablist" aria-label="Vistas de la sección">
     <button type="button" class="tab" role="tab" data-tab="hoy" data-of="hoy" id="tab-hoy"><b>Hoy</b><small>Tu día de recuperación</small></button>
-    <button type="button" class="tab" role="tab" data-tab="rm" data-of="pre" id="tab-rm"><b>Tus imágenes</b><small>Guía y visor</small></button>
-    <button type="button" class="tab" role="tab" data-tab="cmp" data-of="pre" id="tab-cmp"><b>2024 vs 2026</b><small>Comparación</small></button>
-    <button type="button" class="tab" role="tab" data-tab="men" data-of="pre" id="tab-men"><b>Forma del menisco</b><small>2024 vs 2026</small></button>
-    <button type="button" class="tab" role="tab" data-tab="case" data-of="pre" id="tab-case"><b>Informe en 3D</b><small>Hallazgos sobre tus huesos</small></button>
-    <button type="button" class="tab" role="tab" data-tab="ana" data-of="pre" id="tab-ana"><b>Antes de operar</b><small>RM + valoración</small></button>
+    <button type="button" class="tab" role="tab" data-tab="rm" data-of="pre" id="tab-rm"><b>Imágenes</b><small>Guía y visor</small></button>
+    <button type="button" class="tab" role="tab" data-tab="cmp" data-of="pre" id="tab-cmp"><b>Comparación</b><small>2024 y 2026</small></button>
+    <button type="button" class="tab" role="tab" data-tab="case" data-of="pre" id="tab-case"><b>Informe</b><small>Hallazgos sobre tus huesos</small></button>
     <button type="button" class="tab" role="tab" data-tab="op" data-of="op" id="tab-op"><b>Tu operación</b><small>Lo que se encontró y cómo se reparó</small></button>
-    <button type="button" class="tab" role="tab" data-tab="heal" data-of="heal" id="tab-heal"><b>Día a día</b><small>Desde la fecha de tu operación</small></button>
+    <button type="button" class="tab" role="tab" data-tab="heal" data-of="heal" id="tab-heal"><b>Calendario</b><small>Día a día</small></button>
+    <button type="button" class="tab" role="tab" data-tab="mus" data-of="heal" id="tab-mus"><b>Músculos</b><small>Cuál toca en cada momento</small></button>
+    <button type="button" class="tab" role="tab" data-tab="hmen" data-of="heal" id="tab-hmen"><b>Menisco</b><small>Cicatriz y carga</small></button>
     <button type="button" class="tab" role="tab" data-tab="sim" data-of="learn" id="tab-sim"><b>Simulador del menisco discoide</b><small>Modelo educativo</small></button>
   </div>
   <span class="modechip sim" id="modeChip">Modelo simulado</span>
@@ -993,7 +1008,7 @@ body[data-tab="hoy"] .panel > header, body[data-tab="hoy"] #opBar, body[data-tab
       <small>Delante, la rótula forma parte de la pared y encima sube la bolsa suprarrotuliana (en realidad llega unos 5–7 cm por encima de la rótula; el modelo termina donde acaba el fémur de tu RM). Detrás y por fuera, el hiato poplíteo deja entrar el tendón del poplíteo. El ligamento lateral externo y la cabeza del peroné quedan fuera.</small></div>
     <div class="cta">
       <button class="btn primary" type="button" id="bBreak">Romper el menisco</button>
-      <button class="btn" type="button" id="bCase2">Caso del informe</button>
+      <button class="btn" type="button" id="bCase2">Informe de RM</button>
       <button class="btn primary" type="button" id="bLux" hidden>Luxar el asa al surco</button>
       <button class="btn" type="button" id="bReduce" hidden>Recolocar el asa</button>
       <button class="btn primary" type="button" id="bSurg" hidden>Simular la cirugía</button>
@@ -1007,9 +1022,9 @@ body[data-tab="hoy"] .panel > header, body[data-tab="hoy"] #opBar, body[data-tab
       <div class="opprog"><i id="opProg"></i></div>
       <div class="sutx movex" id="moveX" hidden>
         <div class="mx-h"><b id="mxAng">0°</b><span class="mx-mm" id="mxMm"></span><span class="mx-load" id="mxLoad"></span></div>
-        <svg id="mxSvg" viewBox="0 0 340 332" role="img" aria-label="Arriba, la rodilla vista de lado: el fémur rueda hacia atrás sobre la tibia. Abajo, tu menisco externo visto desde arriba: se desliza hacia atrás con sus 6 puntos."></svg>
+        <svg id="mxSvg" viewBox="0 0 340 332" role="img" aria-label="Arriba, la rodilla vista de lado: el fémur rueda hacia atrás sobre la tibia. Abajo, tu menisco externo visto desde arriba: se desliza hacia atrás con los 6 puntos que se ven en el vídeo."></svg>
         <div class="mh-chips" id="mxChips" role="group" aria-label="Ángulo de flexión"></div>
-        <p class="mx-leg"><span><i style="background:#7fbdea"></i>Tu menisco</span><span><i style="border:1.5px dashed #a78bff"></i>Dónde estaba a 0°</span><span><i style="background:#f0a23a"></i>Apoyo del fémur</span><span><i style="background:#4c8fe8;border-radius:50%"></i>Tus 6 puntos</span><span><i style="background:#ffc64a"></i>Cuánto se ha movido</span></p>
+        <p class="mx-leg"><span><i style="background:#7fbdea"></i>Tu menisco</span><span><i style="border:1.5px dashed #a78bff"></i>Dónde estaba a 0°</span><span><i style="background:#f0a23a"></i>Apoyo del fémur</span><span><i style="background:#4c8fe8;border-radius:50%"></i>Puntos del vídeo (6 de 8)</span><span><i style="background:#ffc64a"></i>Cuánto se ha movido</span></p>
       </div>
       <div class="sutx" id="sutX" hidden>
         <div class="sx-h"><b>Un punto, visto en corte</b><span id="sxN"></span></div>
@@ -1035,6 +1050,7 @@ body[data-tab="hoy"] .panel > header, body[data-tab="hoy"] #opBar, body[data-tab
   </div>
 
   <aside class="panel">
+    <div class="subsw" data-tabs="case ana" role="group" aria-label="Qué informe ver"><button type="button" data-go="case">Informe de RM</button><button type="button" data-go="ana">Antes de operar</button></div>
     <header>
       <p class="eyebrow" id="hEye">Rodilla derecha · modelo educativo</p>
       <h1 id="hTitle">Menisco lateral discoide y desgarro en asa de cubo</h1>
@@ -1069,33 +1085,35 @@ body[data-tab="hoy"] .panel > header, body[data-tab="hoy"] #opBar, body[data-tab
     <section id="opSec" data-tabs="op">
       <div class="hero-cta">
         <button class="btn primary big" type="button" id="bOpRealTop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span><b>Ver tu operación</b><small>25 pasos en 3D · unos 4 min</small></span></button>
-        <button class="btn big" type="button" id="bHealTop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span><b>Ver la curación en 3D</b><small>Toda la rodilla, día a día · 10 capítulos</small></span></button>
-        <button class="btn big" type="button" id="bMoveTop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span><b>Ver cómo se mueve tu menisco</b><small>Al doblar la rodilla · de 0° a 130°</small></span></button>
-        <button class="btn big" type="button" id="bLoadTop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span><b>Ver cómo trabaja al apoyar el pie</b><small>Con el peso encima · 5 pasos en tu rodilla</small></span></button>
       </div>
       <h2>Lo que se encontró en el quirófano</h2>
       <p class="note">Seis frases resumen el informe. Pulsa una para verla en tu rodilla; abre «Qué significa» para el término exacto y la comparación con la RM.</p>
       <div class="opfind" id="opFind"></div>
       <h2 style="margin-top:18px">Cómo se reparó</h2>
       <p class="note">La operación tuvo tres tiempos: <b>exploración por artroscopia</b>, <b>obtención del injerto</b> por una incisión pequeña, y <b>reparación</b> del LCA y del menisco. La animación los recorre en orden, sobre tus huesos.</p>
-      <button class="btn primary" type="button" id="bOpReal" style="margin:8px 0 10px">▶ Ver la operación paso a paso (3D)</button>
       <ol class="opsteplist" id="opList"></ol>
       <h2 style="margin-top:18px">Cómo se cura</h2>
       <p class="note">Qué le pasa al injerto, a los túneles, a los implantes, al tendón que se extrajo y al menisco cosido, semana a semana. Lo que viene del artículo de referencia (Janssen y Scheffler, 2014) va citado; lo demás está marcado como orientativo.</p>
-      <button class="btn primary" type="button" id="bHeal" style="margin:8px 0 10px">▶ Ver la curación (3D)</button>
+      <button class="btn" type="button" id="bHeal" style="margin:8px 0 10px">▶ Ver la curación (3D)</button>
       <ol class="opsteplist" id="healList"></ol>
+      <h2 style="margin-top:18px">Tu menisco en movimiento</h2>
+      <p class="note">Dos animaciones sobre tu propia rodilla: al doblarla y al cargar el peso.</p>
+      <div class="hero-cta">
+        <button class="btn big" type="button" id="bMoveTop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span><b>Ver cómo se mueve tu menisco</b><small>Al doblar la rodilla · de 0° a 130°</small></span></button>
+        <button class="btn big" type="button" id="bLoadTop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span><b>Ver cómo trabaja al apoyar el pie</b><small>Con el peso encima · 5 pasos en tu rodilla</small></span></button>
+      </div>
       <details style="margin:12px 0 0"><summary><b>Lo que el informe no dice (y la animación supone)</b></summary>
         <ul class="note" style="margin:6px 0 0 16px;padding:0;display:flex;flex-direction:column;gap:4px">
           <li>El <b>orden exacto</b> dentro del segundo tiempo: la animación sigue el orden del informe (LCA y después menisco); en la práctica puede variar.</li>
-          <li>La <b>técnica de los 16–18 puntos</b> del menisco (todo-dentro, fuera-dentro o dentro-fuera) y si hubo alguna incisión pequeña más para anudarlos.</li>
-          <li>Qué cuenta como «punto»: en tu vídeo se ven <b>6 puntos todo-dentro con 12 anclajes</b> (3 junto al hiato y 3 en la zona rota). ¿Los 16–18 son anclajes, o hubo puntos que no se grabaron?</li>
+          <li>La <b>técnica de cada uno de los 8 puntos</b> del menisco (todo-dentro, fuera-dentro o dentro-fuera) y si hubo alguna incisión pequeña más para anudarlos.</li>
+          <li>Dónde están los <b>8 puntos</b> que cita el informe: en tu vídeo se ven <b>6, todo-dentro, con 12 anclajes</b> (3 junto al hiato y 3 en la zona rota), y son los que dibuja la animación. Los otros 2 no salen en la grabación. Tu cirujano habló de 16–18: si cada punto lleva 2 anclajes, 8 puntos serían 16.</li>
           <li>Los <b>dispositivos concretos</b>: la fijación femoral se muestra con un botón cortical y la doble fijación tibial con un tornillo más una grapa; pudo ser otra combinación.</li>
           <li>Qué <b>isquiotibiales</b> se usaron: lo habitual es el semitendinoso con o sin el recto interno (grácil).</li>
         </ul>
       </details>
       <details style="margin:8px 0 0"><summary><b>Recuperación (orientativa)</b></summary>
         <div class="note" style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
-          <p>Manda lo más lento: <b>el menisco suturado</b>. En tu caso, indicación de tu médico: <b>4 semanas sin apoyar nada de peso</b> en esa pierna. Lo habitual es además limitar la flexión (a menudo hasta 90°) y usar rodillera; el ritmo exacto lo marca tu cirujano.</p>
+          <p>Manda lo más lento: <b>el menisco suturado</b>. En tu caso fueron <b>unas 5 semanas sin apoyar nada de peso</b> en esa pierna (al principio se habían previsto 4) y después llegó el <b>permiso de tu médico para apoyar</b>. Lo habitual es además limitar la flexión (a menudo hasta 90°) y usar rodillera; el ritmo exacto lo marca tu cirujano.</p>
           <p>El <b>injerto</b> se integra en los túneles durante meses; la vuelta al fútbol suele llegar a los <b>9–12 meses</b>, tras pruebas de fuerza y salto.</p>
           <p>La zona de donde salió el injerto (cara interna de la tibia y parte posterior del muslo) suele doler y amoratarse las primeras semanas.</p>
           <p>El protocolo exacto lo decide tu cirujano.</p>
@@ -1104,26 +1122,26 @@ body[data-tab="hoy"] .panel > header, body[data-tab="hoy"] #opBar, body[data-tab
     </section>
     <section id="anaSec" data-tabs="ana">
       <h2>Tu caso actualizado</h2>
-      <p class="note">Simulación construida con <b>mis medidas de tus dos RM</b> (2024 y 2026) y la <b>valoración del traumatólogo</b> (segunda opinión). Cada hallazgo está en su posición calculada en 3D. La simulación del primer informe sigue en «Caso del informe».</p>
+      <p class="note">Simulación construida con <b>las medidas de tus dos RM</b> (2024 y 2026) y la <b>valoración del traumatólogo</b> (segunda opinión). Cada hallazgo está en su posición calculada en 3D. La simulación del primer informe está en «Informe de RM».</p>
       <details open style="margin:6px 0 10px"><summary><b>Lo que añade la valoración del traumatólogo</b></summary>
         <ul class="note vals">
           <li><b>Cómo pasó</b> Giro brusco jugando al fútbol, con sensación de movimiento anormal y caída, pocos días antes de la RM. La lesión es <b>aguda</b>.</li>
           <li><b>Exploración</b> Movilidad completa pero con molestia y <b>dificultad para extender del todo</b>.</li>
           <li><b>Diagnóstico</b> <b>Rotura parcial del LCA tipo Sherman 1</b> (junto al fémur), desgarro del menisco externo discoide y condropatía de bajo grado. LCP íntegro.</li>
-          <li><b>Plan</b> Artroscopia a primeros de noviembre: reparar el menisco si se puede, valorar la estabilidad durante la operación y reparar el LCA si es viable. Reposo relativo hasta entonces; urgencias si la rodilla se bloquea.</li>
+          <li><b>Plan</b> Artroscopia: reparar el menisco si se puede, valorar la estabilidad durante la operación y reparar el LCA si es viable. Reposo relativo hasta la operación; urgencias si la rodilla se bloquea.</li>
           <li><b>Antecedentes útiles</b> La RM de 2024 ya decía «menisco discoide con leve degeneración sin rotura» y «fisuras del cartílago en la faceta interna de la rótula». La rodilla izquierda tuvo una lesión de LCA y menisco hace más de 15 años, así que no sirve como referencia «sana» al comparar la estabilidad.</li>
         </ul>
       </details>
-      <details style="margin:0 0 10px"><summary><b>Cómo encaja con mis medidas</b></summary>
+      <details style="margin:0 0 10px"><summary><b>Cómo encaja con las medidas de tus RM</b></summary>
         <div class="note" style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
           <p><b>Coincide:</b> rotura del menisco externo nueva (íntegro en 2024); LCP sin cambios; derrame grande; líquido y tejido alrededor del LCA donde antes había grasa.</p>
-          <p><b>Lo que cambia mi lectura:</b> yo vi el LCA «menos nítido, sin rotura completa» y no podía descartar una lesión parcial. Reconstruyendo el ligamento a lo largo de su eje (cada RM con su propio eje y la señal referida al músculo), el LCA tiene <b>más señal en su parte media</b> (≈30–70 % de la longitud, 1,5–2 veces la de 2024 en la secuencia con supresión grasa) y bordes menos nítidos; siguen viéndose fibras oscuras junto a la tibia y en el medio. Combinando las series sagital, axial y coronal en un volumen 3D, el LCA es <b>continuo de punta a punta</b>, pero las fibras oscuras ocupan menos sección que en 2024 en el <b>tercio femoral (−26 a −45 %)</b> y en el tibial (−26 a −40 %); en el axial no hay signo de «pared vacía» (no está arrancado entero). Es compatible con una rotura parcial junto al fémur; el tipo exacto (Sherman 1) lo confirma la artroscopia, no la RM. La tibia estaba ≈4 mm más adelantada que en 2024, un indicio de LCA insuficiente que depende también de la postura y del peso en la pierna durante la prueba. Una primera versión de este análisis decía «engrosado» con cifras: era un artefacto de la normalización y lo he retirado. Con un traumatismo agudo, el derrame y el líquido junto al LCA son probablemente <b>sangre</b> de la lesión, más que una inflamación de meses. El ligero aumento del edema óseo externo encaja con una <b>contusión por el giro</b>, típica de la lesión del LCA.</p>
+          <p><b>Lo que cambia en la lectura:</b> en el primer análisis el LCA se veía «menos nítido, sin rotura completa» y no se podía descartar una lesión parcial. Reconstruyendo el ligamento a lo largo de su eje (cada RM con su propio eje y la señal referida al músculo), el LCA tiene <b>más señal en su parte media</b> (≈30–70 % de la longitud, 1,5–2 veces la de 2024 en la secuencia con supresión grasa) y bordes menos nítidos; siguen viéndose fibras oscuras junto a la tibia y en el medio. Combinando las series sagital, axial y coronal en un volumen 3D, el LCA es <b>continuo de punta a punta</b>, pero las fibras oscuras ocupan menos sección que en 2024 en el <b>tercio femoral (−26 a −45 %)</b> y en el tibial (−26 a −40 %); en el axial no hay signo de «pared vacía» (no está arrancado entero). Es compatible con una rotura parcial junto al fémur; el tipo exacto (Sherman 1) lo confirma la artroscopia, no la RM. La tibia estaba ≈4 mm más adelantada que en 2024, un indicio de LCA insuficiente que depende también de la postura y del peso en la pierna durante la prueba. Una primera versión de este análisis decía «engrosado» con cifras: era un artefacto de la normalización y se ha retirado. Con un traumatismo agudo, el derrame y el líquido junto al LCA son probablemente <b>sangre</b> de la lesión, más que una inflamación de meses. El ligero aumento del edema óseo externo encaja con una <b>contusión por el giro</b>, típica de la lesión del LCA.</p>
           <p><b>Por qué no extiende del todo:</b> el derrame, la propia lesión del LCA o el tejido de la escotadura (el borde interno del disco desplazado, ≈6 × 11 × 10 mm, unido al menisco) pueden limitar la extensión.</p>
         </div>
       </details>
       <details style="margin:0 0 10px"><summary><b>Material pedido: Smith+Nephew</b></summary>
         <div class="note" style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
-          <p>Han pedido insumos de Smith+Nephew, pero no sé el pedido exacto. La animación de la cirugía usa los dispositivos <b>típicos de su catálogo</b> para lo que hay que hacer en tu rodilla. El cirujano elige los concretos según lo que vea.</p>
+          <p>Se pidió material de Smith+Nephew, pero no consta el pedido exacto. La animación de la cirugía usa los dispositivos <b>típicos de su catálogo</b> para lo que hay que hacer en tu rodilla. El cirujano elige los concretos según lo que vea.</p>
           <ul style="margin:0 0 0 16px;padding:0;display:flex;flex-direction:column;gap:4px">
             <li><b>Menisco, cuerpo y zona posterior:</b> sutura «todo-dentro» tipo <b>FAST-FIX 360</b>. Una aguja con tope de profundidad (10–18 mm) suelta dos implantes pequeños por detrás de la cápsula, unidos por un hilo ULTRABRAID 2-0 con un nudo deslizante ya hecho. Desde dentro solo se ve el lazo de hilo y el nudo.</li>
             <li><b>Cuerno anterior:</b> es difícil para los dispositivos todo-dentro. Lo habitual es la técnica <b>fuera-dentro</b>: agujas desde la piel y puntos que se anudan fuera, sobre la cápsula. No depende de una marca concreta.</li>
@@ -1153,12 +1171,12 @@ body[data-tab="hoy"] .panel > header, body[data-tab="hoy"] #opBar, body[data-tab
       <ol class="findings" id="aFindings"></ol>
       <details style="margin-top:10px"><summary>Cómo se ha construido y qué es aproximado</summary>
         <div class="note" style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
-          <p><b>Tus huesos:</b> el fémur, la tibia, el peroné y la rótula, con su cartílago, están segmentados en 3D a partir de tu RM de 2026 (la meseta se ha nivelado para verla de frente). El «Simulador 3D» sigue usando el modelo genérico.</p>
+          <p><b>Tus huesos:</b> el fémur, la tibia, el peroné y la rótula, con su cartílago, están segmentados en 3D a partir de tu RM de 2026 (la meseta se ha nivelado para verla de frente). El simulador de «Aprende» sigue usando el modelo genérico.</p>
           <p><b>Medido en tus RM:</b> la huella del menisco externo (≈30 mm de ancho, del borde de la tibia a 30 mm hacia dentro), el grosor del cuerpo (tejido oscuro 2,4–2,7 → 1,6–1,8 mm; el menisco entero 0,3–1 mm menos según la secuencia), la altura de los cuernos (anterior 4–5,6 → 2,6–4,2 mm; posterior 4–5,7 → 4,6–7,5 mm), la señal de cada punto del cuerpo, la cuña del menisco interno (≈8 × 5–6 mm, igual en las dos fechas) y el derrame (≈5 → 25 ml con el umbral central; 3–5 veces más con cualquier umbral).</p>
-          <p><b>Colocado con marcas que puse en los cortes (±2–3 mm):</b> la zona rota del cuerno anterior (sagitales 9–12), el plano horizontal (coronal FS 16, en el tercio anterior), el fragmento de la escotadura (medido en 3D respecto a la huella del LCA) y el cuerno posterior (sagital 9).</p>
+          <p><b>Colocado con marcas hechas a mano en los cortes (±2–3 mm):</b> la zona rota del cuerno anterior (sagitales 9–12), el plano horizontal (coronal FS 16, en el tercio anterior), el fragmento de la escotadura (medido en 3D respecto a la huella del LCA) y el cuerno posterior (sagital 9).</p>
           <p><b>Aproximado:</b> el contorno del disco fuera de las zonas medidas, el borde deshilachado (dibujado del lado de la escotadura) y las partes blandas (rótula, escotadura, esquina posterolateral), que siguen el modelo general.</p>
-          <p><b>Lo que no incluye porque no lo pude demostrar:</b> pinzamiento (espacio articular sin cambio demostrable), edema óseo del lado externo (aumento pequeño, no concluyente), lesión del colateral interno y del semimembranoso, plica y condropatía del cóndilo interno (solo los describe el informe).</p>
-          <p><b>Diferencias con el «Caso del informe»:</b> allí el fragmento es un nódulo de ≈5 mm y las rayas de rotura están en el centro del menisco; con las medidas posteriores, el fragmento es mayor (≈6 × 11 × 10 mm) y está unido al menisco, y el plano horizontal está en la parte delantera, junto al cuerno anterior roto.</p>
+          <p><b>Lo que no incluye porque no se pudo demostrar:</b> pinzamiento (espacio articular sin cambio demostrable), edema óseo del lado externo (aumento pequeño, no concluyente), lesión del colateral interno y del semimembranoso, plica y condropatía del cóndilo interno (solo los describe el informe).</p>
+          <p><b>Diferencias con «Informe de RM»:</b> allí el fragmento es un nódulo de ≈5 mm y las rayas de rotura están en el centro del menisco; con las medidas posteriores, el fragmento es mayor (≈6 × 11 × 10 mm) y está unido al menisco, y el plano horizontal está en la parte delantera, junto al cuerno anterior roto.</p>
         </div>
       </details>
     </section>
@@ -1205,7 +1223,7 @@ body[data-tab="hoy"] .panel > header, body[data-tab="hoy"] #opBar, body[data-tab
       <div class="ctl">
         <label for="mrSlice">Corte</label><output id="mrSliceOut"></output>
         <input type="range" id="mrSlice" min="0" max="34" step="1" value="19">
-        <small>También con la rueda del ratón sobre la imagen. En coronal, el corte 3D sigue al de la RM.</small>
+        <small>Mueve el control para pasar de un corte a otro. En coronal, el corte 3D sigue al de la RM.</small>
       </div>
       <div class="mrrow">
         <div class="ctl"><label for="mrBri">Brillo</label><output id="mrBriOut">100%</output><input type="range" id="mrBri" min="50" max="200" step="5" value="100"></div>
@@ -1225,7 +1243,7 @@ body[data-tab="hoy"] .panel > header, body[data-tab="hoy"] #opBar, body[data-tab
         <span><i style="background:#dfe4e6"></i>Ligamentos</span>
         <span><i style="background:#4c8fe8"></i>Sutura (al simular cirugía)</span>
         <span><i style="background:rgba(224,71,95,.35)"></i>Tejido resecado</span>
-        <span data-tabs="case ana"><i style="background:#ffc861"></i>Edema óseo (caso del informe)</span>
+        <span data-tabs="case ana"><i style="background:#ffc861"></i>Edema óseo (informe de RM)</span>
         <span><i style="background:#6e5140"></i>Hueso cortado (corte coronal)</span>
         <span data-tabs="case ana"><i style="background:#e8935a"></i>Ligamento o tendón lesionado</span>
         <span data-tabs="case ana"><i style="background:rgba(79,163,255,.55)"></i>Líquido (derrame, colección)</span>
@@ -1408,6 +1426,7 @@ body[data-tab="hoy"] .panel > header, body[data-tab="hoy"] #opBar, body[data-tab
 
 <main class="cmppage" id="viewCmp" hidden>
   <div class="cv">
+    <div class="subsw" role="group" aria-label="Qué comparar"><button type="button" data-go="cmp">Estructuras</button><button type="button" data-go="men">Forma del menisco</button></div>
     <div class="cv-bar">
       <div class="seg2" id="cSer" role="group" aria-label="Secuencia"></div>
       <div class="seg2" id="cMode" role="group" aria-label="Modo de comparación">
@@ -1424,7 +1443,7 @@ body[data-tab="hoy"] .panel > header, body[data-tab="hoy"] #opBar, body[data-tab
     <div class="ctl">
       <label for="cSlice">Corte</label><output id="cSliceOut"></output>
       <input type="range" id="cSlice" min="0" max="31" step="1" value="10">
-      <small id="cSliceNote">Rueda del ratón sobre la imagen para cambiar de corte. En «Cortinilla», arrastra sobre la imagen.</small>
+      <small id="cSliceNote">Mueve el control para cambiar de corte. En «Cortinilla», arrastra sobre la imagen.</small>
     </div>
     <p class="cv-cap" id="cCap"></p>
   </div>
@@ -1457,7 +1476,7 @@ body[data-tab="hoy"] .panel > header, body[data-tab="hoy"] #opBar, body[data-tab
       <h2>Menisco externo (discoide)</h2>
       <div class="bhv"><span><b>Conclusión: el menisco no ha desaparecido.</b> En las dos fechas ocupa todo el ancho del compartimento externo. En 2026 cambian dos cosas: <b>la periferia tiene señal gris en T1</b> (90 % frente a 23 %) que en T2 FS sigue oscura, el patrón de una señal dentro del tejido (contusión o degeneración, sin rotura), y <b>la banda oscura es ≈0,6–0,8 mm más fina</b> en las dos secuencias (el menisco entero, contando el tejido gris, 0,3–1 mm).</span>
       <span class="cv-cap"><b>Corrección:</b> la versión anterior dibujaba solo la parte más negra en T1, con un umbral fijo, y hacía parecer que faltaba casi todo el menisco. Esta versión mide el menisco entero, con el mismo método en las dos fechas.</span></div>
-      <div class="bhv" style="border-color:#c98500"><span><b>Auditoría:</b> al revisar los cálculos encontré que los planos coronales de las dos RM forman 7,9°, así que comparar un corte de 2024 con uno de 2026 mezclaba posiciones distintas (hasta ±5 mm). Repetí las medidas re-muestreando la RM de 2024 sobre el plano exacto de 2026. Resultado: la <b>banda oscura</b> del cuerpo es <b>2,4–2,7 → 1,6–1,8 mm</b> (T1 y FS), es decir, ≈0,8–0,9 mm más fina, como antes. Pero si se cuenta también el tejido <b>gris</b>, el menisco entero mide <b>3,0 → 2,0 mm en T1</b> y solo <b>3,5 → 3,2 mm en FS</b>: el adelgazamiento real está <b>entre 0,3 y 1 mm</b> según la secuencia, y parte del cambio es de señal (tejido alterado), no de grosor. La huella (≈30 mm) no cambia. El volumen de derrame depende del umbral: <b>13–36 ml en 2026 frente a 4–8 ml en 2024</b> (≈25 frente a ≈5 con el umbral central); lo robusto es que hay <b>3–5 veces más</b>.</span></div>
+      <div class="bhv" style="border-color:#c98500"><span><b>Auditoría:</b> al revisar los cálculos se vio que los planos coronales de las dos RM forman 7,9°, así que comparar un corte de 2024 con uno de 2026 mezclaba posiciones distintas (hasta ±5 mm). Las medidas se repitieron re-muestreando la RM de 2024 sobre el plano exacto de 2026. Resultado: la <b>banda oscura</b> del cuerpo es <b>2,4–2,7 → 1,6–1,8 mm</b> (T1 y FS), es decir, ≈0,8–0,9 mm más fina, como antes. Pero si se cuenta también el tejido <b>gris</b>, el menisco entero mide <b>3,0 → 2,0 mm en T1</b> y solo <b>3,5 → 3,2 mm en FS</b>: el adelgazamiento real está <b>entre 0,3 y 1 mm</b> según la secuencia, y parte del cambio es de señal (tejido alterado), no de grosor. La huella (≈30 mm) no cambia. El volumen de derrame depende del umbral: <b>13–36 ml en 2026 frente a 4–8 ml en 2024</b> (≈25 frente a ≈5 con el umbral central); lo robusto es que hay <b>3–5 veces más</b>.</span></div>
       <ul class="chg" id="shList"></ul>
     </section>
     <section class="men-only" style="padding-top:14px">
@@ -1472,11 +1491,11 @@ body[data-tab="hoy"] .panel > header, body[data-tab="hoy"] #opBar, body[data-tab
     <details class="cmp-only">
       <summary>Cómo se ha hecho la comparación</summary>
       <div class="ref" style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
-        <p><b>Alineación 3D.</b> La rodilla no estaba en la misma postura en las dos RM. Calculé un registro rígido (giro y desplazamiento) por separado para la tibia y para el fémur, maximizando la información mutua entre los volúmenes sagitales DP. Tras alinear, los planos difieren 2–8° según la serie.</p>
+        <p><b>Alineación 3D.</b> La rodilla no estaba en la misma postura en las dos RM. Se calculó un registro rígido (giro y desplazamiento) por separado para la tibia y para el fémur, maximizando la información mutua entre los volúmenes sagitales DP. Tras alinear, los planos difieren 2–8° según la serie.</p>
         <p><b>Sin inventar imagen.</b> Para cada corte de 2026 se usa el corte original de 2024 más cercano (a menos de 2 mm del centro de la articulación) y solo se ajusta dentro del plano. No se mezclan cortes.</p>
         <p><b>Medidas.</b> Derrame: volumen de líquido en el sagital DP FS, en la zona cubierta por las dos RM, con tres umbrales (4, 5 y 6 veces el brillo de la médula). Edema: brillo de la médula externa frente a la interna del mismo corte. Partes blandas: área brillante junto a los ligamentos colaterales. Espacio articular: distancia entre la médula del fémur y la de la tibia.</p>
-        <p><b>Revisión independiente.</b> Un segundo análisis, sin conocer mis conclusiones, revisó los pares de imágenes. Coincidió en el cambio del menisco externo (en dos secuencias), en el aumento del derrame y en el probable edema de la rótula. Consideró posibles, pero no seguros, los cambios del lado externo, de la escotadura y del lado interno. Ajusté los veredictos a esa revisión.</p>
-        <p><b>Límites.</b> Mismo tipo de equipo (1,5 T), pero el coronal con supresión grasa es T2 en 2026 y DP en 2024, y el axial tiene cortes de 2 mm en 2026 y 3 mm en 2024: el brillo no es directamente comparable en esas series. Trabajo con imágenes reducidas y no soy radiólogo. Si tienes el informe de 2024, añadirlo haría la comparación más sólida.</p>
+        <p><b>Revisión independiente.</b> Un segundo análisis, sin conocer las conclusiones del primero, revisó los pares de imágenes. Coincidió en el cambio del menisco externo (en dos secuencias), en el aumento del derrame y en el probable edema de la rótula. Consideró posibles, pero no seguros, los cambios del lado externo, de la escotadura y del lado interno. Los veredictos se ajustaron a esa revisión.</p>
+        <p><b>Límites.</b> Mismo tipo de equipo (1,5 T), pero el coronal con supresión grasa es T2 en 2026 y DP en 2024, y el axial tiene cortes de 2 mm en 2026 y 3 mm en 2024: el brillo no es directamente comparable en esas series. El análisis usa imágenes reducidas y no es una lectura radiológica. Con el informe de 2024 la comparación sería más sólida.</p>
       </div>
     </details>
     <p class="disc">Comparación educativa sobre tus imágenes. No sustituye la valoración de un radiólogo o traumatólogo.</p>
@@ -1487,10 +1506,10 @@ body[data-tab="hoy"] .panel > header, body[data-tab="hoy"] #opBar, body[data-tab
   <header class="hl-head">
     <p class="eyebrow">Curación · día a día</p>
     <h1 id="hlTitle">Cómo se cura tu rodilla por dentro</h1>
-    <p class="hl-lede">Desde el día de la operación hasta los dos años: qué procesos biológicos ocurren en el injerto del LCA, en los túneles del hueso, en el menisco cosido, en los tendones de donde salió el injerto, en la piel y en el hueso contusionado.</p>
+    <p class="hl-lede" id="hlLede">Desde el día de la operación hasta los dos años: qué procesos biológicos ocurren en el injerto del LCA, en los túneles del hueso, en el menisco cosido, en los tendones de donde salió el injerto, en la piel y en el hueso contusionado.</p>
     <button type="button" class="btn primary hl-cta" id="hl3d">▶ Ver la curación en 3D</button>
   </header>
-  <section class="hl-date" aria-label="Fecha de la operación">
+  <section data-heal="heal" class="hl-date" aria-label="Fecha de la operación">
     <label for="hDate">Fecha de tu operación</label>
     <input type="date" id="hDate">
     <button type="button" class="btn" id="hToday" hidden>Ir a hoy</button>
@@ -1501,7 +1520,7 @@ body[data-tab="hoy"] .panel > header, body[data-tab="hoy"] #opBar, body[data-tab
     <input type="range" id="hSlider" min="0" max="1000" step="1" value="0" aria-label="Día tras la operación" aria-describedby="hDayLbl">
     <div class="hl-chips" id="hChips" role="group" aria-label="Ir a un momento"></div>
   </section>
-  <section class="hl-graft" aria-labelledby="hgTitle">
+  <section data-heal="heal" class="hl-graft" aria-labelledby="hgTitle">
     <h2 id="hgTitle">Cuánto aguanta tu injerto</h2>
     <p class="hg-lede">La resistencia del injerto no sube en línea recta: primero <b>baja</b>, toca fondo hacia las semanas 6–8 y después se recupera despacio durante uno o dos años.</p>
     <figure class="hg-fig">
@@ -1516,9 +1535,9 @@ body[data-tab="hoy"] .panel > header, body[data-tab="hoy"] #opBar, body[data-tab
     </div>
     <p class="hl-note">Orientativo y general. Qué puedes hacer en cada etapa lo deciden tu cirujano y tu fisio según cómo evolucione tu rodilla, no el calendario.</p>
   </section>
-  <section class="hl-mus" aria-labelledby="muTitle">
+  <section data-heal="mus" class="hl-mus" aria-labelledby="muTitle">
     <h2 id="muTitle">Los músculos que sostienen tu rodilla</h2>
-    <p class="hg-lede">La rodilla operada no se sostiene sola: la sujetan los músculos del muslo, de la cadera y de la pantorrilla. Aquí ves cuáles son, qué se les hizo en tu operación y <b>cuál toca despertar o fortalecer en cada momento</b>. Sigue el mismo día que el deslizador de arriba.</p>
+    <p class="hg-lede">La rodilla no se sostiene sola: la sujetan el muslo, la cadera y la pantorrilla. Los colores siguen <b>el día que marca el deslizador</b>.</p>
     <div class="mus-grid">
       <div class="mus-stage" id="musStage">
         <canvas id="musCv" aria-label="Pierna derecha en 3D con sus músculos. Arrastra hacia los lados para girarla; toca un músculo para ver su ficha."></canvas>
@@ -1552,7 +1571,35 @@ body[data-tab="hoy"] .panel > header, body[data-tab="hoy"] #opBar, body[data-tab
     </figure>
     <p class="hl-note">El modelo es esquemático: los músculos están colocados en sus orígenes e inserciones reales, pero con formas simplificadas. Qué ejercicios hacer y con cuánta carga lo decide tu fisio; aquí solo se explica el porqué y el orden.</p>
   </section>
-  <section class="hl-load" aria-labelledby="ldTitle">
+  <section data-heal="hmen" class="hl-men" aria-labelledby="hmTitle">
+    <div class="hm-top">
+      <h2 id="hmTitle">Tu menisco, al detalle</h2>
+      <div class="hm-zone" role="group" aria-label="Zona de la sutura">
+        <button type="button" data-z="0" aria-pressed="true">Zona 1 · junto al hiato</button>
+        <button type="button" data-z="1" aria-pressed="false">Zona 2 · la hendidura</button>
+      </div>
+    </div>
+    <div class="hm-body">
+      <figure class="hm-fig">
+        <svg id="hmSvg" viewBox="0 0 640 300" role="img" aria-labelledby="hmCap"></svg>
+        <figcaption id="hmCap"></figcaption>
+        <div class="hm-legend" id="hmLegend"></div>
+      </figure>
+      <div class="hm-text">
+        <span class="hm-when" id="hmWhen"></span>
+        <h3 id="hmStage"></h3>
+        <p id="hmWhat"></p>
+        <p class="hm-zn" id="hmZoneNote"></p>
+        <div class="hm-load">
+          <span>Quién sostiene la unión <small>(orientativo)</small></span>
+          <div class="hm-bar" aria-hidden="true"><i id="hmBarS"></i><i id="hmBarT"></i></div>
+          <span class="hm-bar-lbl" id="hmBarLbl"></span>
+        </div>
+      </div>
+    </div>
+    <ol class="hm-steps" id="hmSteps" aria-label="Momentos de la curación del menisco"></ol>
+  </section>
+  <section data-heal="hmen" class="hl-load" aria-labelledby="ldTitle">
     <h2 id="ldTitle">Cómo trabaja tu menisco al apoyar el pie</h2>
     <p class="hg-lede">Ahora que vuelves a cargar peso: qué le pasa al menisco externo cuando el fémur lo aprieta contra la tibia, qué lo sujeta y qué se puede calcular y qué no. Míralo primero en tu propia rodilla.</p>
     <button type="button" class="btn primary big" id="ldGo3d" style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span><b>Verlo en tu rodilla en 3D</b><small>El mismo modelo de tu operación, cargando peso · 5 pasos</small></span></button>
@@ -1586,35 +1633,7 @@ body[data-tab="hoy"] .panel > header, body[data-tab="hoy"] #opBar, body[data-tab
     <p class="ld-src">Fuentes: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3435920/" target="_blank" rel="noopener">Fox y cols., ciencia básica del menisco</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8586250/" target="_blank" rel="noopener">resonancia con carga en rodillas sanas</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6225620/" target="_blank" rel="noopener">fuerzas de contacto y músculos</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12310086/" target="_blank" rel="noopener">consenso de rehabilitación meniscal</a>.</p>
     <p class="hl-note">Modelo educativo. No hay simulación física detrás: el aplastamiento es ilustrativo y el desplazamiento hacia fuera usa la media publicada en rodillas sanas. No mide tu cicatrización ni la tensión de tus puntos.</p>
   </section>
-  <section class="hl-men" aria-labelledby="hmTitle">
-    <div class="hm-top">
-      <h2 id="hmTitle">Tu menisco, al detalle</h2>
-      <div class="hm-zone" role="group" aria-label="Zona de la sutura">
-        <button type="button" data-z="0" aria-pressed="true">Zona 1 · junto al hiato</button>
-        <button type="button" data-z="1" aria-pressed="false">Zona 2 · la hendidura</button>
-      </div>
-    </div>
-    <div class="hm-body">
-      <figure class="hm-fig">
-        <svg id="hmSvg" viewBox="0 0 640 300" role="img" aria-labelledby="hmCap"></svg>
-        <figcaption id="hmCap"></figcaption>
-        <div class="hm-legend" id="hmLegend"></div>
-      </figure>
-      <div class="hm-text">
-        <span class="hm-when" id="hmWhen"></span>
-        <h3 id="hmStage"></h3>
-        <p id="hmWhat"></p>
-        <p class="hm-zn" id="hmZoneNote"></p>
-        <div class="hm-load">
-          <span>Quién sostiene la unión <small>(orientativo)</small></span>
-          <div class="hm-bar" aria-hidden="true"><i id="hmBarS"></i><i id="hmBarT"></i></div>
-          <span class="hm-bar-lbl" id="hmBarLbl"></span>
-        </div>
-      </div>
-    </div>
-    <ol class="hm-steps" id="hmSteps" aria-label="Momentos de la curación del menisco"></ol>
-  </section>
-  <section class="hl-map" aria-label="Fases de cada tejido a lo largo del tiempo">
+  <section data-heal="heal" class="hl-map" aria-label="Fases de cada tejido a lo largo del tiempo">
     <div class="hl-key"><span><i class="k-inf"></i>Inflamación</span><span><i class="k-pro"></i>Reparación</span><span><i class="k-rem"></i>Remodelación</span><span><i class="k-mat"></i>Maduración</span></div>
     <div class="hl-grid">
       <div class="hl-names" id="hNames" aria-hidden="true"></div>
@@ -1622,7 +1641,7 @@ body[data-tab="hoy"] .panel > header, body[data-tab="hoy"] #opBar, body[data-tab
       <div></div><div class="hl-ticks" id="hTicks" aria-hidden="true"></div>
     </div>
   </section>
-  <section class="hl-cards" id="hCards" aria-live="polite"></section>
+  <section data-heal="heal" class="hl-cards" id="hCards" aria-live="polite"></section>
   <footer class="hl-foot">
     <p><b>Plazos típicos, no un calendario exacto.</b> Salen de estudios en personas y, en parte, en animales; cada rodilla va a su ritmo. Esto no es un plan de rehabilitación: lo que puedes hacer en cada momento (carga, flexión, deporte) lo deciden tu cirujano y tu fisioterapeuta.</p>
     <p class="hl-src">Fuentes: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9693137/" target="_blank" rel="noopener">remodelación del injerto e incorporación al hueso (revisión, 2022)</a> · <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4142140/" target="_blank" rel="noopener">remodelación de injertos de isquiotibiales</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/7125691/" target="_blank" rel="noopener">microvasculatura del menisco y su respuesta a la lesión (Arnoczky y Warren)</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/10462211/" target="_blank" rel="noopener">regeneración del semitendinoso (RM)</a> · <a href="https://link.springer.com/doi/10.1007/s00167-018-4993-4" target="_blank" rel="noopener">evolución del edema óseo tras lesión del LCA</a></p>
@@ -3187,16 +3206,16 @@ const FINDINGS_ANA = [
   {id:'a_ant', sev:'b', name:'Cuerno anterior del menisco externo roto y deshilachado', how:'Zona roja en la parte delantera del disco: ha perdido su forma triangular, tiene gris por dentro y líquido entre capas. La parte de tejido oscuro es más baja (4–5,6 → 2,6–4,2 mm con umbral estricto); con un umbral más laxo la altura total es parecida: el cuerno no ha desaparecido, ha cambiado de señal y se ha deshilachado. En 2024 estaba íntegro.', v:{p:[-60,70,95], t:[-22,3,10]}, cut:null, fem:0, a:[-21.4,4,10.3], mr:[{s:'sag_pd',i:11,m:[[0.40,0.55,0.065,0.032]],t:'Sagital 12: el cuerno anterior ha perdido el triángulo negro y liso de 2024; gris por dentro y deshilachado.'},{s:'sag_pdfs',i:9,m:[[0.40,0.545,0.06,0.03]],t:'Con supresión grasa: líquido entre las capas del cuerno anterior.'}]},
   {id:'a_acl', sev:'b', name:'LCA: rotura parcial en su extremo femoral (Sherman 1)', how:'Diagnóstico del traumatólogo con la RM. En el modelo: anillo rojo en parte del ligamento junto a su inserción en el fémur y fibras sueltas. En tu RM, combinando las series sagital, axial y coronal en un volumen 3D: el LCA es <b>continuo de la tibia al fémur</b> (no hay hueco ni escotadura vacía), pero las fibras oscuras ocupan menos sección que en 2024 en el <b>tercio femoral (−26 a −45 %)</b> y en el tibial (−26 a −40 %), y casi igual en el medio (−10 a −16 %); la parte media tiene 1,5–2 veces más señal. Encaja con una rotura parcial junto al fémur con el ligamento en continuidad. «Sherman 1» significa que se ha soltado junto al fémur y conserva casi toda su longitud: es el tipo con más opciones de reparación, si el tejido es bueno. La calidad del tejido y qué fascículo está afectado solo se ven en la artroscopia.', v:{p:[-75,55,85], t:[-6,22,-6]}, cut:null, fem:0.15, a:[-8.5,27.5,-10], af:true, mr:[{s:'sag_pd',i:15,m:[[0.535,0.445,0.035,0.035],[0.445,0.49,0.11,0.035]],t:'Sagital 16 (2026): trayecto del LCA (elipse alargada). El extremo superior, junto al fémur (círculo), tiene señal intermedia y bordes borrosos; la parte baja sigue continua hasta la tibia. En 2024 era nítido.'},{s:'sag_pd',i:14,m:[[0.53,0.45,0.04,0.04]],t:'Sagital 15: mismo aspecto en el extremo femoral.'}]},
   {id:'a_tib', sev:'w', name:'Tibia ≈4 mm más adelantada que en 2024 (indicio, no prueba)', how:'Medido en el sagital del cóndilo externo (borde posterior del fémur frente al de la tibia): ≈1 mm en 2024 y ≈5 mm en 2026; en el centro de la rodilla, ≈4 mm más que en 2024. Un LCA insuficiente deja que la tibia se adelante. <b>Pero</b> la RM mide dónde estaba la tibia en reposo, no hasta dónde puede llegar: influyen la postura, los músculos, el derrame y el peso que se pone en la pierna durante la prueba (en 2026 se puso; en 2024 no se sabe). La diferencia entre el lado externo y el interno se explica por un giro de ≈3° de la tibia y no se interpreta. La prueba que lo resuelve es la exploración bajo anestesia (Lachman, pivot shift).', v:{p:[-175,40,10], t:[-20,6,0]}, cut:null, fem:1, a:[-22,2,-17], mr:[{s:'sag_pd',i:7,m:[],t:'Sagital 8, centro del cóndilo externo: se compara el borde posterior del fémur con el de la tibia.'}]},
-  {id:'a_bone', sev:'g', name:'Edema óseo del lado externo: compatible con contusión por el giro', how:'En mis medidas el aumento era pequeño (médula externa 1,08 → 1,18 veces la interna) y no concluyente. Con el giro brusco descrito, una contusión del cóndilo femoral externo y del platillo tibial es típica de la lesión del LCA. Se muestra en amarillo dentro del hueso.', v:{p:[-24,4,105], t:[-20,3,0]}, cut:-2, a:[-21,-3.4,-1], mr:[{s:'cor_t2fs',i:16,m:[[0.3,0.53,0.08,0.03],[0.3,0.635,0.08,0.03]],a:true,t:'Zonas de carga del cóndilo femoral externo (arriba) y del platillo tibial (abajo).'}]},
+  {id:'a_bone', sev:'g', name:'Edema óseo del lado externo: compatible con contusión por el giro', how:'En las medidas de tu RM el aumento era pequeño (médula externa 1,08 → 1,18 veces la interna) y no concluyente. Con el giro brusco descrito, una contusión del cóndilo femoral externo y del platillo tibial es típica de la lesión del LCA. Se muestra en amarillo dentro del hueso.', v:{p:[-24,4,105], t:[-20,3,0]}, cut:-2, a:[-21,-3.4,-1], mr:[{s:'cor_t2fs',i:16,m:[[0.3,0.53,0.08,0.03],[0.3,0.635,0.08,0.03]],a:true,t:'Zonas de carga del cóndilo femoral externo (arriba) y del platillo tibial (abajo).'}]},
   {id:'a_hz', sev:'b', name:'Plano horizontal de rotura en la parte delantera', how:'Dos láminas rojas dentro del menisco, paralelas a la meseta, en el tercio anterior (coronal 16). Se ven mejor con «menisco translúcido» o con el corte coronal en ese sitio.', v:{p:[-30,10,62], t:[-24,3,12]}, cut:12, a:[-24,3,12.2], inside:true, mr:[{s:'cor_t2fs',i:15,m:[[0.31,0.59,0.115,0.018]],t:'Coronal FS 16: dos rayas claras horizontales que recorren el menisco por dentro. En 2024 era oscuro y homogéneo.'}]},
   {id:'a_deg', sev:'w', name:'Cuerpo: señal aumentada dentro del tejido (bordes externo e interno)', how:'Zonas naranjas: el tejido sigue ahí, entero, pero ha cambiado de señal (gris en T1, oscuro en FS, sin líquido y sin llegar a la superficie). En la periferia ocupa el 90 % de la anchura (23 % en 2024). En RM se llama «degeneración» (grado 1–2), pero al aparecer tras una lesión aguda lo más probable es una <b>contusión del menisco</b> (microrroturas o edema dentro del tejido), no desgaste. En la periferia, que tiene riego, es tejido aprovechable.', v:{p:[-30,9,48], t:[-26,3,-1]}, cut:-1, a:[-38,2.5,-1], mr:[{s:'cor_t1',i:19,m:[[0.267,0.585,0.035,0.02],[0.415,0.585,0.025,0.02]],t:'Coronal T1 20: la periferia (izquierda) y el borde interno del menisco son grises en vez de negros.'},{s:'cor_t2fs',i:19,m:[[0.239,0.6,0.035,0.02]],t:'El mismo sitio con supresión grasa: sigue oscuro, no hay líquido. Es señal dentro del tejido (contusión o degeneración), no un hueco ni una rotura.'}]},
   {id:'a_thin', sev:'w', name:'Cuerpo del menisco externo 0,3–1 mm más fino, misma huella', how:'Banda oscura 2,4–2,7 → 1,6–1,8 mm (T1 y FS, 2024 re-muestreado sobre el plano de 2026). Contando también el tejido gris: 3,0 → 2,0 mm en T1 y 3,5 → 3,2 mm en FS, es decir 0,3–1 mm menos según la secuencia (≈ −0,2 a −0,5 ml en el cuerpo). El disco ocupa la misma superficie que en 2024. Cambia la fecha arriba para compararlo.', v:{p:[-24,9,48], t:[-25,2.5,-1]}, cut:-1, a:[-25,2.2,-1], mr:[{s:'cor_t1',i:19,m:[[0.337,0.577,0.10,0.02]],t:'Coronal T1 20: la banda del menisco cruza todo el compartimento, más fina que en 2024.'}]},
   {id:'a_frag', sev:'b', name:'Escotadura: borde interno del disco desplazado o plegado, unido al menisco', how:'Tejido amarillo de ≈6 × 11 × 10 mm (lado a lado × delante-atrás × arriba-abajo) junto a la espina tibial externa, por fuera y por detrás del LCA. En 2024 ahí había líquido. Está <b>unido al menisco</b>: entre los dos no hay líquido en 4 cortes coronales seguidos (4,5 mm). En sagital es una banda horizontal, paralela a la meseta, y su señal es la del menisco, no la del ligamento. Su volumen se parece a lo que ha perdido la banda del menisco. Es lo que hace que la RM «impresione» como asa de cubo, pero no es el asa clásica: la rotura es horizontal y el menisco no está truncado. Está en la zona blanca (sin riego): lo previsible es recortarlo. Puede explicar la dificultad para extender del todo.', v:{p:[-45,48,100], t:[-9,5,0]}, cut:null, fem:0.15, a:[-9.6,5.4,0.5], mr:[{s:'cor_t2fs',i:17,m:[[0.43,0.545,0.028,0.026]],t:'Coronal FS 18: tejido oscuro junto a la espina tibial externa, donde en 2024 había líquido.'},{s:'cor_t2fs',i:18,m:[[0.43,0.55,0.03,0.028]],t:'Corte 19: el mismo tejido, que se continúa con el borde interno del menisco.'}]},
-  {id:'a_post', sev:'g', name:'Cuerno posterior presente, algo más alto', how:'Sigue en su sitio (no hay menisco volteado) y es algo más alto: 4–5,7 → 4,6–7,5 mm. No sé si es tejido hinchado o plegado.', v:{p:[-80,55,-110], t:[-26,3,-20]}, cut:null, fem:0, a:[-25.6,5,-20.4], mr:[{s:'sag_pd',i:8,m:[[0.62,0.555,0.05,0.03]],t:'Sagital 9: cuerno posterior presente.'}]},
+  {id:'a_post', sev:'g', name:'Cuerno posterior presente, algo más alto', how:'Sigue en su sitio (no hay menisco volteado) y es algo más alto: 4–5,7 → 4,6–7,5 mm. No se distingue si es tejido hinchado o plegado.', v:{p:[-80,55,-110], t:[-26,3,-20]}, cut:null, fem:0, a:[-25.6,5,-20.4], mr:[{s:'sag_pd',i:8,m:[[0.62,0.555,0.05,0.03]],t:'Sagital 9: cuerno posterior presente.'}]},
   {id:'a_nobh', sev:'g', name:'Sin los signos del asa de cubo clásica', how:'No hay «doble LCP» ni «doble LCA», el menisco no está truncado ni volteado, su borde externo no se ha movido (±1 mm) y sigue ocupando el compartimento. La rotura es horizontal, no vertical. El tejido de la escotadura (hallazgo anterior) es el único signo del asa que sí aparece.', v:{p:[60,40,-120], t:[3,12,-10]}, cut:null, fem:0.2, a:[4,14,-12], mr:[{s:'sag_pd',i:16,m:[[0.55,0.52,0.10,0.13]],t:'LCP: una sola banda negra; no hay una segunda paralela debajo.'}]},
   {id:'a_med', sev:'g', name:'Menisco interno: misma forma que en 2024', how:'Cuña periférica de ≈8 mm hacia dentro y 5–6 mm de alto, sin rotura visible ni extrusión.', v:{p:[30,9,48], t:[30,2.5,-1]}, cut:-1, a:[34,3,-1], mr:[{s:'cor_t1',i:19,m:[[0.72,0.594,0.03,0.02]],t:'Coronal T1 20: cuña negra del menisco interno junto a la cápsula, igual que en 2024.'}]},
   {id:'a_eff', sev:'w', name:'Derrame agudo: 3–5 veces más que en 2024 (≈25 ml, 13–36 según el umbral)', how:'Líquido azul en el receso suprarrotuliano y a los lados del fémur. Apareció tras el giro del partido: en una lesión aguda del LCA suele ser sangre (hemartros). La RM no distingue con seguridad sangre de líquido; en la artroscopia se verá.', v:{p:[-95,75,135], t:[0,40,12]}, cut:null, fem:0.35, a:[0,85,22], af:true, mr:[{s:'ax_pdfs',i:8,m:[[0.5,0.2,0.2,0.1]],t:'Receso suprarrotuliano lleno de líquido (blanco).'}]},
-  {id:'a_notch', sev:'w', name:'Escotadura: líquido y tejido donde había grasa, alrededor del LCA', how:'Líquido azul y bandas grises delante del LCA, donde en 2024 había grasa. Con un traumatismo de días y el LCA roto en parte, lo más probable es sangre y líquido de la lesión, con fibras dañadas e inflamación. No puedo excluir algún resto de menisco.', v:{p:[-40,30,110], t:[-2,6,9]}, cut:null, fem:0.2, a:[-2,6,11], mr:[{s:'cor_t1',i:13,m:[[0.43,0.57,0.08,0.05]],t:'Coronal T1: en 2024 esta zona era grasa (blanca); en 2026 es gris.'},{s:'cor_t2fs',i:13,m:[[0.43,0.57,0.08,0.05]],t:'Con supresión grasa: la mayor parte es líquido, con bandas de tejido gris.'}]},
+  {id:'a_notch', sev:'w', name:'Escotadura: líquido y tejido donde había grasa, alrededor del LCA', how:'Líquido azul y bandas grises delante del LCA, donde en 2024 había grasa. Con un traumatismo de días y el LCA roto en parte, lo más probable es sangre y líquido de la lesión, con fibras dañadas e inflamación. No se puede excluir algún resto de menisco.', v:{p:[-40,30,110], t:[-2,6,9]}, cut:null, fem:0.2, a:[-2,6,11], mr:[{s:'cor_t1',i:13,m:[[0.43,0.57,0.08,0.05]],t:'Coronal T1: en 2024 esta zona era grasa (blanca); en 2026 es gris.'},{s:'cor_t2fs',i:13,m:[[0.43,0.57,0.08,0.05]],t:'Con supresión grasa: la mayor parte es líquido, con bandas de tejido gris.'}]},
   {id:'a_pf', sev:'w', name:'Rótula, faceta interna: cartílago fisurado (ya en 2024) y edema nuevo', how:'La RM de 2024 ya describía fisuras parciales del cartílago de la faceta interna. En 2026 hay además edema en el hueso de debajo y líquido en contacto con él: ha empeorado o se ha contusionado en el giro. El traumatólogo lo engloba en una condropatía de bajo grado que no impide operar.', v:{p:[25,58,-55], t:[4,43,25]}, cut:null, fem:0.08, pat:0.5, a:[6.5,43,24.4], af:true, mr:[{s:'ax_pdfs',i:19,m:[[0.55,0.185,0.035,0.022]],t:'Faceta interna de la rótula: hueso más brillante bajo la superficie y líquido en contacto con él.'}]},
   {id:'a_plc', sev:'w', name:'Esquina posterolateral: más líquido y edema (probable)', how:'Vaina de líquido alrededor del tendón poplíteo y colateral externo con edema alrededor. Probable: las secuencias de las dos fechas no son iguales.', v:{p:[-150,25,40], t:[-36,8,-10]}, cut:null, fem:0.35, a:[-41,14,-12], mr:[{s:'cor_t2fs',i:20,m:[[0.195,0.632,0.026,0.034]],t:'Tendón poplíteo de través con un anillo de líquido mayor que en 2024.'}]},
   {id:'a_pcl', sev:'g', name:'LCP sin cambios', how:'Grosor ≈5–6 mm en las dos fechas, mismo trayecto.', v:{p:[60,40,-120], t:[3,12,-10]}, cut:null, fem:0.2, a:[4,14,-12], mr:[{s:'sag_pd',i:16,m:[[0.55,0.52,0.10,0.13]],a:true,t:'LCP: banda negra curva y continua, igual que en 2024.'}]}
@@ -3206,8 +3225,6 @@ function renderAnaFindings(){
   document.querySelectorAll('#aFindings button').forEach(b => b.addEventListener('click', () => focusFinding(b.dataset.f)));
 }
 $('#bCase2').addEventListener('click', () => setTab('case'));
-$('#bOpRealTop').addEventListener('click', () => $('#bOpReal').click());
-$('#bHealTop').addEventListener('click', () => $('#bHeal').click());
 $('#tEdema').addEventListener('change', showEdema);
 $('#tMedDisc').addEventListener('change', () => { rebuildMedial(); renderReport(); });
 
@@ -3215,8 +3232,8 @@ $('#tMedDisc').addEventListener('change', () => { rebuildMedial(); renderReport(
 // v: cámara {p, t}; cut: z del corte o null; fem: opacidad del fémur; pat: opacidad propia de la rótula; a: punto marcado; af: true si el punto va con el fémur
 const FINDINGS = [
   {id:'lat',   sev:'b', name:'Rotura compleja del menisco externo discoide (nueva desde 2024)', how:'Rotura horizontal que abre el disco en dos hojas en su parte delantera (cara roja entre las hojas), con el borde del cuerno anterior deshilachado hacia la escotadura. El disco sigue ocupando toda la meseta. En 2024 estaba íntegro.', v:{p:[-30,12,125], t:[-18,3,0]}, cut:-2, a:[-12,9,-4], mr:[{s:'sag_pd',i:8,m:[[0.49,0.562,0.13,0.03]],t:'Sagital externo: el menisco es una banda oscura continua, sin cuernos separados. Es el aspecto del discoide.'},{s:'sag_pdfs',i:11,m:[[0.40,0.543,0.055,0.02]],t:'Con supresión grasa: la parte anterior del menisco externo tiene gris por dentro, bordes deshilachados y líquido entre los trozos. Es lo que más sugiere la rotura (ver paso 4 de la guía).'},{s:'cor_t2fs',i:19,m:[[0.306,0.579,0.12,0.03]],t:'Coronal: el menisco externo (izquierda) llega casi hasta la escotadura.'}]},
-  {id:'frag',  sev:'w', name:'Posible fragmento desplazado junto a la espina tibial externa', how:'Nódulo amarillo de ~5 mm con anillo de líquido, en el borde interno del menisco. En 2024 no estaba. Es el mejor indicio de asa de cubo. Medido después (ver «Tu caso actualizado»): es mayor, ≈6 × 11 × 10 mm, y está unido al menisco; es el borde interno del disco desplazado, no un asa clásica.', v:{p:[-14,22,95], t:[-7,4,-2]}, cut:-3, a:[-6.8,4.2,-2.5], mr:[{s:'cor_t2fs',i:17,m:[[0.43,0.545,0.028,0.026]],t:'Nódulo oscuro redondeado con anillo de líquido junto a la espina tibial externa. En 2024 había solo líquido en ese sitio.'},{s:'cor_t2fs',i:18,m:[[0.43,0.55,0.03,0.028]],t:'El mismo nódulo en el corte siguiente.'}]},
-  {id:'pinch', sev:'w', name:'Pinzamiento del compartimento externo', how:'El fémur se inclina ~3° (≈1 mm menos de espacio externo, lo que mido frente a 2024). No es concluyente: la RM es sin carga.', v:{p:[-10,8,120], t:[-5,4,-2]}, cut:-2, a:[-24,4,-2], mr:[{s:'cor_t2fs',i:17,m:[[0.30,0.597,0.03,0.04],[0.68,0.607,0.03,0.025]],t:'Espacio entre huesos: ≈8,8 mm en el externo (izquierda) y ≈4,9 mm en el interno. En esta RM, tumbado y sin carga, el externo no se ve más estrecho porque lo ocupa el menisco discoide grueso (paso 6 de la guía).'}]},
+  {id:'frag',  sev:'w', name:'Posible fragmento desplazado junto a la espina tibial externa', how:'Nódulo amarillo de ~5 mm con anillo de líquido, en el borde interno del menisco. En 2024 no estaba. Es el mejor indicio de asa de cubo. Medido después (ver «Antes de operar»): es mayor, ≈6 × 11 × 10 mm, y está unido al menisco; es el borde interno del disco desplazado, no un asa clásica.', v:{p:[-14,22,95], t:[-7,4,-2]}, cut:-3, a:[-6.8,4.2,-2.5], mr:[{s:'cor_t2fs',i:17,m:[[0.43,0.545,0.028,0.026]],t:'Nódulo oscuro redondeado con anillo de líquido junto a la espina tibial externa. En 2024 había solo líquido en ese sitio.'},{s:'cor_t2fs',i:18,m:[[0.43,0.55,0.03,0.028]],t:'El mismo nódulo en el corte siguiente.'}]},
+  {id:'pinch', sev:'w', name:'Pinzamiento del compartimento externo', how:'El fémur se inclina ~3° (≈1 mm menos de espacio externo que en 2024). No es concluyente: la RM es sin carga.', v:{p:[-10,8,120], t:[-5,4,-2]}, cut:-2, a:[-24,4,-2], mr:[{s:'cor_t2fs',i:17,m:[[0.30,0.597,0.03,0.04],[0.68,0.607,0.03,0.025]],t:'Espacio entre huesos: ≈8,8 mm en el externo (izquierda) y ≈4,9 mm en el interno. En esta RM, tumbado y sin carga, el externo no se ve más estrecho porque lo ocupa el menisco discoide grueso (paso 6 de la guía).'}]},
   {id:'edema', sev:'w', name:'Edema óseo en cóndilo femoral externo y platillo tibial', how:'Zonas amarillas bajo las dos superficies de carga del lado externo. Frente a 2024 el aumento es pequeño (no concluyente).', v:{p:[-24,4,105], t:[-20,3,0]}, cut:-2, a:[-21,-3.4,-1], mr:[{s:'cor_t2fs',i:16,m:[[0.3,0.53,0.08,0.03],[0.3,0.635,0.08,0.03]],a:true,t:'Zonas donde el informe describe los focos de edema. Son pequeños y en esta exportación no los distingo con seguridad.'}]},
   {id:'lcl',   sev:'w', name:'Esguince del ligamento colateral externo, engrosado', how:'Ligamento más grueso, en naranja, del cóndilo externo a la cabeza del peroné. Más edema alrededor que en 2024.', v:{p:[-150,25,40], t:[-36,12,-10]}, cut:null, fem:0.35, a:[-41,14,-12], mr:[{s:'cor_t2fs',i:20,m:[[0.168,0.62,0.012,0.07]],a:true,t:'Ligamento colateral externo: banda vertical en el borde externo, con líquido alrededor (localización aproximada).'}]},
   {id:'popl',  sev:'w', name:'Tenosinovitis del poplíteo, colección y posible rotura fibrilar', how:'Tendón con vaina de líquido (azul), colección y una raya roja en el músculo. En 2024 había menos líquido.', v:{p:[-95,0,-120], t:[-15,-14,-22]}, cut:null, fem:0.35, a:[-18,-15,-25], mr:[{s:'cor_t2fs',i:20,m:[[0.195,0.632,0.026,0.034]],t:'Tendón poplíteo cortado de través (punto oscuro) rodeado de un anillo blanco de líquido: tenosinovitis.'}]},
@@ -3226,7 +3243,7 @@ const FINDINGS = [
   {id:'semi',  sev:'g', name:'Engrosamiento del tendón semimembranoso', how:'Tendón más grueso en la esquina posteromedial de la meseta.', v:{p:[105,15,-120], t:[25,2,-24]}, cut:null, fem:0.35, a:[24,-6,-24], mr:[{s:'ax_pdfs',i:37,m:[[0.72,0.62,0.06,0.05]],a:true,t:'Esquina posteromedial de la meseta, donde se inserta el semimembranoso (localización aproximada).'}]},
   {id:'pf',    sev:'b', name:'Condropatía grado IV de la faceta medial de la rótula con edema', how:'Mancha granate: zona sin cartílago. Debajo, edema amarillo. En 2024 el cartílago estaba presente: es nuevo o ha avanzado.', v:{p:[25,58,-55], t:[4,43,25]}, cut:null, fem:0.08, pat:0.5, a:[6.5,43,24.4], af:true, mr:[{s:'ax_pdfs',i:19,m:[[0.55,0.185,0.035,0.022]],t:'Faceta medial de la rótula: zona algo más brillante bajo la superficie, compatible con el edema descrito.'}]},
   {id:'notch', sev:'w', name:'Parte anterior de la escotadura: líquido y tejido donde había grasa', how:'Líquido azul y bandas grises delante del LCA. En 2024 era grasa.', v:{p:[-40,30,110], t:[-2,6,9]}, cut:null, fem:0.2, a:[-2,6,11], mr:[{s:'cor_t1',i:13,m:[[0.43,0.57,0.08,0.05]],t:'Coronal T1: en 2024 esta zona era grasa (blanca); en 2026 es gris.'},{s:'cor_t2fs',i:13,m:[[0.43,0.57,0.08,0.05]],t:'Con supresión grasa: la mayor parte es líquido (blanco) con bandas de tejido gris.'}]},
-  {id:'acl',   sev:'g', name:'LCA: sin rotura completa visible, menos nítido', how:'Así lo leía el primer informe: ligamento normal rodeado de una vaina azul (líquido e inflamación en vez de grasa). Lo actualizado está en «Tu caso actualizado»: rotura parcial junto al fémur (Sherman 1, según el traumatólogo), con el ligamento continuo pero con menos fibras en sus extremos.', v:{p:[-110,40,70], t:[-5,14,0]}, cut:null, fem:0.2, a:[-6,16,-2], mr:[{s:'sag_pd',i:15,m:[[0.48,0.51,0.11,0.05]],a:true,t:'Trayecto del LCA: ha perdido el contraste con lo que lo rodea y, medido después, tiene más señal en su parte media que en 2024.'}]},
+  {id:'acl',   sev:'g', name:'LCA: sin rotura completa visible, menos nítido', how:'Así lo leía el primer informe: ligamento normal rodeado de una vaina azul (líquido e inflamación en vez de grasa). Lo actualizado está en «Antes de operar»: rotura parcial junto al fémur (Sherman 1, según el traumatólogo), con el ligamento continuo pero con menos fibras en sus extremos.', v:{p:[-110,40,70], t:[-5,14,0]}, cut:null, fem:0.2, a:[-6,16,-2], mr:[{s:'sag_pd',i:15,m:[[0.48,0.51,0.11,0.05]],a:true,t:'Trayecto del LCA: ha perdido el contraste con lo que lo rodea y, medido después, tiene más señal en su parte media que en 2024.'}]},
   {id:'pcl',   sev:'g', name:'LCP normal y sin cambios', how:'Banda en su color normal. Grosor ≈5–6 mm en las dos fechas.', v:{p:[60,40,-120], t:[3,12,-10]}, cut:null, fem:0.2, a:[4,14,-12], mr:[{s:'sag_pd',i:16,m:[[0.55,0.52,0.10,0.13]],a:true,t:'LCP: banda negra curva y continua, igual que en 2024.'}]},
   {id:'eff',   sev:'w', name:'Derrame articular moderado-severo (≈25 ml, unas 5 veces más que en 2024) y plica medial', how:'Líquido azul en el receso suprarrotuliano (tamaño medido en tu RM) y en los dos recesos laterales; la plica es la lámina rosada.', v:{p:[-95,75,135], t:[0,40,12]}, cut:null, fem:0.35, a:[0,85,22], af:true, mr:[{s:'ax_pdfs',i:8,m:[[0.5,0.2,0.2,0.1]],t:'Receso suprarrotuliano lleno de líquido (blanco) por encima de la rótula. También hay líquido a ambos lados del fémur.'}]},
   {id:'tend',  sev:'g', name:'Tendones cuadricipital y rotuliano sin alteraciones', how:'Se muestran en su color normal.', v:{p:[70,45,165], t:[0,45,28]}, cut:null, fem:0.5, a:[0,90,30], af:true, mr:[{s:'sag_pd',i:14,m:[],t:'Sagital central: tendón cuadricipital (arriba) y rotuliano (abajo), oscuros y de grosor normal.'}]}
@@ -3360,7 +3377,7 @@ const GUIDE = [
   q:'<b>Compara:</b> mira el centro de cada imagen, entre los dos extremos. ¿En cuál hay tejido negro?',
   body:`<h3>La idea</h3><p>Un menisco normal tiene forma de <b>C</b>. En un corte central se ven <b>dos triángulos</b> (cuernos) con el centro vacío. Un menisco <b>discoide</b> es un disco: el centro está <b>relleno</b>.</p>
   <h3>En tu RM</h3><ul><li><b>Externo</b>: hay menisco negro también en el centro, en unos 6 cortes seguidos. Es discoide.</li><li><b>Interno</b>: dos triángulos con el centro gris (cartílago con cartílago). Tiene <b>forma normal</b>.</li></ul>
-  <h3>Una trampa en la que caí</h3><p>La línea negra fina pegada a la tibia es el <b>borde del hueso</b>, no menisco. Al medirla por error pensé que el interno también era discoide. Lo descarté al comprobar que los dos cuernos están separados.</p>`},
+  <h3>Una trampa frecuente</h3><p>La línea negra fina pegada a la tibia es el <b>borde del hueso</b>, no menisco. Si se mide por error, el interno también parece discoide. Se descarta al comprobar que los dos cuernos están separados.</p>`},
  {title:'La lesión: la parte anterior del menisco externo', chip:['mid','Probable'],
   panels:[{s:'sag_pdfs', crop:[0.27,0.45,0.53,0.63], cap:'Menisco EXTERNO', variants:[
      {label:'Corte 10', img:'g4a9', i:9, ann:[
@@ -3387,7 +3404,7 @@ const GUIDE = [
   q:'<b>Busca:</b> ¿hay una segunda banda negra, paralela y por debajo de la banda curva del LCP?',
   body:`<p>Este corte pasa por el centro de la rodilla. La <b>banda negra curva</b> es el <b>ligamento cruzado posterior (LCP)</b>.</p>
   <h3>Cómo se reconoce un asa luxada</h3><ul><li><b>Doble LCP</b>: el fragmento se coloca bajo el LCP y parece un segundo ligamento. Es típico del menisco interno.</li><li><b>Doble LCA</b>: el fragmento queda delante del cruzado anterior. Se describe en asas del externo.</li><li><b>Menisco volteado</b>: el fragmento se dobla hacia delante sobre el cuerno anterior.</li></ul>
-  <h3>En tu RM</h3><p><b>No veo con seguridad ninguno de estos signos.</b> Bajo el LCP hay tejido gris, no una segunda banda negra. Por eso el radiólogo escribe «<b>impresiona</b> en asa de cubo, a valorar clínicamente»: el médico debe comprobar si la rodilla se bloquea.</p>`},
+  <h3>En tu RM</h3><p><b>Ninguno de estos signos se ve con seguridad.</b> Bajo el LCP hay tejido gris, no una segunda banda negra. Por eso el radiólogo escribe «<b>impresiona</b> en asa de cubo, a valorar clínicamente»: el médico debe comprobar si la rodilla se bloquea.</p>`},
  {title:'Pinzamiento: mide el espacio', chip:['bad','No coincide en esta RM'],
   panels:[{img:'g6', s:'cor_t2fs', i:17, crop:[0.12,0.42,0.88,0.72], ann:[
     {t:'meas', a:[0.30,0.565], b:[0.30,0.628], c:A, lab:[0.37,0.70], l:'≈ 8,8 mm'},
@@ -3395,8 +3412,8 @@ const GUIDE = [
     {t:'text', at:[0.28,0.47], c:CY, l:'EXTERNO'}, {t:'text', at:[0.68,0.47], c:CY, l:'INTERNO'}]}],
   q:'<b>Mide con la vista:</b> ¿qué lado tiene más espacio entre el fémur y la tibia?',
   body:`<p>Corte <b>coronal</b>: miras la rodilla de frente. El lado <b>externo</b> queda a la izquierda.</p>
-  <h3>Lo que medí</h3><p>Distancia entre hueso y hueso: <b>≈8,8 mm en el externo</b> y <b>≈4,9 mm en el interno</b>. El externo es <b>más alto</b>, porque el menisco discoide grueso lo rellena.</p>
-  <h3>Cómo encaja con el informe</h3><p>El informe dice «pinzamiento del compartimento externo», pero en esta RM no lo veo. Hay explicaciones posibles: la RM se hace <b>tumbado y sin carga</b> (el pinzamiento se ve mejor en una radiografía de pie), o el radiólogo puede referirse al desgaste del cartílago. <b>Pregúntaselo a tu médico.</b></p>`},
+  <h3>Las medidas</h3><p>Distancia entre hueso y hueso: <b>≈8,8 mm en el externo</b> y <b>≈4,9 mm en el interno</b>. El externo es <b>más alto</b>, porque el menisco discoide grueso lo rellena.</p>
+  <h3>Cómo encaja con el informe</h3><p>El informe dice «pinzamiento del compartimento externo», pero en esta RM no se ve. Hay explicaciones posibles: la RM se hace <b>tumbado y sin carga</b> (el pinzamiento se ve mejor en una radiografía de pie), o el radiólogo puede referirse al desgaste del cartílago. <b>Pregúntaselo a tu médico.</b></p>`},
  {title:'Edema óseo: hueso más brillante', chip:['mid','Sutil, medido'], heat:true,
   panels:[{s:'cor_t2fs', crop:[0.12,0.40,0.88,0.80], variants:[
      {label:'Corte 17', img:'g7_16', i:16, note:'Zona coloreada: 171 mm² en el lado externo frente a 16 mm² en el interno.', ann:[
@@ -3405,7 +3422,7 @@ const GUIDE = [
        {t:'text', at:[0.30,0.44], c:CY, l:'FÉMUR EXT.'}, {t:'text', at:[0.30,0.76], c:CY, l:'TIBIA EXT.'}, {t:'text', at:[0.67,0.76], c:CY, l:'TIBIA INT.'}]}]}],
   q:'<b>Ponte a prueba:</b> quita el mapa de calor y compara la tibia externa (izquierda) con la interna (derecha). ¿Cuál es algo más clara?',
   body:`<p>En FS el hueso sano es oscuro. El <b>edema</b> (líquido dentro del hueso) lo vuelve <b>más claro</b>. En tu caso es <b>sutil</b>, y a simple vista cuesta verlo.</p>
-  <h3>Cómo lo medí</h3><p>Comparé el brillo del hueso externo con el interno del mismo corte, que sirve de referencia sana. La <b>tibia externa</b> es <b>1,15–1,25 veces más brillante</b> y el <b>fémur externo</b> 1,1–1,2 veces.</p>
+  <h3>Cómo se midió</h3><p>Se comparó el brillo del hueso externo con el interno del mismo corte, que sirve de referencia sana. La <b>tibia externa</b> es <b>1,15–1,25 veces más brillante</b> y el <b>fémur externo</b> 1,1–1,2 veces.</p>
   <h3>El mapa de calor</h3><p>Colorea el hueso que supera en un 30 % a la referencia, descartando la zona junto al líquido. Es automático e incluye algo de ruido (pequeños vasos), pero <b>el lado externo se colorea mucho más que el interno</b>.</p>`},
  {title:'Tendón poplíteo y ligamento colateral externo', chip:['ok','Se ve bien (poplíteo)'],
   panels:[{img:'g8', s:'cor_t2fs', i:20, crop:[0.05,0.45,0.40,0.78], ann:[
@@ -3415,7 +3432,7 @@ const GUIDE = [
   q:'<b>Busca</b> en el borde izquierdo (externo), a la altura de la tibia, un círculo con un anillo blanco.',
   body:`<p>Corte coronal posterior, lado externo.</p>
   <h3>Tenosinovitis del poplíteo</h3><p>Un tendón sano es un <b>punto negro</b>. Aquí está rodeado de un <b>anillo blanco</b>: es líquido dentro de su vaina, la <b>tenosinovitis</b> del informe. Es uno de los hallazgos más claros de tu RM.</p>
-  <h3>Ligamento colateral externo</h3><p>Es la banda vertical justo por fuera, con líquido alrededor (esguince). Lo marco como aproximado porque a esta resolución no lo separo bien de lo que lo rodea.</p>`},
+  <h3>Ligamento colateral externo</h3><p>Es la banda vertical justo por fuera, con líquido alrededor (esguince). Está marcado como aproximado porque a esta resolución no lo separo bien de lo que lo rodea.</p>`},
  {title:'Derrame articular', chip:['ok','Se ve bien'],
   panels:[{img:'g9', s:'ax_pdfs', i:8, crop:[0.10,0.05,0.90,0.60], ann:[
     {t:'arrow', from:[0.62,0.10], to:[0.34,0.215], c:A, l:'Líquido BLANCO sobre el fémur'},
@@ -3433,7 +3450,7 @@ const GUIDE = [
   q:'<b>Compara</b> el hueso de la rótula a la derecha (faceta medial) con el de la izquierda.',
   body:`<p>Corte axial a la altura de la rótula. Su parte <b>interna (medial)</b> queda a la derecha.</p>
   <h3>Qué ves</h3><p>Bajo la superficie de la faceta medial hay una zona <b>algo más brillante</b>, compatible con el <b>edema</b> que describe el informe.</p>
-  <h3>Lo que no puedo ver</h3><p>La <b>condropatía grado IV</b> (zona sin cartílago) necesita la resolución completa: en mis imágenes la capa de cartílago mide pocos píxeles. Créete al radiólogo en esto.</p>`},
+  <h3>Lo que no se puede ver aquí</h3><p>La <b>condropatía grado IV</b> (zona sin cartílago) necesita la resolución completa: en estas imágenes la capa de cartílago mide pocos píxeles. En esto vale el informe del radiólogo.</p>`},
  {title:'Ligamento cruzado posterior (LCP)', chip:['ok','Se ve bien'],
   panels:[{img:'g11', s:'sag_pd', i:16, crop:[0.25,0.30,0.75,0.68], ann:[
     {t:'path', pts:[[0.42,0.418],[0.48,0.43],[0.515,0.435],[0.545,0.465],[0.575,0.505],[0.60,0.54],[0.613,0.58],[0.62,0.62],[0.64,0.655]], c:GR, lab:[0.70,0.37], l:'LCP: banda negra y curva'},
@@ -3456,7 +3473,7 @@ const GUIDE = [
   body:`<h3>Dónde buscarlo</h3><p>En los sagitales justo <b>por fuera</b> del LCP (aquí, cortes 15 y 16). Sale de la parte alta y trasera de la escotadura, en el cóndilo externo, y baja <b>hacia delante</b> hasta la tibia, delante de las espinas tibiales.</p>
   <h3>Cómo se ve sano</h3><ul><li>Es <b>menos negro que el LCP</b>: gris oscuro y <b>a rayas</b>, porque son dos haces de fibras con algo de grasa entre ellos. Que no sea negro <b>no significa que esté roto</b>.</li><li>Va <b>recto y tenso</b>, casi <b>paralelo al techo</b> de la escotadura (la línea de Blumensaat).</li></ul>
   <h3>Signos de rotura</h3><ul><li>No hay una banda continua: fibras cortadas o «flotando».</li><li>Queda <b>más horizontal</b> que el techo, o ondulado y sin tensión.</li><li>En FS, una masa hinchada y blanca en su lugar.</li></ul>
-  <h3>En tu RM</h3><p>Veo una banda en la <b>posición y dirección correctas</b>, sin una interrupción clara. El informe no menciona el LCA, y eso suele significar que el radiólogo lo vio normal. Es el ligamento más difícil de valorar en imágenes reducidas, así que marco su trayecto como <b>aproximado</b> (línea discontinua).</p>`},
+  <h3>En tu RM</h3><p>Se ve una banda en la <b>posición y dirección correctas</b>, sin una interrupción clara. El informe no menciona el LCA, y eso suele significar que el radiólogo lo vio normal. Es el ligamento más difícil de valorar en imágenes reducidas, así que su trayecto está marcado como <b>aproximado</b> (línea discontinua).</p>`},
  {title:'Los dos cruzados, de frente', chip:['mid','Aproximado'],
   panels:[{img:'g13', s:'cor_t1', i:20, crop:[0.36,0.40,0.62,0.66], ann:[
     {t:'ell', c:[0.532,0.47], r:[0.03,0.033], c2:GR, lab:[0.58,0.415], l:'LCP: óvalo negro'},
@@ -4855,7 +4872,7 @@ const OPSTEPS_REAL = [
   text:'<q>Sutura de menisco externo</q> El gancho devuelve el menisco a su sitio y, junto al hiato del poplíteo (la zona con vasos rojos), se dan <b>3 puntos todo-dentro</b>. Cada uno deja <b>dos anclajes</b> detrás de la cápsula; el <b>nudo deslizante</b> baja por el hilo y cierra la rotura. <small>En tu vídeo: 0:39–2:13, 6:39–7:02 y 7:33–8:16; cortes hacia 9:00–10:11. El tope de la aguja se ajusta antes (lo habitual, 15–18 mm; no medido en tu operación).</small>',
   run(t){ RO.red = seg(t, .02, .1); sutureRun(0, t); }},
  {pin:['3 puntos en la zona rota', () => knotPt(sutureSpots[4]).add(new V3(-6, 9, 0))], ves:true, pop:true, title:'Sutura 2: la zona rota · 3 puntos', sutx:true, dur:28, view:{p:[-110,80,45], t:[-33,1,3]},
-  text:'Tras limpiar con shaver y radiofrecuencia, el vídeo pasa a la zona con la rotura. Aquí la aguja <b>cruza la rotura</b> hasta la cápsula: <b>3 puntos más</b>. En total, <b>6 puntos con 12 anclajes</b>; tu cirujano habla de 16–18: puede que cuente cada anclaje o que haya puntos sin grabar. <small>En tu vídeo: 12:36, 13:50 y 14:50; cortes en 15:21 y 16:03. Posición de esta zona, orientativa.</small>',
+  text:'Tras limpiar con shaver y radiofrecuencia, el vídeo pasa a la zona con la rotura. Aquí la aguja <b>cruza la rotura</b> hasta la cápsula: <b>3 puntos más</b>. En el vídeo se ven <b>6 puntos con 12 anclajes</b>; el informe de la operación cita <b>8</b>, así que 2 no salen en la grabación. <small>En tu vídeo: 12:36, 13:50 y 14:50; cortes en 15:21 y 16:03. Posición de esta zona, orientativa.</small>',
   run(t){ RO.red = 1; sutureRun(1, t); }},
  {ves:true, title:'Comprobación de la estabilidad', dur:8, view:TOP_V,
   text:'<q>…comprobando estabilidad</q> Con el gancho se vuelve a tirar del menisco: ya no se desplaza. Se comprueba también el injerto, tenso al doblar y estirar la rodilla.',
@@ -5165,7 +5182,7 @@ $('#opChap').addEventListener('click', e => { e.stopPropagation(); setChap($('#o
 document.addEventListener('click', e => { if (!e.target.closest('#opChapList')) setChap(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') setChap(false); });
 function markOpList(){ document.querySelectorAll('#opList button').forEach(b => b.classList.toggle('on', OP.on && !HEALOP && +b.dataset.i === OP.i)); document.querySelectorAll('#healList button').forEach(b => b.classList.toggle('on', OP.on && HEALOP && +b.dataset.i === OP.i)); }
-$('#bOpReal').addEventListener('click', () => { if (!REALOP) setTab('op'); if (OP.on) opStop(false); opStart(); });
+$('#bOpRealTop').addEventListener('click', () => { if (!REALOP) setTab('op'); if (OP.on) opStop(false); opStart(); });
 
 
 // ── Tu menisco al doblar la rodilla ──
@@ -5346,7 +5363,7 @@ function moveReset(){
 }
 const MOVE_TTL = ['rodilla estirada', 'empieza a doblarse', 'media flexión', 'el fémur empieza a rodar', 'ángulo recto', 'pasado el ángulo recto', 'flexión alta', 'flexión profunda'];
 const MOVE_TXT = [
-  'Rodilla estirada: tu menisco externo está en su posición más adelantada y el fémur apoya en el centro. Tus 6 puntos lo sujetan a la cápsula, por fuera y por detrás.',
+  'Rodilla estirada: tu menisco externo está en su posición más adelantada y el fémur apoya en el centro. Los puntos lo sujetan a la cápsula, por fuera y por detrás.',
   'Casi nada cambia. Por debajo de unos 60° el menisco apenas se desplaza: por eso los primeros grados son los más seguros para una sutura reciente.',
   'El apoyo del fémur empieza a irse hacia atrás, pero el menisco sigue casi en su sitio. Los puntos trabajan poco.',
   'A partir de unos 60° el fémur rueda hacia atrás y arrastra al menisco. La línea violeta marca dónde estaba con la rodilla estirada. Los puntos viajan con él: no se sueltan.',
@@ -5599,7 +5616,7 @@ const CHANGES = [
   a:'Leve: ≈5 ml de líquido medido.', b:'Moderado-severo: ≈25 ml. Receso suprarrotuliano distendido.',
   view:{s:'ax_pdfs', i:8, al:'fem', mk:[{c:[0.5,0.2], r:[0.2,0.1]}]},
   alt:[{s:'sag_pdfs', i:16, al:'fem', mk:[{c:[0.17,0.25], r:[0.09,0.17]}]}],
-  det:'Medí el volumen de líquido en la zona cubierta por las dos RM. Con el umbral intermedio: <b>≈5,5 ml en 2024 y ≈25 ml en 2026</b>. Con umbrales más altos o más bajos sale entre 3 y 5 veces más. La cifra exacta depende del método, pero <b>el aumento es claro con cualquier umbral</b>. Indica inflamación activa de la rodilla.'},
+  det:'Se midió el volumen de líquido en la zona cubierta por las dos RM. Con el umbral intermedio: <b>≈5,5 ml en 2024 y ≈25 ml en 2026</b>. Con umbrales más altos o más bajos sale entre 3 y 5 veces más. La cifra exacta depende del método, pero <b>el aumento es claro con cualquier umbral</b>. Indica inflamación activa de la rodilla.'},
  {id:'plc', st:'worse', name:'Esquina posterolateral: tendón poplíteo y ligamento colateral externo', conf:'Probable · confianza media (secuencias distintas)',
   a:'Partes blandas finas. Poco líquido alrededor del tendón poplíteo.', b:'Edema extenso alrededor del colateral externo; anillo de líquido mayor alrededor del poplíteo.',
   view:{s:'cor_t2fs', i:20, al:'tib', mk:[{c:[0.195,0.632], r:[0.028,0.036]}, {c:[0.11,0.58], r:[0.06,0.13], dash:true}]},
@@ -5607,7 +5624,7 @@ const CHANGES = [
  {id:'mcl', st:'nc', name:'Ligamento colateral interno', conf:'No concluyente',
   a:'Banda oscura con algo de líquido a su lado.', b:'Aspecto parecido.',
   view:{s:'cor_t2fs', i:17, al:'tib', mk:[{c:[0.80,0.60], r:[0.03,0.08]}]},
-  det:'El informe de 2026 describe un esguince de grado I. Pero <b>en 2024 ya había líquido junto al ligamento</b>, y al medir corte a corte, a la altura del ligamento, las diferencias son pequeñas e irregulares. El aumento global que medí está en los cortes posteriores, no en el ligamento. <b>No puedo afirmar un cambio.</b>'},
+  det:'El informe de 2026 describe un esguince de grado I. Pero <b>en 2024 ya había líquido junto al ligamento</b>, y al medir corte a corte, a la altura del ligamento, las diferencias son pequeñas e irregulares. El aumento global medido está en los cortes posteriores, no en el ligamento. <b>No se puede afirmar un cambio.</b>'},
  {id:'pat', st:'new', name:'Rótula: faceta medial', conf:'Confianza media',
   a:'Capa de cartílago presente. Hueso con señal casi normal; una pequeña irregularidad en el cartílago central.', b:'Zona claramente brillante en el hueso bajo la faceta medial (edema) y líquido en contacto directo con el hueso.',
   view:{s:'ax_pdfs', i:19, al:'fem', mk:[{c:[0.59,0.185], r:[0.035,0.028]}]},
@@ -5620,7 +5637,7 @@ const CHANGES = [
  {id:'gap', st:'nc', name:'Espacio articular (pinzamiento)', conf:'Sin cambio demostrable',
   a:'Externo ≈9,5 mm · interno ≈7 mm (medido a mano, coronal T1).', b:'Externo ≈8,5 mm · interno ≈6,5 mm.',
   view:{s:'cor_t1', i:17, al:'tib', mk:[{c:[0.31,0.585], r:[0.03,0.04]}, {c:[0.69,0.585], r:[0.03,0.03]}]},
-  det:'A mano, el lado externo mide ≈1 mm menos en 2026. Mi medida automática dio −1,2 a −1,4 mm en coronal, pero en sagital dio el resultado contrario: el método no es fiable aquí. Además las dos RM son sin carga. <b>No puedo demostrar un cambio del espacio articular</b>; para eso sirve mejor una radiografía de pie comparada.'},
+  det:'A mano, el lado externo mide ≈1 mm menos en 2026. La medida automática dio −1,2 a −1,4 mm en coronal, pero en sagital dio el resultado contrario: el método no es fiable aquí. Además las dos RM son sin carga. <b>No se puede demostrar un cambio del espacio articular</b>; para eso sirve mejor una radiografía de pie comparada.'},
  {id:'mm', st:'same', name:'Menisco interno', conf:'Confianza media',
   a:'Forma normal (cuernos separados). Algo de gris interno.', b:'Igual.',
   view:{s:'sag_pdfs', i:22, al:'tib', mk:[{c:[0.33,0.565], r:[0.035,0.022]}, {c:[0.60,0.565], r:[0.045,0.025]}]},
@@ -5633,7 +5650,7 @@ const CHANGES = [
   alt:[{s:'cor_t1', i:19, al:'tib', mk:[
     {y:24, c:[0.535,0.47], r:[0.035,0.045], l:'LCP', at:[0.60,0.40]},
     {y:26, c:[0.515,0.465], r:[0.03,0.035], l:'LCP', at:[0.60,0.40]}]}],
-  det:`<b>Cómo lo busqué:</b> en el sagital central alineado por el fémur, un programa siguió el centro de la banda negra (el punto más oscuro, columna a columna en la parte horizontal y fila a fila en la vertical) en cada fecha por separado; las líneas que ves son ese resultado, suavizado, y medí su anchura perpendicular al eje en 3 cortes.
+  det:`<b>Cómo se buscó:</b> en el sagital central alineado por el fémur, un programa siguió el centro de la banda negra (el punto más oscuro, columna a columna en la parte horizontal y fila a fila en la vertical) en cada fecha por separado; las líneas que ves son ese resultado, suavizado, y su anchura se midió perpendicular al eje en 3 cortes.
   <table class="mt"><tr><th></th><th>2024</th><th>2026</th></tr><tr><td>Grosor (mediana)</td><td>5,2–5,5 mm</td><td>5,3–6,0 mm</td></tr><tr><td>Señal en el centro</td><td>negra</td><td>negra</td></tr><tr><td>Continuidad</td><td>completa</td><td>completa</td></tr></table><br><br>La diferencia de grosor (≤0,7 mm) está dentro del error de medida (un píxel son 0,2 mm y el borde es difuso). Las dos líneas, rosa (2024) y verde (2026), siguen el mismo trayecto con ~1 mm de separación por el alineado. <b>LCP normal y sin cambios.</b><br><br><b>Revisión independiente:</b> coincide; ve el LCP continuo y negro en las dos fechas, sin cambios.`},
  {id:'acl', st:'nc', name:'Ligamento cruzado anterior (LCA)', conf:'Cambio de aspecto · sin rotura completa visible',
   a:'Banda oscura nítida, rodeada de grasa brillante. Íntegro en la serie oblicua específica del LCA.', b:'Banda menos nítida: lo que la rodea ya no es grasa sino líquido y tejido gris. No se ve una interrupción completa.',
@@ -5647,14 +5664,14 @@ const CHANGES = [
    {s:'cor_t1', i:19, al:'tib', mk:[
      {y:24, c:[0.455,0.50], r:[0.02,0.05], dash:true, l:'LCA (pared ext.)', at:[0.40,0.60]},
      {y:26, c:[0.445,0.49], r:[0.02,0.05], dash:true, l:'LCA (pared ext.)', at:[0.40,0.60]}]}],
-  det:`<b>Cómo lo busqué:</b> tracé el eje del LCA y medí la señal en 4 líneas perpendiculares (las marcas cortas) en los mismos puntos de las dos fechas, en 2 cortes.
-  <table class="mt"><tr><th></th><th>2024</th><th>2026</th></tr><tr><td>Señal en el centro (× médula)</td><td>0,18</td><td>0,21</td></tr><tr><td>Contraste con lo que lo rodea</td><td><b>0,76</b></td><td><b>0,44</b></td></tr><tr><td>Anchura de la banda oscura</td><td>3,6 mm</td><td>3,5 mm (bordes difusos)</td></tr></table><br><br><b>Qué significa:</b> el ligamento en sí <b>no está más brillante</b> (0,18 frente a 0,21) ni más fino. Lo que cambia es lo que lo rodea: en 2024 había grasa brillante a sus lados, que hace que se vea nítido; en 2026 ese espacio está ocupado por líquido y tejido gris (ver «Parte anterior de la escotadura»), así que pierde contraste. En el corte 17, donde en 2024 se veía otra porción del LCA, en 2026 no hay una banda clara.<br><br><b>Lo que no puedo saber:</b> si hay una lesión parcial o una degeneración. No veo una rotura completa: hay tejido en su trayecto en sagital y en coronal. El informe de 2026 no menciona el LCA. En 2024 había una serie oblicua dedicada al LCA, que lo muestra íntegro; en 2026 no se hizo esa serie, lo que limita la comparación. <b>Pregunta para tu médico:</b> «¿El LCA está íntegro? ¿Lo exploró con la prueba de Lachman?»<br><br><b>Revisión independiente:</b> coincide; el LCA de 2024 se ve íntegro en la serie oblicua, y en 2026 se sigue viendo una banda en su trayecto sin rotura completa. La pérdida de nitidez se explica mejor por el líquido y la inflamación alrededor. No puede descartar una lesión parcial leve.`},
+  det:`<b>Cómo se buscó:</b> se trazó el eje del LCA y se midió la señal en 4 líneas perpendiculares (las marcas cortas) en los mismos puntos de las dos fechas, en 2 cortes.
+  <table class="mt"><tr><th></th><th>2024</th><th>2026</th></tr><tr><td>Señal en el centro (× médula)</td><td>0,18</td><td>0,21</td></tr><tr><td>Contraste con lo que lo rodea</td><td><b>0,76</b></td><td><b>0,44</b></td></tr><tr><td>Anchura de la banda oscura</td><td>3,6 mm</td><td>3,5 mm (bordes difusos)</td></tr></table><br><br><b>Qué significa:</b> el ligamento en sí <b>no está más brillante</b> (0,18 frente a 0,21) ni más fino. Lo que cambia es lo que lo rodea: en 2024 había grasa brillante a sus lados, que hace que se vea nítido; en 2026 ese espacio está ocupado por líquido y tejido gris (ver «Parte anterior de la escotadura»), así que pierde contraste. En el corte 17, donde en 2024 se veía otra porción del LCA, en 2026 no hay una banda clara.<br><br><b>Lo que no se puede saber:</b> si hay una lesión parcial o una degeneración. No se ve una rotura completa: hay tejido en su trayecto en sagital y en coronal. El informe de 2026 no menciona el LCA. En 2024 había una serie oblicua dedicada al LCA, que lo muestra íntegro; en 2026 no se hizo esa serie, lo que limita la comparación. <b>Pregunta para tu médico:</b> «¿El LCA está íntegro? ¿Lo exploró con la prueba de Lachman?»<br><br><b>Revisión independiente:</b> coincide; el LCA de 2024 se ve íntegro en la serie oblicua, y en 2026 se sigue viendo una banda en su trayecto sin rotura completa. La pérdida de nitidez se explica mejor por el líquido y la inflamación alrededor. No puede descartar una lesión parcial leve.`},
  {id:'notch', st:'new', name:'Parte anterior de la escotadura (delante del LCA)', conf:'Cambio claro · naturaleza incierta',
   a:'Grasa brillante (en T1) delante y a los lados del LCA, con algo de líquido.', b:'La grasa ha desaparecido: el espacio está ocupado por líquido (blanco en FS) y tejido gris.',
   view:{s:'cor_t1', i:13, al:'tib', mk:[{c:[0.43,0.57], r:[0.08,0.05], l:'Grasa (2024) → gris (2026)', at:[0.43,0.47]}]},
   alt:[{s:'cor_t2fs', i:13, al:'tib', mk:[{c:[0.43,0.57], r:[0.08,0.05], l:'Líquido y tejido', at:[0.43,0.47]}]},
        {s:'sag_pd', i:14, al:'fem', mk:[{c:[0.42,0.555], r:[0.05,0.035], l:'Delante del LCA', at:[0.40,0.64]}]}],
-  det:`Este es el cambio más claro de la zona de los cruzados. En el coronal T1 la grasa es blanca: en 2024 el espacio delante del LCA estaba lleno de grasa; en 2026 está <b>gris oscuro</b>. Para saber si es líquido o tejido, miré el mismo sitio en la secuencia con supresión grasa (FS): <b>la mayor parte es blanca, o sea líquido</b>, con bandas de <b>tejido gris</b> en medio.<br><br><b>Posibles explicaciones:</b> el derrame grande (que ha pasado de ≈5 a ≈25 ml) rellena este hueco, con inflamación de la membrana sinovial. No puedo descartar que entre ese tejido gris haya algún <b>fragmento del menisco desplazado</b> (el informe dice «impresiona en asa de cubo»), pero no veo un fragmento con forma clara.<br><br><b>Revisión independiente:</b> coincide en que es mayoritariamente líquido con algo de tejido; no ve signo del «doble LCA» ni del «doble LCP».`},
+  det:`Este es el cambio más claro de la zona de los cruzados. En el coronal T1 la grasa es blanca: en 2024 el espacio delante del LCA estaba lleno de grasa; en 2026 está <b>gris oscuro</b>. Para saber si es líquido o tejido, se miró el mismo sitio en la secuencia con supresión grasa (FS): <b>la mayor parte es blanca, o sea líquido</b>, con bandas de <b>tejido gris</b> en medio.<br><br><b>Posibles explicaciones:</b> el derrame grande (que ha pasado de ≈5 a ≈25 ml) rellena este hueco, con inflamación de la membrana sinovial. No se puede descartar que entre ese tejido gris haya algún <b>fragmento del menisco desplazado</b> (el informe dice «impresiona en asa de cubo»), pero no se ve un fragmento con forma clara.<br><br><b>Revisión independiente:</b> coincide en que es mayoritariamente líquido con algo de tejido; no ve signo del «doble LCA» ni del «doble LCP».`},
  {id:'pcl', st:'same', name:'Ligamento cruzado posterior', conf:'Confianza alta',
   a:'Banda negra, curva y continua.', b:'Igual.',
   view:{s:'sag_pd', i:16, al:'fem', mk:[{c:[0.56,0.50], r:[0.09,0.12], dash:true}]},
@@ -5662,7 +5679,7 @@ const CHANGES = [
  {id:'acl', st:'nc', name:'Ligamento cruzado anterior', conf:'Sin cambio claro',
   a:'Banda gris a rayas en su trayecto.', b:'En su trayecto, pero la parte baja queda junto al tejido nuevo de la escotadura.',
   view:{s:'sag_pd', i:15, al:'fem', mk:[{c:[0.46,0.48], r:[0.08,0.06], dash:true}]},
-  det:'No veo una rotura del LCA en ninguna de las dos fechas. En 2026 su parte inferior se confunde con el tejido nuevo de la escotadura, así que no puedo valorarla bien.'},
+  det:'No se ve una rotura del LCA en ninguna de las dos fechas. En 2026 su parte inferior se confunde con el tejido nuevo de la escotadura, así que no se puede valorar bien.'},
  {id:'ten', st:'same', name:'Tendones cuadricipital y rotuliano', conf:'Confianza alta',
   a:'Normales.', b:'Normales.',
   view:{s:'sag_pd', i:14, al:'fem', mk:[{c:[0.20,0.80], r:[0.05,0.16], dash:true}]},
@@ -5670,7 +5687,7 @@ const CHANGES = [
  {id:'semi', st:'nc', name:'Tendón semimembranoso y plica medial', conf:'No valorable con fiabilidad',
   a:'—', b:'El informe describe engrosamiento del semimembranoso y una plica medial.',
   view:{s:'ax_pdfs', i:36, al:'fem', mk:[{c:[0.78,0.72], r:[0.07,0.07], dash:true}]},
-  det:'A esta resolución, y con la diferencia de brillo muscular entre las dos secuencias axiales, no puedo comparar estas estructuras con seguridad.'}
+  det:'A esta resolución, y con la diferencia de brillo muscular entre las dos secuencias axiales, no se pueden comparar estas estructuras con seguridad.'}
 ];
 
 /* Signos de asa de cubo: cada uno con su vista y sus medidas */
@@ -5687,13 +5704,13 @@ const BHS = [
  {id:'bh3', st:'eq', name:'Menisco con menos tejido oscuro en coronal', conf:'Dudoso · más fino, pero la huella no cambia',
   a:'Banda oscura gruesa y uniforme ocupando el compartimento.', b:'Banda más fina y menos oscura, con una raya gris en medio.',
   view:{s:'cor_t1', i:17, al:'tib', mk:[{c:[0.31,0.585], r:[0.13,0.03], l:'Cuerpo del menisco', at:[0.31,0.535]}]},
-  det:`En un asa de cubo desplazada, el cuerpo del menisco queda <b>más corto o más fino</b> en su sitio (le falta el trozo que se ha ido). Medí la banda oscura en 7 cortes coronales T1, en el mismo sitio de cada año:
+  det:`En un asa de cubo desplazada, el cuerpo del menisco queda <b>más corto o más fino</b> en su sitio (le falta el trozo que se ha ido). Se midió la banda oscura en 7 cortes coronales T1, en el mismo sitio de cada año:
   <table class="mt"><tr><th></th><th>2024</th><th>2026</th></tr><tr><td>Banda oscura del cuerpo (T1 y FS)</td><td>2,4–2,7 mm</td><td>1,6–1,8 mm</td></tr><tr><td>Menisco entero, contando el tejido gris</td><td>3,0 (T1) · 3,5 (FS) mm</td><td>2,0 (T1) · 3,2 (FS) mm</td></tr><tr><td>Huella (ancho del disco)</td><td>≈30 mm</td><td>≈30 mm</td></tr></table>
   Medido re-muestreando 2024 sobre el plano exacto de 2026 (una versión anterior comparaba planos distintos y exageraba la pérdida). <b>Pero</b> la medida cuenta tejido muy oscuro, y en 2026 el menisco es <b>menos oscuro por dentro</b> (la rotura y la degeneración aumentan su señal): parte de la «pérdida» es cambio de señal, no de tejido. La revisión independiente ve el menisco ocupando todavía todo el compartimento. <b>Dudoso.</b>`},
  {id:'bh4', st:'eq', name:'Pinzamiento externo descrito en el informe', conf:'Dudoso · no lo confirmo en la RM',
   a:'Espacio externo ≈9,5 mm (a mano).', b:'Espacio externo ≈8,5 mm (a mano).',
   view:{s:'cor_t1', i:17, al:'tib', mk:[{c:[0.31,0.585], r:[0.03,0.04], l:'Espacio externo', at:[0.31,0.53]}]},
-  det:`Si un trozo grande de menisco sale del compartimento, el fémur y la tibia quedan más cerca. El informe habla de pinzamiento. Yo mido ≈1 mm menos que en 2024, pero mi medida automática dio resultados contradictorios según el plano, y la RM se hace sin carga. Encaja con el asa de cubo, pero también con desgaste o con un discoide roto y aplastado. <b>Dudoso.</b>`},
+  det:`Si un trozo grande de menisco sale del compartimento, el fémur y la tibia quedan más cerca. El informe habla de pinzamiento. A mano sale ≈1 mm menos que en 2024, pero la medida automática dio resultados contradictorios según el plano, y la RM se hace sin carga. Encaja con el asa de cubo, pero también con desgaste o con un discoide roto y aplastado. <b>Dudoso.</b>`},
  {id:'bh5', st:'eq', name:'Edema óseo en las dos superficies externas', conf:'Indirecto',
   a:'Asimetría de la médula externa leve (1,08–1,10).', b:'Algo mayor (1,17–1,18).',
   view:{s:'cor_t2fs', i:18, al:'tib', mk:[{c:[0.31,0.68], r:[0.10,0.045], dash:true}, {c:[0.31,0.49], r:[0.10,0.045], dash:true}]},
@@ -5704,11 +5721,11 @@ const BHS = [
     {y:24, p:[[0.43,0.418],[0.47,0.415],[0.51,0.438],[0.545,0.464],[0.573,0.50],[0.588,0.54],[0.60,0.58],[0.633,0.62],[0.657,0.66]], l:'LCP', at:[0.70,0.40]},
     {y:26, p:[[0.43,0.407],[0.47,0.424],[0.51,0.436],[0.543,0.462],[0.569,0.50],[0.60,0.54],[0.609,0.58],[0.622,0.62],[0.657,0.66]], l:'LCP', at:[0.70,0.40]},
     {c:[0.50,0.50], r:[0.06,0.03], dash:true, l:'Aquí iría el «doble LCP»', at:[0.42,0.62]}]},
-  det:`Son los signos más típicos de un asa de cubo desplazada: el fragmento se coloca bajo el LCP (o delante del LCA) y parece un segundo ligamento. El doble LCP es más típico del menisco interno, y en asas del externo se describe más el doble LCA. <b>No los veo en ningún corte</b>, ni yo ni la revisión independiente.`},
+  det:`Son los signos más típicos de un asa de cubo desplazada: el fragmento se coloca bajo el LCP (o delante del LCA) y parece un segundo ligamento. El doble LCP es más típico del menisco interno, y en asas del externo se describe más el doble LCA. <b>No se ven en ningún corte</b>, ni en el análisis ni en la revisión independiente.`},
  {id:'bh7', st:'con', name:'No hay signo del menisco volteado', conf:'En contra · moderado',
   a:'Cuerno anterior ≈4–5,6 mm; posterior ≈4–5,7 mm.', b:'Anterior ≈2,6–4,2 mm; posterior presente, ≈4,6–7,5 mm.',
   view:{s:'sag_pd', i:8, al:'tib', mk:[{c:[0.38,0.555], r:[0.05,0.03], l:'Cuerno anterior', at:[0.36,0.50]}, {c:[0.62,0.555], r:[0.05,0.03], l:'Cuerno posterior', at:[0.64,0.50]}]},
-  det:`Si el asa se voltea hacia delante, el cuerno anterior se hace muy grande (≥6 mm) y el posterior se queda pequeño o desaparece. Medí la altura de los dos cuernos en los mismos 10 cortes de cada año: en 2026 <b>el posterior está presente en todos</b> y no hay un anterior agrandado en los cortes externos. <b>En contra.</b>`},
+  det:`Si el asa se voltea hacia delante, el cuerno anterior se hace muy grande (≥6 mm) y el posterior se queda pequeño o desaparece. Se midió la altura de los dos cuernos en los mismos 10 cortes de cada año: en 2026 <b>el posterior está presente en todos</b> y no hay un anterior agrandado en los cortes externos. <b>En contra.</b>`},
  {id:'bh8', st:'con', name:'El menisco sigue ocupando todo el compartimento', conf:'En contra · moderado',
   a:'Banda de menisco del borde externo hasta la escotadura.', b:'También: no hay un hueco donde falte el trozo interno.',
   view:{s:'cor_t2fs', i:17, al:'tib', mk:[{c:[0.31,0.58], r:[0.13,0.03], l:'Menisco de punta a punta', at:[0.31,0.53]}]},
@@ -5731,13 +5748,13 @@ const SHAPE = [
   b:'Sigue de la periferia a la escotadura. Gris en el 15 % de la anchura, concentrado en la periferia (41 % de sus 8 mm externos frente a 3 % del resto). Grosor de la banda oscura ≈1,6 mm.',
   det:`<b>Qué se ve.</b> Corte de frente del compartimento externo: la periferia (fuera de la rodilla) a la izquierda y la escotadura a la derecha. El menisco es la banda oscura entre las dos capas grises de cartílago. Las líneas marcan sus bordes y el color dice <b>cómo de negro</b> es cada tramo: <b style="color:#5fe0ff">cian = negro normal</b>, <b style="color:#c4a8ff">lila = intermedio</b>, <b style="color:#ffad42">naranja = gris (señal alterada)</b>.<br><br>
   <b>El menisco no ha desaparecido.</b> En 2026 sigue llegando de punta a punta en las cinco posiciones. Cambian dos cosas: la <b>periferia</b> se ha vuelto gris en T1 y la parte de <b>señal baja</b> (negra) es más fina: ≈2,4 → 1,6 mm en T1 y ≈2,5 → 1,9 mm en FS (media de c19–c22, en el tramo común a las dos fechas). Contando también el tejido gris, el grosor total cambia menos: ≈3,0 → 2,0 mm en T1 y ≈3,5 → 3,2 mm en FS. Es decir, una parte del cambio es de <b>señal</b> (tejido alterado), no solo de tejido que falta. El porcentaje de gris depende del método (la versión anterior daba 90 % de la periferia, esta 41 %), pero en las dos el cambio frente a 2024 (0–23 %) es claro.<br><br>
-  <b>Cómo lo medí (versión refinada).</b> 1) La RM de 2024 se re-muestrea en 3D sobre el <b>plano exacto</b> de cada corte de 2026 (antes se usaba el corte de 2024 más cercano, inclinado 7,9°). 2) El centro del menisco se traza como un <b>camino continuo</b> de mínima intensidad entre la periferia y la escotadura, que no puede saltar más de 0,25 mm de una columna a la siguiente; así no se va a la línea entre cartílagos ni a la cortical. 3) Cada borde se coloca a media altura entre el centro negro y <b>su</b> cartílago (el de arriba para el borde superior, el de abajo para el inferior). 4) Los bordes se suavizan a escala de ≈2 mm. Las líneas quedan más pegadas al menisco y sin saltos.<br><br>
+  <b>Cómo se midió (versión refinada).</b> 1) La RM de 2024 se re-muestrea en 3D sobre el <b>plano exacto</b> de cada corte de 2026 (antes se usaba el corte de 2024 más cercano, inclinado 7,9°). 2) El centro del menisco se traza como un <b>camino continuo</b> de mínima intensidad entre la periferia y la escotadura, que no puede saltar más de 0,25 mm de una columna a la siguiente; así no se va a la línea entre cartílagos ni a la cortical. 3) Cada borde se coloca a media altura entre el centro negro y <b>su</b> cartílago (el de arriba para el borde superior, el de abajo para el inferior). 4) Los bordes se suavizan a escala de ≈2 mm. Las líneas quedan más pegadas al menisco y sin saltos.<br><br>
   <b>Límites.</b> Los equipos son distintos (2024: Siemens Altea con reconstrucción por IA; 2026: Siemens Sola, 1,5 T los dos) y el T1 no es idéntico (TR 574 frente a 846 ms; TE 11 frente a 13 ms). Que el centro del menisco tenga el mismo negro en las dos fechas indica que esto no explica el gris de la periferia. Cortes de 3 mm: el re-muestreo de 2024 interpola entre dos cortes, así que es algo más borroso. Las líneas dejan fuera las puntas finas (periferia y borde interno), donde el valle no se puede medir; por eso la línea es algo más corta que la huella del menisco (≈30 mm). El corte más anterior (c18) mezcla el cuerpo con el cuerno anterior y en 2024 FS el borde inferior baja en escalón al cartílago: se muestra, pero no entra en las medias. La comparación en FS es orientativa: 2024 es DP-FS y 2026 es T2-FS, que no muestran igual el cartílago frente al menisco. Revisión independiente de los contornos: hecha; sus correcciones (cajas, escalones, tramo común, grosor total) están incorporadas.`},
  {id:'ssg', st:'worse', kind:'sag', name:'De lado (sagital): el disco de delante a atrás', conf:'Confianza media · contorno semiautomático con la caja fijada a mano · 2024 re-muestreado al plano de 2026',
   a:'Banda negra continua de delante a atrás: 29,8 mm en el centro del externo (c9), hasta 5,5 mm de alto. Forma de disco, sin cuernos separados.',
   b:'La parte negra se reduce a 20,3 mm y baja a 2,6 mm; el resto del disco sigue ocupando el espacio pero es gris, sobre todo por delante (la zona rota).',
   det:`<b>Qué se ve.</b> Corte de lado del compartimento externo: delante a la izquierda, detrás a la derecha. En un menisco normal se verían dos triángulos negros (cuernos) separados; el tuyo es <b>discoide</b>, así que en 2024 es una <b>banda negra continua</b> de cuerno a cuerno.<br><br>
-  <b>Cómo lo medí.</b> Para cada imagen fijé a mano una caja alrededor del menisco, con margen. Dentro, el umbral está a <b>media altura</b> entre el negro del menisco y el tejido que lo rodea, calculado en cada imagen; así se compensa que los dos equipos no tengan el mismo contraste. Me quedo con la mancha negra mayor. La imagen de 2024 está re-muestreada en 3D sobre el plano exacto del corte de 2026, alineando la tibia.<br><br>
+  <b>Cómo se midió.</b> En cada imagen se fijó a mano una caja alrededor del menisco, con margen. Dentro, el umbral está a <b>media altura</b> entre el negro del menisco y el tejido que lo rodea, calculado en cada imagen; así se compensa que los dos equipos no tengan el mismo contraste. Se toma la mancha negra mayor. La imagen de 2024 está re-muestreada en 3D sobre el plano exacto del corte de 2026, alineando la tibia.<br><br>
   <table class="mt"><tr><th>Tejido negro</th><th>2024</th><th>2026</th></tr>
   <tr><td>c9 (centro) · largo × alto máx.</td><td>29,8 × 5,5 mm</td><td><b>20,3 × 2,6 mm</b></td></tr>
   <tr><td>c7 (más externo)</td><td>24,1 × 4,8 mm</td><td><b>25,7 × 3,5 mm</b></td></tr></table><br>
@@ -5746,11 +5763,11 @@ const SHAPE = [
  {id:'sfs', st:'worse', kind:'fs', name:'De frente en la secuencia con supresión grasa', conf:'Confianza media · DP FS en 2024, T2 FS en 2026',
   a:'Valle oscuro en toda la anchura (0 % gris). Banda oscura ≈2,5 mm.',
   b:'Sigue oscuro en toda la anchura (0 % gris). Banda oscura ≈1,9 mm. Sin líquido dentro.',
-  det:`En esta secuencia el líquido sale <b>blanco</b>. En 2026 el menisco sigue siendo oscuro de punta a punta, incluida la periferia que en T1 se ve gris. <b>Gris en T1 pero oscuro en T2</b> es el patrón típico de la <b>señal dentro del tejido</b> (contusión o degeneración, sin rotura): una grieta llena de líquido se vería blanca aquí, y un menisco ausente no dejaría un valle oscuro.<br><br>La banda es más fina también en esta secuencia (≈2,5 → 1,9 mm de banda oscura, media de c19–c22; contando el gris, ≈3,5 → 3,2 mm), así que el adelgazamiento no depende de la secuencia. No puedo separar si es tejido que falta o capas superficiales que han cambiado de señal.`},
+  det:`En esta secuencia el líquido sale <b>blanco</b>. En 2026 el menisco sigue siendo oscuro de punta a punta, incluida la periferia que en T1 se ve gris. <b>Gris en T1 pero oscuro en T2</b> es el patrón típico de la <b>señal dentro del tejido</b> (contusión o degeneración, sin rotura): una grieta llena de líquido se vería blanca aquí, y un menisco ausente no dejaría un valle oscuro.<br><br>La banda es más fina también en esta secuencia (≈2,5 → 1,9 mm de banda oscura, media de c19–c22; contando el gris, ≈3,5 → 3,2 mm), así que el adelgazamiento no depende de la secuencia. No se puede separar si es tejido que falta o capas superficiales que han cambiado de señal.`},
  {id:'st', st:'worse', kind:'ax', name:'Desde arriba: corte axial a la altura del menisco', conf:'Confianza media · corte elegido por cálculo 3D',
   a:'El menisco medido de frente cruza toda la meseta externa, negro casi entero.',
   b:'También cruza toda la meseta; el tramo externo es gris (naranja) y el interno sigue negro.',
-  det:`<b>Cómo elegí el corte.</b> Calculé en 3D qué corte axial atraviesa mejor el menisco segmentado: el <b>16 de 2024</b> (≈59 % del menisco) y el <b>34 de 2026</b> (≈52 %). Arriba es delante y la izquierda es la periferia.<br><br>
+  det:`<b>Cómo se eligió el corte.</b> Se calculó en 3D qué corte axial atraviesa mejor el menisco segmentado: el <b>16 de 2024</b> (≈59 % del menisco) y el <b>34 de 2026</b> (≈52 %). Arriba es delante y la izquierda es la periferia.<br><br>
   <b>Las líneas</b> son el centro del menisco medido en cada corte de frente (T1), colocado en 3D sobre este corte. El color es el mismo código: <b style="color:#5fe0ff">negro normal</b>, <b style="color:#c4a8ff">intermedio</b>, <b style="color:#ffad42">gris</b>. En 2024 las líneas van inclinadas porque sus planos estaban girados 7,9°.<br><br>
   <b>Lectura.</b> En las dos fechas el menisco cubre la meseta de lado a lado. En 2026 el tercio externo se ve gris, también en la propia imagen axial, y el resto sigue negro.<br><br>
   <b>Límite.</b> El axial es grueso (3 mm en 2024, 2 mm en 2026) y mezcla menisco y cartílago, porque la meseta está inclinada. Por eso solo sirve de apoyo: la medida está en los cortes de frente.`},
@@ -5768,7 +5785,7 @@ const SHAPE = [
   <b>Lo que no cubre:</b> los cuernos anterior y posterior, que de frente se ven de refilón. Los cuernos se ven en «De lado (sagital)».`},
  {id:'se', st:'nc', kind:'cor', name:'Contorno exterior y espacio entre los huesos', conf:'No concluyente',
   a:'—', b:'El menisco sigue ocupando el mismo ancho; el espacio entre fémur y tibia no se puede comparar con fiabilidad.',
-  det:`El menisco ocupa <b>el mismo ancho</b> en las dos fechas: en las 5 posiciones hay menisco en todas las columnas en las que lo había en 2024. La distancia entre hueso y hueso salió entre 0,1 y 4 mm menor en 2026, pero cambiaba mucho según el corte emparejado y con la flexión de la rodilla en cada estudio, y la RM se hace tumbado y sin carga. Con estos datos <b>no puedo afirmar un pinzamiento</b>: la prueba adecuada es una radiografía de pie.`}
+  det:`El menisco ocupa <b>el mismo ancho</b> en las dos fechas: en las 5 posiciones hay menisco en todas las columnas en las que lo había en 2024. La distancia entre hueso y hueso salió entre 0,1 y 4 mm menor en 2026, pero cambiaba mucho según el corte emparejado y con la flexión de la rodilla en cada estudio, y la RM se hace tumbado y sin carga. Con estos datos <b>no se puede afirmar un pinzamiento</b>: la prueba adecuada es una radiografía de pie.`}
 ];
 let sh = {pos:20, ov:false, cn:true, seq:'cor_t1'};
 const shN = v => String(v).replace('.', ',');
@@ -5894,9 +5911,9 @@ const MDSHAPE = [
   <tr><td>c21 · cuerpo</td><td>8,7 × 4,4 mm</td><td>9,1 × 5,8 mm</td></tr>
   <tr><td>Oscuridad (menisco ÷ cartílago, menor = más negro)</td><td>0,37–0,47</td><td>0,37–0,42</td></tr></table>
   (ancho hacia dentro × alto máximo)<br><br>
-  <b>Cómo lo medí.</b> Probé primero los métodos automáticos del menisco externo y fallaban aquí: seguían la línea de contacto entre cartílagos hacia el centro. Así que marqué a mano, en una rejilla milimétrica, una caja alrededor de cada cuña con ≈1 mm de margen, y dentro de ella el algoritmo traza los bordes con la misma regla en las dos fechas. Comprobé que el resultado casi no cambia con el umbral (0,50–0,60).<br><br>
-  <b>Límites.</b> Las diferencias de <b>±1–2 mm</b> entran en el error: cortes de 3 mm que no caen exactamente al mismo nivel, y una punta de la cuña que se adelgaza poco a poco, así que el ancho depende de dónde se corte. En c21 de 2024 el contorno dejó fuera la base junto a la cápsula, por lo que el «más alto en 2026» de esa posición no es un cambio. Descarté la posición c23: allí el método seguía la franja de cartílago y no la cuña. Los cuernos anterior y posterior se ven mejor en sagital y no están medidos aquí.<br><br>
-  <b>Revisión independiente</b> (sin ver antes mis contornos): misma forma y tamaño en c17–c21 (≈8–9 × 5–6 mm), sin línea de rotura que llegue a la superficie, <b>sin extrusión</b> (la base no sobresale del borde de la tibia) y ligamento colateral interno continuo. Me corrigió el margen de error, el contorno de c21 de 2024 y la posición c23, ya incorporados.`},
+  <b>Cómo se midió.</b> Primero se probaron los métodos automáticos del menisco externo y fallaban aquí: seguían la línea de contacto entre cartílagos hacia el centro. Por eso se marcó a mano, en una rejilla milimétrica, una caja alrededor de cada cuña con ≈1 mm de margen, y dentro de ella el algoritmo traza los bordes con la misma regla en las dos fechas. Se comprobó que el resultado casi no cambia con el umbral (0,50–0,60).<br><br>
+  <b>Límites.</b> Las diferencias de <b>±1–2 mm</b> entran en el error: cortes de 3 mm que no caen exactamente al mismo nivel, y una punta de la cuña que se adelgaza poco a poco, así que el ancho depende de dónde se corte. En c21 de 2024 el contorno dejó fuera la base junto a la cápsula, por lo que el «más alto en 2026» de esa posición no es un cambio. Se descartó la posición c23: allí el método seguía la franja de cartílago y no la cuña. Los cuernos anterior y posterior se ven mejor en sagital y no están medidos aquí.<br><br>
+  <b>Revisión independiente</b> (sin ver antes estos contornos): misma forma y tamaño en c17–c21 (≈8–9 × 5–6 mm), sin línea de rotura que llegue a la superficie, <b>sin extrusión</b> (la base no sobresale del borde de la tibia) y ligamento colateral interno continuo. Corrigió el margen de error, el contorno de c21 de 2024 y la posición c23, ya incorporados.`},
  {id:'msg', st:'same', kind:'msag', name:'De lado (sagital): los dos cuernos del menisco interno', conf:'Confianza media · contorno semiautomático con caja fijada a mano · 2024 re-muestreado al plano de 2026',
   a:'Dos triángulos negros separados: cuerno anterior pequeño y posterior mayor (13,5 × 5,9 mm en c23).',
   b:'Misma forma: posterior 13,9 × 6,4 mm en c23; sin líneas claras dentro, sin desplazamiento.',
@@ -6096,11 +6113,16 @@ function cmpInit(){
 const HEAD = {
   sim: ['Simulador 3D · modelo educativo', 'Menisco lateral discoide y desgarro en asa de cubo', 'El menisco discoide es más ancho y grueso de lo normal y cubre casi toda la meseta lateral. Un desgarro en asa de cubo separa su parte interna, que queda colgando de los cuernos como el asa de un cubo.'],
   op: ['Tu operación · modelo 3D', 'Lo que se encontró y cómo se reparó', 'Hallazgos del informe de la operación colocados en tu rodilla y la cirugía real paso a paso: reconstrucción del LCA con injerto de isquiotibiales y sutura del menisco discoide.'],
-  ana: ['Tu caso antes de operar · modelo 3D', 'Menisco discoide roto y LCA roto en parte', 'Mis medidas de tus RM de 2024 y 2026 más la valoración del traumatólogo, colocadas en su sitio real. Incluye la cirugía propuesta.'],
-  case: ['Caso del informe · modelo 3D', 'Tu informe de RM, representado en 3D', 'Cada hallazgo de tu informe colocado sobre tus propios huesos, segmentados de tu RM de 2026. Los hallazgos son una representación: para ver las imágenes, abre «Tu RM real».']
+  ana: ['Tu caso antes de operar · modelo 3D', 'Menisco discoide roto y LCA roto en parte', 'Las medidas de tus RM de 2024 y 2026 más la valoración del traumatólogo, colocadas en su sitio real. Incluye la cirugía propuesta.'],
+  case: ['Caso del informe · modelo 3D', 'Tu informe de RM, representado en 3D', 'Cada hallazgo de tu informe colocado sobre tus propios huesos, segmentados de tu RM de 2026. Los hallazgos son una representación: para ver las resonancias, abre «Imágenes».']
 };
-const MODE = {hoy:['sim','Hoy'], heal:['sim','Curación'], op:['sim','Modelo 3D · informe de la operación'], ana:['sim','Modelo 3D · tus huesos + tus medidas'], men:['cmp','Imágenes reales · forma de los meniscos'], cmp:['cmp','Comparación de imágenes reales'], sim:['sim','Modelo simulado'], case:['sim','Modelo 3D · huesos de tu RM'], rm:['real','Imágenes reales · sin datos personales']};
-const HASH = {hoy:'hoy', heal:'curacion', op:'operacion', sim:'simulador', case:'caso', ana:'analisis', rm:'rm', cmp:'comparacion', men:'meniscos'};
+const MODE = {hoy:['sim','Hoy'], heal:['sim','Curación'], mus:['sim','Curación'], hmen:['sim','Curación'], op:['sim','Modelo 3D · informe de la operación'], ana:['sim','Modelo 3D · tus huesos + tus medidas'], men:['cmp','Imágenes reales · forma de los meniscos'], cmp:['cmp','Comparación de imágenes reales'], sim:['sim','Modelo simulado'], case:['sim','Modelo 3D · huesos de tu RM'], rm:['real','Imágenes reales · sin datos personales']};
+// Títulos de las tres vistas de Curación: [título, frase]. El deslizador del día es el mismo en las tres.
+const HEALHEAD = {heal:['Cómo se cura tu rodilla por dentro', 'Qué pasa en el injerto, los túneles, el menisco, los tendones, la piel y el hueso, desde el día de la operación hasta los dos años.'],
+  mus:['Tus músculos, etapa a etapa', 'Cuáles sujetan la rodilla operada y cuál toca despertar o fortalecer en cada momento.'],
+  hmen:['Tu menisco cosido', 'Cómo cicatriza la sutura y cómo trabaja el menisco cuando apoyas el pie.']};
+const TAB_OF = {men:'cmp', ana:'case'};   // vistas sin pestaña propia: comparten la de su pareja y se eligen con el selector de dentro
+const HASH = {hoy:'hoy', mus:'musculos', hmen:'cura-menisco', heal:'curacion', op:'operacion', sim:'simulador', case:'caso', ana:'analisis', rm:'rm', cmp:'comparacion', men:'meniscos'};
 function placeViewer(where){ const sec = $('#mrSec'); if (where === 'case') $('#caseSec').after(sec); else if (where === 'ana') $('#anaSec').after(sec); else if (where === 'op') $('#opSec').after(sec); else $('#rmViewerSlot').appendChild(sec); }
 function setRmSub(sub){
   rmSub = sub;
@@ -6718,7 +6740,7 @@ function menInit(){
 }
 function healGo(i){ setTab('op'); $('#bHeal').click(); setTimeout(() => { try { opEnter(i); } catch (_) {} }, 80); }
 // Cinco secciones (v61): «Antes» reúne lo que se sabía antes de operar: tus imágenes y el diagnóstico.
-const SEC_OF = {hoy:'hoy', rm:'pre', cmp:'pre', men:'pre', ana:'pre', case:'pre', op:'op', heal:'heal', sim:'learn'}, LAST_IN = {hoy:'hoy', pre:'rm', op:'op', heal:'heal', learn:'sim'};
+const SEC_OF = {hoy:'hoy', rm:'pre', cmp:'pre', men:'pre', ana:'pre', case:'pre', op:'op', heal:'heal', mus:'heal', hmen:'heal', sim:'learn'}, LAST_IN = {hoy:'hoy', pre:'rm', op:'op', heal:'heal', learn:'sim'};
 
 
 // ── Portada «Hoy» ──
@@ -6818,7 +6840,7 @@ function secMark(){
 }
 // F4 · ARIA de todas las pestañas en un solo sitio: role, aria-selected y tabindex salen de la clase .on.
 // Un MutationObserver lo repite cuando cambian clases o se crean pestañas nuevas (las de la RM se generan por código).
-const TAB_PANEL = {rm:'viewRM', cmp:'viewCmp', men:'viewCmp', heal:'viewHeal'};
+const TAB_PANEL = {rm:'viewRM', cmp:'viewCmp', men:'viewCmp', heal:'viewHeal', mus:'viewHeal', hmen:'viewHeal'};
 ['view3d', 'viewRM', 'viewCmp'].forEach(id => { const v = document.getElementById(id); if (v) v.setAttribute('role', 'tabpanel'); });
 function syncTabs(){
   document.querySelectorAll('[role="tablist"]').forEach(tl => {
@@ -6856,12 +6878,17 @@ document.querySelectorAll('.hm-steps').forEach(edgeFade);
 function setTab(t){
   if (typeof OP !== 'undefined' && OP.on && t !== curTab) opStop(false);
   const prev = curTab; curTab = t; const real = t === 'men' ? 'cmp' : t; document.body.dataset.tab = t;
-  document.querySelectorAll('.tab').forEach(b => { const on = b.dataset.tab === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  const own = TAB_OF[t] || t, isHeal = SEC_OF[t] === 'heal';
+  document.querySelectorAll('.subsw button').forEach(b => { const on = b.dataset.go === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  document.querySelectorAll('.tab').forEach(b => { const on = b.dataset.tab === own; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
   { const sec = SEC_OF[t]; LAST_IN[sec] = t;   // la sección de esta vista; se recuerda la última vista de cada sección
     document.querySelectorAll('.sec').forEach(b => { const on = b.dataset.sec === sec; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
     let n = 0; document.querySelectorAll('.tab').forEach(b => { b.hidden = b.dataset.of !== sec; if (!b.hidden) n++; });
     document.querySelector('.topnav .tabs').classList.toggle('solo', n < 2); }
-  $('#view3d').hidden = t === 'rm' || real === 'cmp' || t === 'heal'; $('#viewRM').hidden = t !== 'rm'; $('#viewCmp').hidden = real !== 'cmp'; $('#viewHeal').hidden = t !== 'heal'; if (t === 'heal'){ healInit(); musRender(); ldRender(); }
+  $('#view3d').hidden = t === 'rm' || real === 'cmp' || isHeal; $('#viewRM').hidden = t !== 'rm'; $('#viewCmp').hidden = real !== 'cmp'; $('#viewHeal').hidden = !isHeal;
+  if (isHeal){ document.querySelectorAll('#viewHeal [data-heal]').forEach(el => { el.hidden = el.dataset.heal !== t; });
+    $('#hlTitle').textContent = HEALHEAD[t][0]; $('#hlLede').textContent = HEALHEAD[t][1]; $('#hl3d').hidden = t !== 'heal';
+    healInit(); if (t === 'mus') musRender(); if (t === 'hmen') ldRender(); }
   $('#viewCmp').classList.toggle('men', t === 'men');
   if (real === 'cmp'){ cmpInit(); if (t === 'men' && !cm.shape) cmpPick('sf'); else if (t === 'cmp' && cm.shape) cmpPick('lm'); }
   document.querySelectorAll('.panel [data-tabs]').forEach(el => { el.hidden = !el.dataset.tabs.split(' ').includes(t); });
@@ -6877,9 +6904,9 @@ function setTab(t){
   if (t === 'sim' && (caseMode || prev === 'case' || prev === 'ana' || prev === 'op')){ resetTear(false); setFemurOpacity(0); goView('obl'); }
   if (t === 'rm') setRmSub(rmSub);
   if (t === 'hoy') hoyEnter();
-  setInstr(t === 'sim');
+  setInstr(t === 'sim' && !NARROW.matches);   // en el móvil la explicación taparía el modelo: se abre con su botón
   if (typeof foldFirst === 'function') foldFirst();
-  { const on = document.getElementById('tab-' + t); if (on && NARROW.matches && !on.hidden) on.scrollIntoView({inline:'center', block:'nearest'}); }   // la vista activa, centrada en su fila
+  { const on = document.getElementById('tab-' + own); if (on && NARROW.matches && !on.hidden) on.scrollIntoView({inline:'center', block:'nearest'}); }   // la vista activa, centrada en su fila
   if (NARROW.matches && prev && prev !== t) window.scrollTo(0, 0);   // vista nueva: se empieza arriba
   try { history.replaceState(null, '', '#' + HASH[t]); } catch (_) {}
 }
@@ -6918,9 +6945,21 @@ if (NARROW.matches){ mobileFolds();
   const hc = document.getElementById('hCards'); if (hc){ const f = () => hc.querySelectorAll(':scope > .hcard').forEach(a => foldBy(a, 'h2')); new MutationObserver(f).observe(hc, {childList:true}); f(); } }
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
 document.querySelectorAll('.sec').forEach(b => b.addEventListener('click', () => setTab(LAST_IN[b.dataset.sec])));
+document.querySelectorAll('.subsw button').forEach(b => b.addEventListener('click', () => setTab(b.dataset.go)));
+/* ══ El 3D se encoge al leer (v69) ══
+   La caja del visor NO cambia de alto (si cambiara, el texto daría un salto): se deja que suba un poco por detrás de la
+   barra antes de quedarse pegada (su «top» es negativo, en el CSS). Aquí solo se reduce y centra el lienzo en el trozo visible. */
+{ let q = 0; const fit = () => { q = 0; const app = $('#view3d');
+    if (!NARROW.matches || app.hidden || curTab === 'hoy' || app.classList.contains('oping')){ canvas.style.transform = ''; canvas.classList.remove('small'); return; }
+    const h = stage.offsetHeight, bar = document.querySelector('.topnav .tabs').classList.contains('solo') ? 0 : 56, up = clamp(bar - stage.getBoundingClientRect().top, 0, h*0.5);
+    canvas.style.transform = up > 1 ? `translateY(${(up/2).toFixed(1)}px) scale(${((h - up)/h).toFixed(4)})` : ''; canvas.classList.toggle('small', up > 1); };
+  const ask = () => { if (!q) q = requestAnimationFrame(fit); };
+  addEventListener('scroll', ask, {passive:true}); addEventListener('resize', ask); NARROW.addEventListener('change', ask);
+  new MutationObserver(ask).observe($('#view3d'), {attributes:true, attributeFilter:['class', 'hidden']});
+  document.querySelectorAll('#stage .pop').forEach(p => new MutationObserver(ask).observe(p, {attributes:true, attributeFilter:['hidden']})); }
 document.querySelectorAll('.rmsub [data-sub]').forEach(b => b.addEventListener('click', () => setRmSub(b.dataset.sub)));
 { let h = ''; try { h = location.hash.replace('#', ''); } catch (_) {}
-  setTab(h === 'hoy' ? 'hoy' : h === 'curacion' ? 'heal' : h === 'operacion' ? 'op' : h === 'caso' ? 'case' : h === 'analisis' ? 'ana' : h === 'rm' ? 'rm' : h === 'comparacion' ? 'cmp' : h === 'meniscos' ? 'men' : h === 'simulador' ? 'sim' : 'hoy'); }   // sin destino en la dirección: la portada «Hoy»
-window.__knee = { dbg: () => ({scene, THREE, femurPivot, parts:{tib:REAL.tib, rimMesh, handleMesh, ghostMesh, medMesh, capLine, sutG, sutures, tearLine, saucLine}, RO}),caps: on => setCapsule(on), capsData: () => ({P:Array.from(CAPS.pos.array), I:Array.from(CAPS.mesh.geometry.index.array)}), cam: (p, t) => { camAnim = null; camera.position.set(...p); controls.target.set(...t); controls.update(); }, lab: v => { labels.visible = v; }, vis: () => { const o = []; scene.traverseVisible(m => { if (m.isMesh && m.material && m.material.transparent && m.material.opacity < 0.95){ const c = new THREE.Box3().setFromObject(m).getCenter(new V3()); o.push([m.material.color && m.material.color.getHexString(), +m.material.opacity.toFixed(2), m.geometry.type, c.toArray().map(Math.round).join(','), m.parent === femur ? 'femur' : m.parent && m.parent.parent === femur ? 'femur>' : '']); } }); return o; }, opreal: i => { setTab('op'); $('#bOpReal').click(); if (i) setTimeout(() => opEnter(i), 50); }, opseek: (i, t) => { opEnter(i); OP.t = t; OP.play = false; }, opfind: i => opFocus(i), opvar: () => JSON.stringify(OP.var), surg: () => $('#bSurg').click(), ana: id => { setTab('ana'); if (id) focusFinding(id); }, anaYr: y => { $('#ay-' + y).click(); }, men: id => { setTab('men'); if (id) cmpPick(id); }, cmp: (id, k, mode) => { setTab('cmp'); if (mode) cm.mode = mode; cmpPick(id, k); }, guide: (k, v, marks) => { if (v !== undefined) gVarSel[k] = v; $('#gMarks').checked = marks !== false; openGuide(k); }, focus: id => focusFinding(id), state: () => ({tear, ia, ib, moved, kt, step: currentStep()}), click: id => $(id).click(), op: {start: v => opStart(v), go: i => { OP.play = false; opEnter(i); }, t: x => { OP.t = x; }, play: p => { OP.play = p; }, choose: v => $(`#opChoice [data-v=${v}]`).click(), stop: () => opStop(), state: () => ({on: OP.on, i: OP.i, t: OP.t, n: opSteps().length, title: opSteps()[OP.i] && opSteps()[OP.i].title, variant: OP.variant, sut: sutureSpots.length, kS: opState.kS, kt, front: opState.front})}};
+  setTab(h === 'hoy' ? 'hoy' : h === 'curacion' ? 'heal' : h === 'musculos' ? 'mus' : h === 'cura-menisco' ? 'hmen' : h === 'operacion' ? 'op' : h === 'caso' ? 'case' : h === 'analisis' ? 'ana' : h === 'rm' ? 'rm' : h === 'comparacion' ? 'cmp' : h === 'meniscos' ? 'men' : h === 'simulador' ? 'sim' : 'hoy'); }   // sin destino en la dirección: la portada «Hoy»
+window.__knee = { dbg: () => ({scene, THREE, femurPivot, parts:{tib:REAL.tib, rimMesh, handleMesh, ghostMesh, medMesh, capLine, sutG, sutures, tearLine, saucLine}, RO}),caps: on => setCapsule(on), capsData: () => ({P:Array.from(CAPS.pos.array), I:Array.from(CAPS.mesh.geometry.index.array)}), cam: (p, t) => { camAnim = null; camera.position.set(...p); controls.target.set(...t); controls.update(); }, lab: v => { labels.visible = v; }, vis: () => { const o = []; scene.traverseVisible(m => { if (m.isMesh && m.material && m.material.transparent && m.material.opacity < 0.95){ const c = new THREE.Box3().setFromObject(m).getCenter(new V3()); o.push([m.material.color && m.material.color.getHexString(), +m.material.opacity.toFixed(2), m.geometry.type, c.toArray().map(Math.round).join(','), m.parent === femur ? 'femur' : m.parent && m.parent.parent === femur ? 'femur>' : '']); } }); return o; }, opreal: i => { setTab('op'); $('#bOpRealTop').click(); if (i) setTimeout(() => opEnter(i), 50); }, opseek: (i, t) => { opEnter(i); OP.t = t; OP.play = false; }, opfind: i => opFocus(i), opvar: () => JSON.stringify(OP.var), surg: () => $('#bSurg').click(), ana: id => { setTab('ana'); if (id) focusFinding(id); }, anaYr: y => { $('#ay-' + y).click(); }, men: id => { setTab('men'); if (id) cmpPick(id); }, cmp: (id, k, mode) => { setTab('cmp'); if (mode) cm.mode = mode; cmpPick(id, k); }, guide: (k, v, marks) => { if (v !== undefined) gVarSel[k] = v; $('#gMarks').checked = marks !== false; openGuide(k); }, focus: id => focusFinding(id), state: () => ({tear, ia, ib, moved, kt, step: currentStep()}), click: id => $(id).click(), op: {start: v => opStart(v), go: i => { OP.play = false; opEnter(i); }, t: x => { OP.t = x; }, play: p => { OP.play = p; }, choose: v => $(`#opChoice [data-v=${v}]`).click(), stop: () => opStop(), state: () => ({on: OP.on, i: OP.i, t: OP.t, n: opSteps().length, title: opSteps()[OP.i] && opSteps()[OP.i].title, variant: OP.variant, sut: sutureSpots.length, kS: opState.kS, kt, front: opState.front})}};
 });
 </script>
