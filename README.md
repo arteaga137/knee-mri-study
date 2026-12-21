@@ -17,6 +17,7 @@ Es un proyecto personal y orientativo: no es un documento clínico.
 | `plan/` | Proyección en planta del menisco (lámina técnica). |
 | `dcmtool/` | Utilidades para leer series DICOM y montar cortes. No incluye imágenes. |
 | `MOBILE-DESIGN.md`, `design-baseline.json` | Mapa de navegación, reglas de la capa móvil y hallazgos de la auditoría. |
+- `widget/`: widget de iPhone «Mi recuperación», la vista «Hoy» en la pantalla de inicio. La fecha de la operación se elige en el propio widget; no está en el código. Sus fases y textos son una copia de `HEAL_T` y `HOY_NOTE`: si cambian en la app, hay que cambiarlos también en `widget/widget.js`.
 
 ## Lo que NO hay, a propósito
 

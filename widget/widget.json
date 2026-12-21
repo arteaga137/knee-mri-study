@@ -1,0 +1,26 @@
+{
+ "skill": "b2231ac8.fa452c79",
+ "harness": "1.1",
+ "name": "Mi recuperación",
+ "prompt": "Un widget que me muestre la recuperación de la rodilla: la vista Hoy de la app, con el día, los anillos del injerto, el menisco y la inflamación, el mensaje del día, el próximo hito y el resto de la rodilla, con los colores de la app",
+ "look": {
+  "level": 3,
+  "style": "App Today view",
+  "idea": "Which day I am on and how graft, meniscus and swelling are doing",
+  "hero": "The day since the operation",
+  "archetype": "ring",
+  "palette": "the app's dark ground #0D1217, ink #E4E9EE, ring track #25303B, phase colors red, amber, blue, green",
+  "type": "serif day title as in the app, standard body"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}
